@@ -21,6 +21,21 @@
   --series-4: #eda100;
   --series-neutral: #d9d8d0;
   --on-series-4: #0b0b0b;
+  --series-5: #e87ba4;
+  --on-series-5: #0b0b0b;
+  /* Map steps, light to dark: blue for magnitude and money left, red for a shortfall. */
+  --seq-1: #cde2fb;
+  --seq-2: #86b6ef;
+  --seq-3: #2a78d6;
+  --seq-4: #184f95;
+  --neg-1: #f8d3d2;
+  --neg-2: #ef9998;
+  --neg-3: #d03b3b;
+  --neg-4: #9c2525;
+  --step-ink-1: #0b0b0b;
+  --step-ink-2: #0b0b0b;
+  --step-ink-3: #ffffff;
+  --step-ink-4: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,6 +60,20 @@
     --series-4: #c98500;
     --series-neutral: #4a4a46;
     --on-series-4: #ffffff;
+    --series-5: #d55181;
+    --on-series-5: #ffffff;
+    --seq-1: #184f95;
+    --seq-2: #256abf;
+    --seq-3: #5598e7;
+    --seq-4: #9ec5f4;
+    --neg-1: #7a2020;
+    --neg-2: #b13030;
+    --neg-3: #e66767;
+    --neg-4: #f2a8a7;
+    --step-ink-1: #ffffff;
+    --step-ink-2: #ffffff;
+    --step-ink-3: #0b0b0b;
+    --step-ink-4: #0b0b0b;
   }
 }
 
@@ -770,4 +799,262 @@ tr.homerow td {
   display: grid;
   gap: 12px;
   padding: 0 16px;
+}
+
+/* ---------- Cost of living ---------- */
+
+.colcontrols {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.8fr) minmax(260px, 1.6fr) minmax(200px, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 1000px) {
+  .colcontrols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.colcontrols .field > .hint {
+  max-width: 46ch;
+}
+
+.callout.mismatch {
+  margin-bottom: 12px;
+}
+
+.summary.colsummary {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(240px, 1.3fr);
+  margin-bottom: 14px;
+}
+
+.colsummary .tile {
+  background: var(--page);
+}
+
+.colsummary .hero .value {
+  font-size: 36px;
+}
+
+@media (max-width: 1200px) {
+  .summary.colsummary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+table.budget {
+  margin-top: 14px;
+}
+
+table.budget td,
+table.budget th {
+  vertical-align: middle;
+}
+
+table.budget tr.section th {
+  padding-top: 14px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+table.budget .basis {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+table.budget tr.edited td.key {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 10px;
+}
+
+table.budget .control.money {
+  display: inline-flex;
+  width: 120px;
+}
+
+table.budget .control.money input {
+  text-align: right;
+}
+
+table.budget tr.custom .control {
+  max-width: 280px;
+}
+
+table.budget td.replaces {
+  font-size: 12px;
+  white-space: normal;
+}
+
+table.budget td.reset {
+  width: 80px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table.budget tfoot th,
+table.budget tfoot td {
+  border-top: 1px solid var(--axis);
+  padding-top: 10px;
+  text-align: left;
+}
+
+table.budget tfoot td.num {
+  text-align: right;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.chip {
+  border: 1px dashed var(--axis);
+  border-radius: 999px;
+  background: none;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.chip:hover:not(:disabled) {
+  border-style: solid;
+  color: var(--ink);
+}
+
+.colnotes {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+/* Tile map */
+
+.maphead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 12px;
+}
+
+.legend.steps {
+  margin: 0;
+  gap: 4px 12px;
+}
+
+.legend.steps .step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend.steps i {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.tilemap-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .tilemap-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tilemap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(8, auto);
+  gap: 3px;
+  max-width: 720px;
+}
+
+.tile-state {
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 0;
+}
+
+.tile-state .code {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tile-state .amount {
+  font-size: 10px;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.tile-state:hover,
+.tile-state:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.tile-state.home {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink);
+}
+
+.mapdetail {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.mapdetail h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.mapdetail dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.mapdetail dt {
+  color: var(--ink-2);
+}
+
+.mapdetail dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .tile-state .amount {
+    display: none;
+  }
 }

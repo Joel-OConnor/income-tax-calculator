@@ -26,6 +26,18 @@ const SCHEMA = `
     updated     TEXT NOT NULL,
     error       TEXT
   );
+  CREATE TABLE IF NOT EXISTS col_bundle (
+    id             INTEGER PRIMARY KEY CHECK (id = 1),
+    schema_version INTEGER NOT NULL,
+    sha256         TEXT NOT NULL,
+    zips_sha256    TEXT NOT NULL,
+    data           TEXT NOT NULL,
+    updated_at     TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS col_zip (
+    zip  TEXT PRIMARY KEY,
+    data TEXT NOT NULL
+  ) WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS profile (
     id         INTEGER PRIMARY KEY CHECK (id = 1),
     data       TEXT NOT NULL,

@@ -1,8 +1,8 @@
 import { Calculator } from "@/components/Calculator";
 import { EmptyState } from "@/components/EmptyState";
-import { defaultState } from "@/lib/profile";
+import { defaultBudget, defaultState } from "@/lib/profile";
 import { loadSavedState } from "@/server/profile";
-import { firstSync, getBundle, getSyncStatus } from "@/server/sync";
+import { firstSync, getBundle, getCostOfLiving, getSyncStatus } from "@/server/sync";
 
 export const dynamic = "force-dynamic";
 
@@ -15,5 +15,12 @@ export default async function Page() {
 
   const saved = loadSavedState();
   const state = saved && bundle.states[saved.profile.state] ? saved : defaultState;
-  return <Calculator initialBundle={bundle} initialStatus={status} initialState={state} />;
+  return (
+    <Calculator
+      initialBundle={bundle}
+      initialStatus={status}
+      initialState={{ ...state, budget: state.budget ?? defaultBudget }}
+      initialCostOfLiving={getCostOfLiving()}
+    />
+  );
 }

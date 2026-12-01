@@ -59,5 +59,12 @@
         "WY"
       ]
     }
-  ]
+  ],
+  "costOfLiving": {
+    "file": "col.json",
+    "sha256": "e7282183e7f1dec3e8a8fb4128f6446e5133e02d0555fbb5659fa378e3bc6475",
+    "zipsFile": "col-zips.json",
+    "zipsSha256": "7bef33d4424382c76d58633e7e4b369ee8e2a921313e9ca39b9604884cf96aaf",
+    "priceMonth": "2026-10"
+  }
 }

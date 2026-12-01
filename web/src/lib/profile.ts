@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { PayChange, Profile } from "@engine";
+import { BUDGET_LINES } from "@engine";
+import type { BudgetSettings, PayChange, Profile } from "@engine";
 
 const amount = z.strictObject({
   kind: z.enum(["dollars", "percent"]),
@@ -61,15 +62,42 @@ export const ChangeSchema = z.strictObject({
   per: z.enum(["year", "hour"]),
 }) satisfies z.ZodType<PayChange>;
 
+export const BudgetSchema = z.strictObject({
+  level: z.enum(["basic", "moderate", "comfortable"]),
+  zip: z.string().regex(/^\d{5}$/).nullable(),
+  bedrooms: z.number().int().min(0).max(4).nullable(),
+  overrides: z.partialRecord(z.enum(BUDGET_LINES), money),
+  custom: z
+    .array(
+      z.strictObject({
+        id: z.string().min(1).max(40),
+        label: z.string().max(60),
+        monthly: money,
+        replaces: z.enum(["housing", "carPayment"]).optional(),
+      }),
+    )
+    .max(40),
+}) satisfies z.ZodType<BudgetSettings>;
+
 /** Everything the page remembers between visits. */
 export const SavedStateSchema = z.strictObject({
   profile: ProfileSchema,
   change: ChangeSchema,
   pinnedStates: z.array(z.string().regex(/^[A-Z]{2}$/)).max(3),
+  /** Missing from inputs saved before the cost-of-living section existed. */
+  budget: BudgetSchema.optional(),
 });
 export type SavedState = z.infer<typeof SavedStateSchema>;
 
 const none = { kind: "dollars", value: 0 } as const;
+
+export const defaultBudget: BudgetSettings = {
+  level: "moderate",
+  zip: null,
+  bedrooms: null,
+  overrides: {},
+  custom: [],
+};
 
 export const defaultState: SavedState = {
   profile: {
@@ -96,4 +124,5 @@ export const defaultState: SavedState = {
   },
   change: { amount: 10, unit: "percent", per: "year" },
   pinnedStates: [],
+  budget: defaultBudget,
 };

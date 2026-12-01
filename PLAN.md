@@ -334,6 +334,18 @@ Last synced time, dataset version, tax year, sync button, error state.
 9. Tax curve chart.
 10. Saved profiles, limit warnings, state notes.
 
+## Cost of living (added 2026-12-01)
+
+A section after the pay table estimates monthly living costs for the household and takes them out of take-home pay, and a tile map after the state comparison shows what is left over in every state. Method and sources are in `dataset/col/README.md`.
+
+- **Data:** HUD fiscal 2027 fair market rents (by ZIP for 38,430 ZIP codes, a population-weighted county average for each state), USDA food plans for October 2026, BLS Consumer Expenditure Survey 2025 by household size and income fifth, DOL childcare prices (2020 to 2022, inflated with the day care CPI), BEA 2024 regional price parities, NAIC 2024 auto insurance. All read from the official files or pages, so all six groups are `primary`.
+- **Build:** `dataset/col/build_col.py` reads the downloaded files in `dataset/col/raw/` (not committed) plus `manual.json`, writes `dataset/col/generated/`, and `npm run build:data` validates them against `dataset/col/schema.ts` and copies them to `dist/` with their hashes in the manifest.
+- **App:** sync stores the state file in `col_bundle` and the ZIP table in `col_zip`, in the same transaction as tax data. `GET /api/zip/<zip>` returns one ZIP's rent and place. The engine's `estimateBudget` and `livingByState` do the rest in the browser. Saved inputs gained an optional `budget`, so older saves still load.
+- **Levels:** basic, moderate and comfortable follow the second, third and fourth income fifths, with the low-cost, moderate and liberal food plans and a smaller or larger home.
+- **Not double counted:** health insurance premiums and retirement saving, which take-home pay already excludes, and internet, which is split out of household expenses.
+- **Checked:** 17 engine tests, including groceries and childcare worked by hand. Totals for a single adult came within 8 to 21% of EPI's Family Budget Calculator in three places, mostly from transportation.
+- **Gaps:** transportation and gas are national, childcare is 2022 prices brought forward, rent is a renter's 40th-percentile figure, and state averages hide city differences. A next step would be a rural and urban split for car costs (the survey has a table by area type, and the ZIP table already marks metro ZIPs).
+
 ## Later
 
 - State payroll taxes. The 2026 rates and wage caps for all 16 states are already in the state notes with sources, so this is mostly a schema field and a line in the engine. Worth $2,340 a year for a Californian on $180,000.

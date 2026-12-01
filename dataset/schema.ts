@@ -526,6 +526,16 @@ export const Manifest = z.strictObject({
       states: z.array(z.string()),
     }),
   ),
+  /** Cost-of-living data, built from dataset/col/. See dataset/col/schema.ts. */
+  costOfLiving: z
+    .strictObject({
+      file: z.string(),
+      sha256: z.string().regex(/^[0-9a-f]{64}$/),
+      zipsFile: z.string(),
+      zipsSha256: z.string().regex(/^[0-9a-f]{64}$/),
+      priceMonth: z.string(),
+    })
+    .optional(),
 });
 
 export type FilingStatus = z.infer<typeof FilingStatus>;

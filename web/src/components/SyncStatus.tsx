@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Bundle } from "@engine";
+import type { Bundle, CostOfLiving } from "@engine";
 import { timeAgo } from "@/lib/format";
 import type { SyncStatus as Status } from "@/server/sync";
 
 interface Props {
   status: Status;
   taxYear?: number;
-  onSynced: (status: Status, bundle: Bundle | null) => void;
+  onSynced: (status: Status, bundle: Bundle | null, costOfLiving: CostOfLiving | null) => void;
 }
 
 /** Shows when tax data was last pulled and lets the user pull it again. */
@@ -30,8 +30,12 @@ export function SyncStatus({ status, taxYear, onSynced }: Props) {
     try {
       const response = await fetch("/api/sync", { method: "POST" });
       if (!response.ok) throw new Error(`Sync failed (HTTP ${response.status})`);
-      const result = (await response.json()) as { status: Status; bundle: Bundle | null };
-      onSynced(result.status, result.bundle);
+      const result = (await response.json()) as {
+        status: Status;
+        bundle: Bundle | null;
+        costOfLiving: CostOfLiving | null;
+      };
+      onSynced(result.status, result.bundle, result.costOfLiving);
       setNow(Date.now());
     } catch (error) {
       setFailure(error instanceof Error ? error.message : "Sync failed");

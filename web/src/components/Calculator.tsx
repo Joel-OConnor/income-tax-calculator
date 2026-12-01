@@ -1,11 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { applyChange, calculate, marginalRate } from "@engine";
-import type { Bundle } from "@engine";
+import {
+  applyChange,
+  calculate,
+  estimateBudget,
+  livingByState,
+  marginalRate,
+  prepaidFrom,
+} from "@engine";
+import type { BudgetSettings, Bundle, CostOfLiving as Col, ZipPlace } from "@engine";
 import type { SavedState } from "@/lib/profile";
 import type { SyncStatus as Status } from "@/server/sync";
+import { CostOfLiving } from "./CostOfLiving";
+import type { ZipStatus } from "./CostOfLiving";
 import { InputsPanel } from "./InputsPanel";
+import { LivingMap } from "./LivingMap";
 import { PayTable } from "./PayTable";
 import { StateCompare } from "./StateCompare";
 import { StateNotes } from "./StateNotes";
@@ -14,17 +24,23 @@ import { SyncStatus } from "./SyncStatus";
 import { TaxBreakdown } from "./TaxBreakdown";
 import { TaxCurve } from "./TaxCurve";
 
+type PageState = SavedState & { budget: BudgetSettings };
+
 interface Props {
   initialBundle: Bundle;
   initialStatus: Status;
-  initialState: SavedState;
+  initialState: PageState;
+  initialCostOfLiving: Col | null;
 }
 
-export function Calculator({ initialBundle, initialStatus, initialState }: Props) {
+const LEVEL_LABEL = { basic: "Basic", moderate: "Moderate", comfortable: "Comfortable" } as const;
+
+export function Calculator({ initialBundle, initialStatus, initialState, initialCostOfLiving }: Props) {
   const [bundle, setBundle] = useState(initialBundle);
   const [status, setStatus] = useState(initialStatus);
+  const [col, setCol] = useState(initialCostOfLiving);
   const [state, setState] = useState(initialState);
-  const { profile, change, pinnedStates } = state;
+  const { profile, change, pinnedStates, budget: budgetSettings } = state;
 
   // Everything is computed in the browser from the synced data, so results
   // update as the user types.
@@ -33,6 +49,53 @@ export function Calculator({ initialBundle, initialStatus, initialState }: Props
   const scenario = useMemo(() => calculate(scenarioProfile, bundle), [scenarioProfile, bundle]);
   const baseMarginal = useMemo(() => marginalRate(profile, bundle), [profile, bundle]);
   const hasChange = change.amount !== 0;
+
+  // Rent for a ZIP code is looked up on the server, one ZIP at a time.
+  const zip = budgetSettings.zip;
+  const [place, setPlace] = useState<ZipPlace | null>(null);
+  const [zipStatus, setZipStatus] = useState<ZipStatus>(zip ? "loading" : "none");
+  useEffect(() => {
+    if (!zip) {
+      setPlace(null);
+      setZipStatus("none");
+      return;
+    }
+    let cancelled = false;
+    // The old ZIP's rent is not used while the new one loads.
+    setPlace(null);
+    setZipStatus("loading");
+    fetch(`/api/zip/${zip}`)
+      .then(async (r): Promise<[ZipPlace | null, ZipStatus]> => {
+        if (r.ok) return [(await r.json()) as ZipPlace, "found"];
+        return [null, r.status === 404 || r.status === 400 ? "missing" : "error"];
+      })
+      .catch((): [null, ZipStatus] => [null, "error"])
+      .then(([found, next]) => {
+        if (cancelled) return;
+        setPlace(found);
+        setZipStatus(next);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [zip]);
+
+  const budget = useMemo(
+    () => (col ? estimateBudget(profile, budgetSettings, col, place, prepaidFrom(base)) : null),
+    [profile, budgetSettings, col, place, base],
+  );
+  // Every state's taxes and costs. Overrides and the ZIP code do not affect it,
+  // so typing in the budget table does not rerun 51 tax calculations.
+  const { level, bedrooms, custom } = budgetSettings;
+  const living = useMemo(
+    () =>
+      col
+        ? livingByState(profile, { level, bedrooms, custom, zip: null, overrides: {} }, bundle, col)
+        : null,
+    [profile, level, bedrooms, custom, bundle, col],
+  );
+  const switchState = (code: string) =>
+    setState((s) => ({ ...s, profile: { ...s.profile, state: code } }));
 
   // Remember the inputs between visits, saving shortly after the last edit.
   const firstRender = useRef(true);
@@ -58,9 +121,10 @@ export function Calculator({ initialBundle, initialStatus, initialState }: Props
         <SyncStatus
           status={status}
           taxYear={bundle.taxYear}
-          onSynced={(next, nextBundle) => {
+          onSynced={(next, nextBundle, nextCol) => {
             setStatus(next);
             if (nextBundle) setBundle(nextBundle);
+            if (nextCol) setCol(nextCol);
           }}
         />
       </header>
@@ -83,6 +147,27 @@ export function Calculator({ initialBundle, initialStatus, initialState }: Props
             scenarioProfile={scenarioProfile}
             hasChange={hasChange}
           />
+          {col && budget ? (
+            <CostOfLiving
+              profile={profile}
+              settings={budgetSettings}
+              onSettings={(next) => setState((s) => ({ ...s, budget: next }))}
+              budget={budget}
+              takeHome={base.totals.takeHome / 12}
+              place={place}
+              zipStatus={zipStatus}
+              col={col}
+              onUseState={switchState}
+            />
+          ) : (
+            <section className="card">
+              <h2>What&apos;s left after living costs</h2>
+              <p className="sub">
+                No cost-of-living data is stored yet. Run <code>npm run build:data</code>, then Sync
+                now.
+              </p>
+            </section>
+          )}
           <TaxBreakdown base={base} scenario={scenario} hasChange={hasChange} />
           <TaxCurve
             profile={profile}
@@ -97,6 +182,15 @@ export function Calculator({ initialBundle, initialStatus, initialState }: Props
             pinned={pinnedStates}
             onPinned={(codes) => setState((s) => ({ ...s, pinnedStates: codes }))}
           />
+          {living && (
+            <LivingMap
+              rows={living}
+              home={profile.state}
+              levelLabel={LEVEL_LABEL[level]}
+              hasCustom={custom.some((c) => c.monthly > 0)}
+              onUseState={switchState}
+            />
+          )}
           <StateNotes state={bundle.states[profile.state]} taxYear={bundle.taxYear} />
           <p className="foot">
             An estimate for {bundle.taxYear}, not tax advice. It covers wage income taken with the

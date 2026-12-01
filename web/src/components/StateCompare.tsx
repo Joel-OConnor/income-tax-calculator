@@ -100,9 +100,9 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
     <section className="card">
       <h2>The same pay in every state</h2>
       <p className="sub">
-        Your exact inputs, run through each state's income tax. This covers income tax only. Sales
-        tax, property tax, local taxes and cost of living are not part of it, so a state with no
-        income tax is not automatically cheaper to live in.
+        Your exact inputs, run through each state's income tax. This covers income tax only, so a
+        state with no income tax is not automatically cheaper to live in. Where your pay goes
+        furthest, below, adds living costs.
       </p>
 
       <div className="pins">

@@ -14,6 +14,8 @@ It's an estimate, not tax advice.
 - Includes the child tax credit, the earned income credit, and the state versions of both.
 - Compares the same pay across all 50 states and DC.
 - Charts tax against income and marks where the rules change.
+- Estimates monthly living costs for your household by state or ZIP code (rent, groceries, childcare, car, health care and the rest), lets you change any line and add your own like a student loan or a mortgage, and shows what's left of take-home pay.
+- Maps what's left over in every state, after that state's taxes and living costs.
 
 ## Running it
 
@@ -42,6 +44,7 @@ npm test
 - `dataset/`: the tax figures for each year, one JSON file per jurisdiction, each value cited to the publication it came from and marked `primary`, `secondary` or `unverified`. `npm run build:data` validates everything and writes `dataset/dist/`, which the app syncs from at startup. See [dataset/README.md](dataset/README.md).
 - `engine/`: a pure TypeScript library. `calculate(profile, data)` returns the full breakdown. No I/O.
 - `web/`: the Next.js app.
+- `dataset/col/`: the cost-of-living figures (HUD rents by ZIP code, USDA food plans, BLS spending, DOL childcare prices, BEA price levels), with a build script and the method. See [dataset/col/README.md](dataset/col/README.md).
 - `oracle/`: scripts that compare the engine against [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us), an independent open-source tax model. Optional, needs Python.
 
 [PLAN.md](PLAN.md) has the design, what's been checked and how, and what's still left out.
@@ -51,6 +54,8 @@ npm test
 State payroll contributions (disability and paid leave), local income taxes, itemized deductions beyond state income tax, self-employment income, and a spouse's income as a separate input. Each state's page in the app lists the rules it leaves out.
 
 Some 2026 figures weren't published when the data was built, so a few states use 2025 values. `npm run build:data` lists them.
+
+Living costs are typical spending, not a quote. Transportation uses national spending, so it runs low in rural areas, and rent is HUD's fair market rent, which sits a little below the middle of the market.
 
 ## License
 

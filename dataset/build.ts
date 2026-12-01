@@ -10,6 +10,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, join, relative, resolve } from "node:path";
 import { z } from "zod";
 import { Bundle, Federal, Manifest, SCHEMA_VERSION, State } from "./schema.ts";
+import { CostOfLiving, ZipTable } from "./col/schema.ts";
 import type { Confidence } from "./schema.ts";
 
 const root = import.meta.dirname;
@@ -144,6 +145,46 @@ function checkOnly(files: string[]) {
   exitIfErrors();
 }
 
+/**
+ * Validates the cost-of-living files that col/build_col.py generates: their
+ * shape, their citations, and that every state the tax data has is covered.
+ */
+function loadCostOfLiving(taxStates: Set<string>) {
+  const colFile = join(root, "col", "generated", "col.json");
+  const zipsFile = join(root, "col", "generated", "zips.json");
+  if (!existsSync(colFile)) return undefined;
+  const data = parseFile(CostOfLiving, colFile);
+  const zips = parseFile(ZipTable, zipsFile);
+  if (!data || !zips) return undefined;
+
+  const groups = collectGroups(data, "", "col", []);
+  const cited = new Set(groups.flatMap((g) => g.cites));
+  for (const g of groups) {
+    for (const key of g.cites) {
+      if (!(key in data.sources)) fail(colFile, `${g.path} cites unknown source "${key}"`);
+    }
+  }
+  for (const key of Object.keys(data.sources)) {
+    if (!cited.has(key)) fail(colFile, `source "${key}" is never cited`);
+  }
+
+  const covered = {
+    "states": data.states,
+    "rent.values": data.rent.values,
+    "rpp.values": data.rpp.values,
+    "autoInsurance.values": data.autoInsurance.values,
+  };
+  for (const [path, record] of Object.entries(covered)) {
+    const missing = [...taxStates].filter((s) => !(s in record));
+    if (missing.length > 0) fail(colFile, `${path} is missing ${missing.join(", ")}`);
+  }
+  const strays = Object.entries(zips.zips).filter(([, row]) => !(row[0] in data.states));
+  if (strays.length > 0) {
+    fail(zipsFile, `${strays.length} ZIP codes are in states with no data, e.g. ${strays[0][0]}`);
+  }
+  return { data, zips, groups };
+}
+
 function buildAll() {
   const years = readdirSync(srcDir)
     .filter((name) => /^\d{4}$/.test(name))
@@ -177,6 +218,7 @@ function buildAll() {
       });
     }
   }
+  const col = loadCostOfLiving(new Set(built.flatMap((b) => Object.keys(b.bundle.states))));
   exitIfErrors();
 
   mkdirSync(distDir, { recursive: true });
@@ -193,6 +235,25 @@ function buildAll() {
       states,
     });
     printGroups(`\n${bundle.taxYear}: federal + ${states.length} states (${states.join(", ")})`, bundle.taxYear, groups);
+  }
+  if (col) {
+    const colContent = JSON.stringify(col.data) + "\n";
+    const zipsContent = JSON.stringify(col.zips) + "\n";
+    writeFileSync(join(distDir, "col.json"), colContent);
+    writeFileSync(join(distDir, "col-zips.json"), zipsContent);
+    manifest.costOfLiving = {
+      file: "col.json",
+      sha256: createHash("sha256").update(colContent).digest("hex"),
+      zipsFile: "col-zips.json",
+      zipsSha256: createHash("sha256").update(zipsContent).digest("hex"),
+      priceMonth: col.data.priceMonth,
+    };
+    printGroups(
+      `\nCost of living: ${Object.keys(col.data.states).length} states, ` +
+        `${Object.keys(col.zips.zips).length} ZIP codes, prices as of ${col.data.priceMonth}`,
+      0,
+      col.groups,
+    );
   }
   writeFileSync(
     join(distDir, "manifest.json"),

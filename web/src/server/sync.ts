@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Bundle, Manifest } from "@dataset/schema.ts";
+import { COL_SCHEMA_VERSION, CostOfLiving, ZipRow, ZipTable, zipPlace } from "@dataset/col/schema.ts";
+import type { ZipPlace } from "@dataset/col/schema.ts";
 import { db } from "./db";
 
 export interface SyncStatus {
@@ -18,6 +20,8 @@ export interface SyncStatus {
   /** When data was last pulled without error, whether or not anything changed. */
   lastSuccessAt: string | null;
   years: { taxYear: number; version: string; updatedAt: string }[];
+  /** Cost-of-living data in store: the month its prices are from, and when it was stored. */
+  costOfLiving: { priceMonth: string; version: string; updatedAt: string } | null;
 }
 
 /**
@@ -49,7 +53,38 @@ async function readSource(file: string): Promise<string> {
 
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
-async function pull(): Promise<number[]> {
+interface ColDownload {
+  sha: string;
+  zipsSha: string;
+  data: string;
+  zips: [string, string][];
+}
+
+/** Downloads and validates the cost-of-living files when their hashes differ from what is stored. */
+async function pullCostOfLiving(entry: Manifest["costOfLiving"]): Promise<ColDownload | null> {
+  if (!entry) return null;
+  const stored = db().prepare("SELECT sha256, zips_sha256 FROM col_bundle WHERE id = 1").get() as
+    | { sha256: string; zips_sha256: string }
+    | undefined;
+  if (stored?.sha256 === entry.sha256 && stored.zips_sha256 === entry.zipsSha256) return null;
+
+  const text = await readSource(entry.file);
+  if (sha256(text) !== entry.sha256) throw new Error(`${entry.file} does not match the hash in the manifest`);
+  const zipsText = await readSource(entry.zipsFile);
+  if (sha256(zipsText) !== entry.zipsSha256) {
+    throw new Error(`${entry.zipsFile} does not match the hash in the manifest`);
+  }
+  const col = CostOfLiving.parse(JSON.parse(text));
+  const table = ZipTable.parse(JSON.parse(zipsText));
+  return {
+    sha: entry.sha256,
+    zipsSha: entry.zipsSha256,
+    data: JSON.stringify(col),
+    zips: Object.entries(table.zips).map(([zip, row]) => [zip, JSON.stringify(row)]),
+  };
+}
+
+async function pull(): Promise<{ years: number[]; costOfLiving: boolean }> {
   const manifest = Manifest.parse(JSON.parse(await readSource("manifest.json")));
   const stored = new Map(
     (db().prepare("SELECT tax_year, sha256 FROM tax_bundle").all() as {
@@ -79,7 +114,17 @@ async function pull(): Promise<number[]> {
     });
   }
 
-  if (changed.length > 0) {
+  // A problem with the cost-of-living files must not hold back tax data, so it
+  // is reported after the tax years are stored.
+  let col: ColDownload | null = null;
+  let colError: string | null = null;
+  try {
+    col = await pullCostOfLiving(manifest.costOfLiving);
+  } catch (e) {
+    colError = e instanceof Error ? e.message : String(e);
+  }
+
+  if (changed.length > 0 || col) {
     const database = db();
     const upsert = database.prepare(
       `INSERT INTO tax_bundle (tax_year, schema_version, sha256, data, source, updated_at)
@@ -94,13 +139,31 @@ async function pull(): Promise<number[]> {
       for (const c of changed) {
         upsert.run(c.taxYear, c.schemaVersion, c.sha, c.data, dataSource().location, now);
       }
+      if (col) {
+        database
+          .prepare(
+            `INSERT INTO col_bundle (id, schema_version, sha256, zips_sha256, data, updated_at)
+             VALUES (1, ?, ?, ?, ?, ?)
+             ON CONFLICT (id) DO UPDATE SET
+               schema_version = excluded.schema_version, sha256 = excluded.sha256,
+               zips_sha256 = excluded.zips_sha256, data = excluded.data, updated_at = excluded.updated_at`,
+          )
+          .run(COL_SCHEMA_VERSION, col.sha, col.zipsSha, col.data, now);
+        database.exec("DELETE FROM col_zip");
+        const insert = database.prepare("INSERT INTO col_zip (zip, data) VALUES (?, ?)");
+        for (const [zip, row] of col.zips) insert.run(zip, row);
+      }
       database.exec("COMMIT");
     } catch (error) {
       database.exec("ROLLBACK");
       throw error;
     }
   }
-  return changed.map((c) => c.taxYear);
+  if (colError) {
+    const stored = changed.length > 0 ? ` (tax data for ${changed.map((c) => c.taxYear).join(", ")} was updated)` : "";
+    throw new Error(`Cost-of-living data did not sync${stored}: ${colError}`);
+  }
+  return { years: changed.map((c) => c.taxYear), costOfLiving: col !== null };
 }
 
 async function runSync(trigger: "startup" | "manual"): Promise<SyncStatus> {
@@ -109,8 +172,9 @@ async function runSync(trigger: "startup" | "manual"): Promise<SyncStatus> {
   let updated: number[] = [];
   let error: string | null = null;
   try {
-    updated = await pull();
-    status = updated.length > 0 ? "updated" : "unchanged";
+    const result = await pull();
+    updated = result.years;
+    status = updated.length > 0 || result.costOfLiving ? "updated" : "unchanged";
   } catch (e) {
     status = "error";
     error = e instanceof Error ? e.message : String(e);
@@ -164,6 +228,16 @@ export function getSyncStatus(): SyncStatus {
   const years = database
     .prepare("SELECT tax_year, sha256, updated_at FROM tax_bundle ORDER BY tax_year DESC")
     .all() as { tax_year: number; sha256: string; updated_at: string }[];
+  const colRow = database
+    .prepare("SELECT sha256, updated_at, data FROM col_bundle WHERE id = 1")
+    .get() as { sha256: string; updated_at: string; data: string } | undefined;
+  const col = colRow
+    ? {
+        sha256: colRow.sha256,
+        updated_at: colRow.updated_at,
+        priceMonth: (JSON.parse(colRow.data) as { priceMonth?: string }).priceMonth ?? "",
+      }
+    : null;
   const { location, kind } = dataSource();
   return {
     source: location,
@@ -183,7 +257,31 @@ export function getSyncStatus(): SyncStatus {
       version: y.sha256.slice(0, 8),
       updatedAt: y.updated_at,
     })),
+    costOfLiving: col
+      ? { priceMonth: col.priceMonth, version: col.sha256.slice(0, 8), updatedAt: col.updated_at }
+      : null,
   };
+}
+
+/** The stored cost-of-living data, or null when there is none or it does not fit the schema. */
+export function getCostOfLiving(): CostOfLiving | null {
+  const row = db().prepare("SELECT data FROM col_bundle WHERE id = 1").get() as
+    | { data: string }
+    | undefined;
+  if (!row) return null;
+  const parsed = CostOfLiving.safeParse(JSON.parse(row.data));
+  return parsed.success ? parsed.data : null;
+}
+
+/** Rent and place name for a ZIP code, or null when it is not in the data. */
+export function lookupZip(zip: string): ZipPlace | null {
+  if (!/^\d{5}$/.test(zip)) return null;
+  const row = db().prepare("SELECT data FROM col_zip WHERE zip = ?").get(zip) as
+    | { data: string }
+    | undefined;
+  if (!row) return null;
+  const parsed = ZipRow.safeParse(JSON.parse(row.data));
+  return parsed.success ? zipPlace(zip, parsed.data) : null;
 }
 
 /**

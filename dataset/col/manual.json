@@ -1,0 +1,651 @@
+{
+  "_about": "Hand-curated cost-of-living figures. build_col.py merges these with the HUD, BLS and DOL files in raw/ and writes generated/. See README.md.",
+  "sources": {
+    "bea-rpp": {
+      "name": "BEA, SARPP Regional price parities by state, 2024 (released February 19, 2026)",
+      "url": "https://apps.bea.gov/itable/?ReqID=70&step=1"
+    },
+    "bls-cpi": {
+      "name": "BLS CPI-U, all items (CUUR0000SA0) and day care and preschool (CUUR0000SEEB03), U.S. city average, not seasonally adjusted",
+      "url": "https://data.bls.gov/timeseries/CUUR0000SA0"
+    },
+    "usda-food-plans": {
+      "name": "USDA Food Plans: Cost of Food at Home at Three Levels, U.S. Average, October 2026 (issued November 2026)",
+      "url": "https://www.fns.usda.gov/sites/default/files/resource-files/CostofFoodOct2026LowModLib.pdf"
+    },
+    "usda-thrifty": {
+      "name": "USDA Thrifty Food Plan, Cost of Food at Home, U.S. Average, October 2026",
+      "url": "https://www.fns.usda.gov/sites/default/files/resource-files/CostofFoodOct2026Thrifty.pdf"
+    },
+    "usda-akhi": {
+      "name": "USDA Thrifty Food Plan, Alaska and Hawaii, October 2026",
+      "url": "https://www.fns.usda.gov/sites/default/files/resource-files/CostofFoodOct2026AKHI.pdf"
+    },
+    "naic-auto": {
+      "name": "NAIC 2024 Auto Insurance Database Average Premium Supplement, Table 4 (September 2026)",
+      "url": "https://content.naic.org/sites/default/files/2024-adb-average-premium-supplement.pdf"
+    }
+  },
+  "inflation": {
+    "cites": [
+      "bls-cpi"
+    ],
+    "confidence": "primary",
+    "section": "Monthly index values from the BLS public API v1",
+    "priceMonth": "2026-10",
+    "cpiU": {
+      "2025": 321.943,
+      "2026-10": 337.511
+    },
+    "dayCare": {
+      "2020": 311.887,
+      "2021": 317.746,
+      "2022": 330.305,
+      "2026-10": 407.844
+    },
+    "note": "Annual figures are the mean of the monthly values. BLS published no October 2025 value because of the lapse in appropriations, so 2025 is the mean of 11 months."
+  },
+  "food": {
+    "cites": [
+      "usda-food-plans",
+      "usda-thrifty",
+      "usda-akhi"
+    ],
+    "confidence": "primary",
+    "section": "Monthly cost, individuals in 4-person households; footnote 2 for household size; Alaska and Hawaii reference family",
+    "month": "2026-10",
+    "plans": {
+      "thrifty": {
+        "child1": 114.2,
+        "child2_3": 172.6,
+        "child4_5": 188.5,
+        "child6_8": 209.3,
+        "child9_11": 242.0,
+        "f12_13": 223.9,
+        "f14_18": 260.5,
+        "f19_50": 254.2,
+        "f51_70": 236.6,
+        "f71": 261.4,
+        "m12_13": 258.6,
+        "m14_18": 326.5,
+        "m19_50": 319.1,
+        "m51_70": 281.7,
+        "m71": 268.7
+      },
+      "low": {
+        "child1": 165.8,
+        "child2_3": 173.8,
+        "child4_5": 179.5,
+        "child6_8": 262.1,
+        "child9_11": 271.4,
+        "f12_13": 269.9,
+        "f14_18": 271.4,
+        "f19_50": 277.0,
+        "f51_70": 269.4,
+        "f71": 269.0,
+        "m12_13": 317.2,
+        "m14_18": 323.0,
+        "m19_50": 318.5,
+        "m51_70": 299.9,
+        "m71": 296.4
+      },
+      "moderate": {
+        "child1": 186.9,
+        "child2_3": 207.7,
+        "child4_5": 222.4,
+        "child6_8": 305.6,
+        "child9_11": 351.2,
+        "f12_13": 322.9,
+        "f14_18": 322.7,
+        "f19_50": 337.0,
+        "f51_70": 331.9,
+        "f71": 331.2,
+        "m12_13": 393.5,
+        "m14_18": 403.7,
+        "m19_50": 398.9,
+        "m51_70": 376.0,
+        "m71": 365.3
+      },
+      "liberal": {
+        "child1": 227.1,
+        "child2_3": 252.8,
+        "child4_5": 268.8,
+        "child6_8": 357.8,
+        "child9_11": 409.8,
+        "f12_13": 401.7,
+        "f14_18": 399.8,
+        "f19_50": 430.2,
+        "f51_70": 400.4,
+        "f71": 395.9,
+        "m12_13": 462.0,
+        "m14_18": 475.0,
+        "m19_50": 486.8,
+        "m51_70": 450.4,
+        "m71": 448.7
+      }
+    },
+    "sizeAdjustment": [
+      {
+        "upTo": 1,
+        "factor": 1.2
+      },
+      {
+        "upTo": 2,
+        "factor": 1.1
+      },
+      {
+        "upTo": 3,
+        "factor": 1.05
+      },
+      {
+        "upTo": 4,
+        "factor": 1.0
+      },
+      {
+        "upTo": 6,
+        "factor": 0.95
+      },
+      {
+        "upTo": 99,
+        "factor": 0.9
+      }
+    ],
+    "referenceFamily": {
+      "mainland": 1024.6,
+      "AK": 1303.9,
+      "HI": 1582.8
+    },
+    "note": "The thrifty plan's age bands are 14-19 and 20-50, filed here under 14_18 and 19_50. Alaska (Anchorage) and Hawaii (Honolulu) publish only the thrifty reference family, so other plans there are scaled by the ratio of that family's cost to the mainland's."
+  },
+  "rpp": {
+    "cites": [
+      "bea-rpp"
+    ],
+    "confidence": "primary",
+    "section": "Statistics: All items, Goods, Services: Rents, Services: Utilities, Services: Other. Index, United States all items = 100",
+    "year": 2024,
+    "unitedStates": {
+      "allItems": 100.0,
+      "goods": 99.567,
+      "rents": 100.629,
+      "utilities": 98.441,
+      "otherServices": 100.147
+    },
+    "values": {
+      "AK": {
+        "allItems": 102.359,
+        "goods": 106.319,
+        "rents": 93.784,
+        "utilities": 119.021,
+        "otherServices": 102.208
+      },
+      "AL": {
+        "allItems": 88.823,
+        "goods": 96.399,
+        "rents": 61.785,
+        "utilities": 84.643,
+        "otherServices": 96.711
+      },
+      "AR": {
+        "allItems": 86.937,
+        "goods": 93.597,
+        "rents": 58.203,
+        "utilities": 74.731,
+        "otherServices": 95.312
+      },
+      "AZ": {
+        "allItems": 100.677,
+        "goods": 95.361,
+        "rents": 106.804,
+        "utilities": 92.317,
+        "otherServices": 102.808
+      },
+      "CA": {
+        "allItems": 110.72,
+        "goods": 106.098,
+        "rents": 154.346,
+        "utilities": 158.899,
+        "otherServices": 102.591
+      },
+      "CO": {
+        "allItems": 103.052,
+        "goods": 98.727,
+        "rents": 127.359,
+        "utilities": 84.971,
+        "otherServices": 99.613
+      },
+      "CT": {
+        "allItems": 103.61,
+        "goods": 97.33,
+        "rents": 117.048,
+        "utilities": 146.495,
+        "otherServices": 102.658
+      },
+      "DC": {
+        "allItems": 109.901,
+        "goods": 106.502,
+        "rents": 154.984,
+        "utilities": 112.821,
+        "otherServices": 102.964
+      },
+      "DE": {
+        "allItems": 99.808,
+        "goods": 96.155,
+        "rents": 102.015,
+        "utilities": 103.81,
+        "otherServices": 101.235
+      },
+      "FL": {
+        "allItems": 103.414,
+        "goods": 98.059,
+        "rents": 122.107,
+        "utilities": 90.074,
+        "otherServices": 101.324
+      },
+      "GA": {
+        "allItems": 96.293,
+        "goods": 98.929,
+        "rents": 88.694,
+        "utilities": 92.814,
+        "otherServices": 97.343
+      },
+      "HI": {
+        "allItems": 109.951,
+        "goods": 111.562,
+        "rents": 125.304,
+        "utilities": 190.178,
+        "otherServices": 102.898
+      },
+      "IA": {
+        "allItems": 87.762,
+        "goods": 93.73,
+        "rents": 65.322,
+        "utilities": 83.274,
+        "otherServices": 92.927
+      },
+      "ID": {
+        "allItems": 95.494,
+        "goods": 96.311,
+        "rents": 90.027,
+        "utilities": 70.444,
+        "otherServices": 99.015
+      },
+      "IL": {
+        "allItems": 99.958,
+        "goods": 103.832,
+        "rents": 93.944,
+        "utilities": 84.952,
+        "otherServices": 100.156
+      },
+      "IN": {
+        "allItems": 93.329,
+        "goods": 95.509,
+        "rents": 73.926,
+        "utilities": 85.545,
+        "otherServices": 99.145
+      },
+      "KS": {
+        "allItems": 90.068,
+        "goods": 94.027,
+        "rents": 71.156,
+        "utilities": 88.438,
+        "otherServices": 93.816
+      },
+      "KY": {
+        "allItems": 90.159,
+        "goods": 95.967,
+        "rents": 64.313,
+        "utilities": 75.313,
+        "otherServices": 97.25
+      },
+      "LA": {
+        "allItems": 88.207,
+        "goods": 93.7,
+        "rents": 63.104,
+        "utilities": 71.463,
+        "otherServices": 95.706
+      },
+      "MA": {
+        "allItems": 105.757,
+        "goods": 98.82,
+        "rents": 128.068,
+        "utilities": 152.07,
+        "otherServices": 102.852
+      },
+      "MD": {
+        "allItems": 104.959,
+        "goods": 102.524,
+        "rents": 121.079,
+        "utilities": 110.86,
+        "otherServices": 101.596
+      },
+      "ME": {
+        "allItems": 97.05,
+        "goods": 97.171,
+        "rents": 78.94,
+        "utilities": 135.189,
+        "otherServices": 103.191
+      },
+      "MI": {
+        "allItems": 96.217,
+        "goods": 95.993,
+        "rents": 82.332,
+        "utilities": 100.15,
+        "otherServices": 100.933
+      },
+      "MN": {
+        "allItems": 98.621,
+        "goods": 100.519,
+        "rents": 91.281,
+        "utilities": 90.836,
+        "otherServices": 100.213
+      },
+      "MO": {
+        "allItems": 90.817,
+        "goods": 96.299,
+        "rents": 69.88,
+        "utilities": 79.406,
+        "otherServices": 95.169
+      },
+      "MS": {
+        "allItems": 86.953,
+        "goods": 96.219,
+        "rents": 56.456,
+        "utilities": 78.415,
+        "otherServices": 96.09
+      },
+      "MT": {
+        "allItems": 94.645,
+        "goods": 96.006,
+        "rents": 84.648,
+        "utilities": 72.254,
+        "otherServices": 98.715
+      },
+      "NC": {
+        "allItems": 94.326,
+        "goods": 96.621,
+        "rents": 81.364,
+        "utilities": 88.619,
+        "otherServices": 98.186
+      },
+      "ND": {
+        "allItems": 88.959,
+        "goods": 95.701,
+        "rents": 71.421,
+        "utilities": 73.669,
+        "otherServices": 91.158
+      },
+      "NE": {
+        "allItems": 90.103,
+        "goods": 94.101,
+        "rents": 75.174,
+        "utilities": 75.604,
+        "otherServices": 92.98
+      },
+      "NH": {
+        "allItems": 104.165,
+        "goods": 98.578,
+        "rents": 114.947,
+        "utilities": 133.663,
+        "otherServices": 103.879
+      },
+      "NJ": {
+        "allItems": 108.805,
+        "goods": 107.066,
+        "rents": 134.292,
+        "utilities": 114.187,
+        "otherServices": 103.529
+      },
+      "NM": {
+        "allItems": 92.212,
+        "goods": 96.144,
+        "rents": 73.611,
+        "utilities": 77.895,
+        "otherServices": 98.54
+      },
+      "NV": {
+        "allItems": 99.979,
+        "goods": 96.271,
+        "rents": 114.135,
+        "utilities": 90.51,
+        "otherServices": 98.744
+      },
+      "NY": {
+        "allItems": 107.921,
+        "goods": 107.254,
+        "rents": 122.168,
+        "utilities": 134.37,
+        "otherServices": 104.067
+      },
+      "OH": {
+        "allItems": 92.774,
+        "goods": 93.67,
+        "rents": 73.012,
+        "utilities": 95.823,
+        "otherServices": 98.947
+      },
+      "OK": {
+        "allItems": 87.843,
+        "goods": 93.778,
+        "rents": 62.763,
+        "utilities": 73.882,
+        "otherServices": 95.458
+      },
+      "OR": {
+        "allItems": 103.361,
+        "goods": 105.261,
+        "rents": 108.628,
+        "utilities": 107.046,
+        "otherServices": 100.298
+      },
+      "PA": {
+        "allItems": 97.572,
+        "goods": 99.357,
+        "rents": 85.068,
+        "utilities": 109.321,
+        "otherServices": 99.762
+      },
+      "RI": {
+        "allItems": 102.28,
+        "goods": 97.165,
+        "rents": 105.62,
+        "utilities": 146.653,
+        "otherServices": 102.84
+      },
+      "SC": {
+        "allItems": 93.749,
+        "goods": 96.339,
+        "rents": 80.49,
+        "utilities": 88.303,
+        "otherServices": 98.284
+      },
+      "SD": {
+        "allItems": 88.586,
+        "goods": 95.473,
+        "rents": 67.642,
+        "utilities": 79.651,
+        "otherServices": 91.899
+      },
+      "TN": {
+        "allItems": 91.87,
+        "goods": 96.247,
+        "rents": 79.07,
+        "utilities": 72.137,
+        "otherServices": 95.142
+      },
+      "TX": {
+        "allItems": 97.057,
+        "goods": 98.083,
+        "rents": 96.503,
+        "utilities": 87.512,
+        "otherServices": 97.081
+      },
+      "UT": {
+        "allItems": 98.864,
+        "goods": 96.446,
+        "rents": 107.814,
+        "utilities": 78.739,
+        "otherServices": 98.959
+      },
+      "VA": {
+        "allItems": 101.104,
+        "goods": 100.368,
+        "rents": 106.799,
+        "utilities": 92.185,
+        "otherServices": 100.233
+      },
+      "VT": {
+        "allItems": 97.958,
+        "goods": 97.274,
+        "rents": 86.502,
+        "utilities": 125.833,
+        "otherServices": 101.586
+      },
+      "WA": {
+        "allItems": 107.013,
+        "goods": 104.359,
+        "rents": 125.979,
+        "utilities": 92.86,
+        "otherServices": 103.873
+      },
+      "WI": {
+        "allItems": 94.095,
+        "goods": 94.31,
+        "rents": 79.312,
+        "utilities": 89.906,
+        "otherServices": 99.501
+      },
+      "WV": {
+        "allItems": 89.497,
+        "goods": 96.539,
+        "rents": 54.241,
+        "utilities": 92.242,
+        "otherServices": 99.94
+      },
+      "WY": {
+        "allItems": 92.691,
+        "goods": 95.368,
+        "rents": 71.127,
+        "utilities": 78.422,
+        "otherServices": 100.428
+      }
+    },
+    "note": "Read from BEA's interactive table on 2026-12-01. The 2025 figures are due December 10, 2026."
+  },
+  "autoInsurance": {
+    "cites": [
+      "naic-auto"
+    ],
+    "confidence": "primary",
+    "section": "Table 4, Average Expenditure, 2024",
+    "year": 2024,
+    "countrywide": 1431.63,
+    "values": {
+      "AK": 1231.43,
+      "AL": 1178.2,
+      "AR": 1172.35,
+      "AZ": 1471.24,
+      "CA": 1454.27,
+      "CO": 1601.22,
+      "CT": 1564.17,
+      "DC": 1840.36,
+      "DE": 1619.81,
+      "FL": 2017.97,
+      "GA": 1757.98,
+      "HI": 934.69,
+      "IA": 973.17,
+      "ID": 955.98,
+      "IL": 1263.95,
+      "IN": 1019.29,
+      "KS": 1063.82,
+      "KY": 1149.83,
+      "LA": 1880.42,
+      "MA": 1503.52,
+      "MD": 1626.11,
+      "ME": 934.54,
+      "MI": 1630.72,
+      "MN": 1231.57,
+      "MO": 1274.15,
+      "MS": 1314.59,
+      "MT": 1080.94,
+      "NC": 1038.44,
+      "ND": 907.25,
+      "NE": 1108.4,
+      "NH": 1073.18,
+      "NJ": 1748.38,
+      "NM": 1180.17,
+      "NV": 1703.58,
+      "NY": 1980.93,
+      "OH": 1036.52,
+      "OK": 1182.76,
+      "OR": 1269.34,
+      "PA": 1267.1,
+      "RI": 1670.7,
+      "SC": 1497.66,
+      "SD": 1036.93,
+      "TN": 1165.45,
+      "TX": 1578.45,
+      "UT": 1280.96,
+      "VA": 1217.5,
+      "VT": 941.63,
+      "WA": 1416.32,
+      "WI": 1015.35,
+      "WV": 1178.82,
+      "WY": 1011.81
+    },
+    "note": "Average expenditure per insured vehicle, which NAIC describes as what consumers in the state spent on average. Used only as a ratio to the countrywide figure."
+  },
+  "stateNames": {
+    "AL": "Alabama",
+    "AK": "Alaska",
+    "AZ": "Arizona",
+    "AR": "Arkansas",
+    "CA": "California",
+    "CO": "Colorado",
+    "CT": "Connecticut",
+    "DE": "Delaware",
+    "DC": "District of Columbia",
+    "FL": "Florida",
+    "GA": "Georgia",
+    "HI": "Hawaii",
+    "ID": "Idaho",
+    "IL": "Illinois",
+    "IN": "Indiana",
+    "IA": "Iowa",
+    "KS": "Kansas",
+    "KY": "Kentucky",
+    "LA": "Louisiana",
+    "ME": "Maine",
+    "MD": "Maryland",
+    "MA": "Massachusetts",
+    "MI": "Michigan",
+    "MN": "Minnesota",
+    "MS": "Mississippi",
+    "MO": "Missouri",
+    "MT": "Montana",
+    "NE": "Nebraska",
+    "NV": "Nevada",
+    "NH": "New Hampshire",
+    "NJ": "New Jersey",
+    "NM": "New Mexico",
+    "NY": "New York",
+    "NC": "North Carolina",
+    "ND": "North Dakota",
+    "OH": "Ohio",
+    "OK": "Oklahoma",
+    "OR": "Oregon",
+    "PA": "Pennsylvania",
+    "RI": "Rhode Island",
+    "SC": "South Carolina",
+    "SD": "South Dakota",
+    "TN": "Tennessee",
+    "TX": "Texas",
+    "UT": "Utah",
+    "VT": "Vermont",
+    "VA": "Virginia",
+    "WA": "Washington",
+    "WV": "West Virginia",
+    "WI": "Wisconsin",
+    "WY": "Wyoming"
+  }
+}
