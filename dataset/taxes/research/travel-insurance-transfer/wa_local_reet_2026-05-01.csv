@@ -1,0 +1,325 @@
+county,location,reet_location_code,local_rate_pct,effective,source_url
+Adams,Adams County Unincorp.,0100,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Adams,Hatton,0101,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Adams,Lind,0102,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Adams,Othello,0103,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Adams,Ritzville,0104,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Adams,Washtucna,0105,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Asotin,Asotin County Unincorp.,0200,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Asotin,Asotin (City),0201,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Asotin,Clarkston,0202,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,Benton County Unincorp.,0300,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,Benton City,0301,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,Kennewick,0302,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,Prosser,0303,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,Richland,0304,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Benton,West Richland,0305,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Chelan County Unincorp.,0400,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Cashmere,0401,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Chelan (City),0402,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Entiat,0403,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Leavenworth,0404,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Chelan,Wenatchee,0405,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clallam,Clallam County Unincorp.,0500,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clallam,Forks,0501,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clallam,Port Angeles,0502,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clallam,Sequim,0503,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Clark County Unincorp.,0600,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Battle Ground,0601,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Camas,0602,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,La Center,0603,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Ridgefield,0604,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Vancouver,0605,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Washougal,0606,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Clark,Yacolt,0607,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Columbia,Columbia County Unincorp.,0700,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Columbia,Dayton,0701,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Columbia,Starbuck,0702,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Cowlitz County Unincorp.,0800,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Castle Rock,0801,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Kalama,0802,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Kelso,0803,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Longview,0804,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Cowlitz,Woodland,0805,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,Douglas County Unincorp.,0900,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,Bridgeport,0901,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,East Wenatchee,0902,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,Mansfield,0903,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,Rock Island,0904,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Douglas,Waterville,0905,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Ferry,Ferry County Unincorp.,1000,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Ferry,Republic,1001,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Franklin,Franklin County Unincorp.,1100,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Franklin,Connell,1101,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Franklin,Kahlotus,1102,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Franklin,Mesa,1103,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Franklin,Pasco,1104,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Garfield,Garfield County Unincorp.,1200,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Garfield,Pomeroy,1201,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Grant County Unincorp.,1300,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Coulee City,1301,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Electric City,1302,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Ephrata,1303,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,George,1304,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Grand Coulee,1305,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Hartline,1306,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Krupp,1307,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Mattawa,1308,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Moses Lake,1309,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Quincy,1310,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Royal City,1311,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Soap Lake,1312,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Warden,1313,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grant,Wilson Creek,1315,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Grays Harbor County Unincorp.,1400,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Aberdeen,1401,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Cosmopolis,1402,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Elma,1403,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Hoquiam,1404,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,McCleary,1405,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Montesano,1406,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Oakville,1407,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Westport,1408,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Grays Harbor,Ocean Shores,1409,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Island,Island County Unincorp.,1500,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Island,Coupeville,1501,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Island,Langley,1502,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Island,Oak Harbor,1503,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Jefferson,Jefferson County Unincorp.,1600,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Jefferson,Port Townsend,1601,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,King County Unincorp.,1700,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Algona,1701,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Auburn in King County,1702,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Beaux Arts Village,1703,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Bellevue,1704,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Black Diamond,1705,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Bothell in King County,1706,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Carnation,1707,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Clyde Hill,1708,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Des Moines,1709,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Duvall,1710,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Enumclaw,1711,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Covington,1712,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Hunts Point,1713,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Issaquah,1714,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Kent,1715,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Kirkland,1716,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Lake Forest Park,1717,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Medina,1718,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Mercer Island,1719,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Maple Valley,1720,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Normandy Park,1721,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,North Bend,1722,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Pacific in King County,1723,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Redmond,1724,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Renton,1725,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Seattle,1726,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Skykomish,1727,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Snoqualmie,1728,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Tukwila,1729,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Yarrow Point,1730,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Milton in King County,1731,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Federal Way,1732,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,SeaTac,1733,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Burien,1734,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Woodinville,1735,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Newcastle,1736,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Shoreline,1737,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Kenmore,1738,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+King,Sammamish,1739,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kitsap,Kitsap County Unincorp.,1800,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kitsap,Bremerton,1801,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kitsap,Port Orchard,1802,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kitsap,Poulsbo,1803,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kitsap,Bainbridge Island,1804,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,Kittitas County Unincorp.,1900,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,Cle Elum,1901,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,Ellensburg,1902,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,Kittitas (City),1903,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,Roslyn,1904,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Kittitas,South Cle Elum,1905,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Klickitat,Klickitat County Unincorp.,2000,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Klickitat,Bingen,2001,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Klickitat,Goldendale,2002,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Klickitat,White Salmon,2003,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Lewis County Unincorp.,2100,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Centralia,2101,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Chehalis,2102,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Morton,2103,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Mossyrock,2104,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Napavine,2105,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Pe Ell,2106,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Toledo,2107,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Vader,2108,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lewis,Winlock,2109,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Lincoln County Unincorp.,2200,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Almira,2201,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Creston,2202,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Davenport,2203,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Harrington,2204,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Odessa,2205,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Reardan,2206,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Sprague,2207,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Lincoln,Wilbur,2208,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Mason,Mason County Unincorp.,2300,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Mason,Shelton,2301,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Okanogan County Unincorp.,2400,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Brewster,2401,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Conconully,2402,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Coulee Dam,2403,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Elmer City,2404,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Nespelem,2405,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Okanogan (City),2406,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Omak,2407,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Oroville,2408,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Pateros,2409,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Riverside,2410,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Tonasket,2411,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Twisp,2412,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Okanogan,Winthrop,2413,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pacific,Pacific County Unincorp.,2500,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pacific,Ilwaco,2501,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pacific,Long Beach,2502,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pacific,Raymond,2503,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pacific,South Bend,2504,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Pend Oreille County Unincorp.,2600,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Cusick,2601,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Ione,2602,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Metaline,2603,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Metaline Falls,2604,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pend Oreille,Newport,2605,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Pierce County Unincorp.,2700,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Bonney Lake,2701,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Buckley,2702,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Carbonado,2703,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,DuPont,2704,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Eatonville,2705,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Fife,2706,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Fircrest,2707,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Gig Harbor,2708,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Milton in Pierce County,2709,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Orting,2710,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Puyallup,2711,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Roy,2712,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Ruston,2713,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,South Prairie,2714,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Steilacoom,2715,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Sumner,2716,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Tacoma,2717,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Wilkeson,2718,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,University Place,2719,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Edgewood,2720,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Lakewood,2721,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Pacific in Pierce County,2723,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Pierce,Auburn in Pierce County,2724,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+San Juan,San Juan County Unincorp.,2800,2.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+San Juan,Friday Harbor,2801,2.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Skagit County Unincorp.,2900,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Anacortes,2901,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Burlington,2902,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Concrete,2903,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Hamilton,2904,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,La Conner,2905,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Lyman,2906,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Mount Vernon,2907,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skagit,Sedro-Woolley,2908,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skamania,Skamania County Unincorp.,3000,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skamania,North Bonneville,3001,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Skamania,Stevenson,3002,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Snohomish County Unincorp.,3100,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Arlington,3101,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Brier,3102,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Darrington,3103,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Edmonds,3104,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Everett,3105,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Gold Bar,3106,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Granite Falls,3107,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Index,3108,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Lake Stevens,3109,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Lynnwood,3110,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Marysville,3111,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Monroe,3112,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Mountlake Terrace,3113,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Mukilteo,3114,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Snohomish (City),3115,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Stanwood,3116,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Sultan,3117,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Woodway,3118,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Mill Creek,3119,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Snohomish,Bothell in Snohomish County,3120,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Spokane County Unincorp.,3200,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Airway Heights,3201,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Cheney,3202,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Deer Park,3203,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Fairfield,3204,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Latah,3205,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Medical Lake,3206,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Millwood,3207,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Rockford,3208,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Spangle,3209,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Spokane (City),3210,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Waverly,3211,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Liberty Lake,3212,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Spokane,Spokane Valley,3213,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Stevens County Unincorp.,3300,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Chewelah,3301,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Colville,3302,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Kettle Falls,3303,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Marcus,3304,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Northport,3305,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Stevens,Springdale,3306,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Thurston County Unincorp.,3400,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Bucoda,3401,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Lacey,3402,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Olympia,3403,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Rainier,3404,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Tenino,3405,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Tumwater,3406,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Thurston,Yelm,3407,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Wahkiakum,Wahkiakum County Unincorp.,3500,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Wahkiakum,Cathlamet,3501,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Walla Walla,Walla Walla County Unincorp.,3600,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Walla Walla,College Place,3601,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Walla Walla,Prescott,3602,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Walla Walla,Waitsburg,3603,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Walla Walla,Walla Walla (City),3604,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Whatcom County Unincorp.,3700,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Bellingham,3701,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Blaine,3702,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Everson,3703,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Ferndale,3704,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Lynden,3705,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Nooksack,3706,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whatcom,Sumas,3707,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Whitman County Unincorp.,3800,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Albion,3801,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Colfax,3802,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Colton,3803,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Endicott,3804,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Farmington,3805,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Garfield (City),3806,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,LaCrosse,3807,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Lamont,3808,0.00,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Malden,3809,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Oakesdale,3810,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Palouse,3811,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Pullman,3812,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Rosalia,3813,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,St. John,3814,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Tekoa,3815,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Whitman,Uniontown,3816,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Yakima County Unincorp.,3900,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Grandview,3901,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Granger,3902,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Harrah,3903,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Mabton,3904,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Moxee,3905,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Naches,3906,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Selah,3907,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Sunnyside,3908,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Tieton,3909,0.25,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Toppenish,3910,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Union Gap,3911,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Wapato,3912,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Yakima (City),3913,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf
+Yakima,Zillah,3914,0.50,2026-05-01,https://dor.wa.gov/sites/default/files/2026-03/84-0013-May26_REET.pdf

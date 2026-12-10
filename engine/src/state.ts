@@ -164,6 +164,7 @@ export function stateTax(input: StateInput): Breakdown["state"] {
     childCredits: 0,
     earnedIncomeCredit: 0,
     refundableCredit: 0,
+    taxBeforeRefundable: 0,
     tax: 0,
     marginalRate: 0,
     hasLocalIncomeTaxes: rules.hasLocalIncomeTaxes,
@@ -405,6 +406,7 @@ export function stateTax(input: StateInput): Breakdown["state"] {
     childCredits: usedNonrefundable + refundable - (takeRefundable ? offer.refundable : 0),
     earnedIncomeCredit,
     refundableCredit: Math.max(0, -finalTax),
+    taxBeforeRefundable: afterEarnedIncomeCredit - usedNonrefundable,
     tax: finalTax,
     marginalRate: brackets.marginalRate,
   };

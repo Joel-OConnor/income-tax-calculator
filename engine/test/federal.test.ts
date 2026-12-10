@@ -51,17 +51,23 @@ describe("itemizing state income tax", () => {
   it("itemizes when state tax beats the standard deduction", () => {
     const b = calculate(profile(250_000, { state: "OR" }), data);
     expect(b.federal.itemizes).toBe(true);
-    expect(b.federal.deduction).toBe(b.state.tax);
-    expect(b.federal.taxableIncome).toBe(250_000 - b.state.tax);
-    // PolicyEngine US 2.118.6 gives $49,190 for this household.
-    expect(Math.round(b.federal.tax)).toBe(49_190);
+    // Oregon's paid leave and transit tax withholding count as state income tax too.
+    const salt = b.state.tax + b.statePayroll.total;
+    expect(b.federal.deduction).toBeCloseTo(salt, 2);
+    expect(b.federal.taxableIncome).toBeCloseTo(250_000 - salt, 2);
+    // PolicyEngine US 2.118.6 gives $49,190 for this household, leaving the
+    // payroll contributions out of the deduction. They save 32% of themselves.
+    expect(Math.round(b.federal.tax + 0.32 * b.statePayroll.total)).toBe(49_190);
   });
 
   it("caps the deduction, and shrinks the cap above $505,000", () => {
-    // California tax on $450,000 is under the $40,400 cap, so all of it is deducted.
-    const under = calculate(profile(450_000, { state: "CA" }), data);
+    // California tax and SDI on $400,000 are under the $40,400 cap, so all of it is deducted.
+    const under = calculate(profile(400_000, { state: "CA" }), data);
     expect(under.federal.itemizes).toBe(true);
-    expect(under.federal.deduction).toBe(under.state.tax);
+    expect(under.federal.deduction).toBeLessThan(40_400);
+    expect(under.federal.deduction).toBeCloseTo(under.state.tax + under.statePayroll.total, 2);
+    // On $450,000 they pass it.
+    expect(calculate(profile(450_000, { state: "CA" }), data).federal.deduction).toBe(40_400);
     // At $600,000 the cap is $40,400 less 30% of $95,000, which is below the standard deduction.
     const over = calculate(profile(600_000, { state: "CA" }), data);
     expect(over.federal.itemizes).toBe(false);

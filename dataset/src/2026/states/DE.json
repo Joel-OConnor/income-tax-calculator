@@ -42,6 +42,10 @@
     "de-30-1117": {
       "name": "30 Del. C. 1117, earned income tax credit",
       "url": "https://delcode.delaware.gov/title30/c011/sc02/index.html#1117"
+    },
+    "de-payroll-1": {
+      "name": "Delaware Paid Leave (PFML) contribution, employee share, 2026 (official agency page)",
+      "url": "https://laborfiles.delaware.gov/main/pfl/Employer_and_TPAs_Guide_to_DPL.pdf"
     }
   },
   "incomeTax": {
@@ -197,6 +201,22 @@
       "hoh": 110,
       "dependent": 110
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "de-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Delaware Paid Leave (PFML) contribution, employee share",
+        "rate": 0.004,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

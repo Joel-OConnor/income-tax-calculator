@@ -52,6 +52,20 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
     </th>
   );
 
+  // Which state payroll programs Total tax and take-home count for a state, if any.
+  const payrollNote = (row: StateComparison) => {
+    const programs = bundle.states[row.code]?.payrollTaxes?.programs ?? [];
+    if (programs.length > 0) {
+      return (
+        <p className="hint">Total tax includes {programs.map((p) => p.name).join(", ")}.</p>
+      );
+    }
+    if (row.hasStatePayrollTax) {
+      return <p className="hint">Has state payroll programs (such as disability or paid leave) that aren&apos;t included.</p>;
+    }
+    return null;
+  };
+
   const card = (row: StateComparison, isHome: boolean) => (
     <div key={row.code} className={`pin ${isHome ? "home" : ""}`}>
       <h3>
@@ -84,14 +98,9 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
         <dt>Tax as share of gross</dt>
         <dd>{gross > 0 ? pct(row.totalTax / gross) : "0.0%"}</dd>
       </dl>
-      {(row.hasLocalIncomeTaxes || row.hasStatePayrollTax) && (
-        <p className="hint">
-          Not included:{" "}
-          {[row.hasLocalIncomeTaxes && "local income taxes", row.hasStatePayrollTax && "state payroll taxes"]
-            .filter(Boolean)
-            .join(" and ")}
-          .
-        </p>
+      {payrollNote(row)}
+      {row.hasLocalIncomeTaxes && (
+        <p className="hint">Local income taxes vary by place and aren&apos;t included here. The ZIP map below has them.</p>
       )}
     </div>
   );
@@ -100,9 +109,10 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
     <section className="card">
       <h2>The same pay in every state</h2>
       <p className="sub">
-        Your exact inputs, run through each state's income tax. This covers income tax only, so a
-        state with no income tax is not automatically cheaper to live in. Where your pay goes
-        furthest, below, adds living costs.
+        Your exact inputs, run through each state&apos;s income tax and its payroll programs, such as
+        disability insurance and paid leave, which count in Total tax and take-home. Living costs
+        aren&apos;t counted, so a state with no income tax is not automatically cheaper to live in.
+        Where your pay goes furthest, below, adds them.
       </p>
 
       <div className="pins">

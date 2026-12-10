@@ -22,7 +22,13 @@ interface Part {
 // Order and colors are fixed, so a part keeps its color whatever the amounts are.
 const PARTS: Part[] = [
   { key: "federal", label: "Federal income tax", color: "var(--series-1)", ink: "#fff", value: (b) => Math.max(0, b.federal.tax) },
-  { key: "state", label: "State income tax", color: "var(--series-2)", ink: "#fff", value: (b) => Math.max(0, b.state.tax) },
+  {
+    key: "state",
+    label: "State and local tax",
+    color: "var(--series-2)",
+    ink: "#fff",
+    value: (b) => Math.max(0, b.state.tax + b.local.total + b.statePayroll.total),
+  },
   { key: "payroll", label: "Social Security and Medicare", color: "var(--series-3)", ink: "#fff", value: (b) => b.fica.total },
   { key: "saved", label: "Retirement, health and benefits", color: "var(--series-4)", ink: "var(--on-series-4)", value: (b) => b.totals.employeeContributions },
   { key: "home", label: "Take-home", color: "var(--series-neutral)", ink: "var(--ink)", value: (b) => Math.max(0, b.totals.takeHome) },
@@ -87,6 +93,8 @@ const LINES: Line[] = [
   { label: "Gross pay", value: (b) => b.gross.total, total: true },
   { label: "Federal income tax", color: "var(--series-1)", value: (b) => b.federal.tax },
   { label: "State income tax", color: "var(--series-2)", value: (b) => b.state.tax },
+  { label: "Local income tax", color: "var(--series-2)", value: (b) => b.local.total },
+  { label: "State disability, paid leave and similar", color: "var(--series-2)", value: (b) => b.statePayroll.total },
   { label: "Social Security", color: "var(--series-3)", value: (b) => b.fica.socialSecurity },
   { label: "Medicare", color: "var(--series-3)", value: (b) => b.fica.medicare + b.fica.additionalMedicare },
   { label: "Traditional 401k", color: "var(--series-4)", value: (b) => b.contributions.traditional401k },
@@ -245,6 +253,16 @@ export function TaxBreakdown({ base, scenario, hasChange }: Props) {
           }
         />
       </div>
+      {(base.local.items.length > 0 || base.statePayroll.items.length > 0) && (
+        <p className="hint" style={{ marginTop: 12 }}>
+          {base.local.items.length > 0 &&
+            `Local: ${base.local.items.map((i) => `${i.name} ${usd(i.tax)}`).join(", ")}. `}
+          {base.statePayroll.items.length > 0 &&
+            `State programs: ${base.statePayroll.items
+              .map((i) => `${i.name} ${usd(i.tax)}${i.employerChoice ? " (the most your employer can take; some pay it for you)" : ""}`)
+              .join(", ")}.`}
+        </p>
+      )}
     </section>
   );
 }

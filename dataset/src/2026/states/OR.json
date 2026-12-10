@@ -50,6 +50,14 @@
     "or-leg-summary-2026": {
       "name": "Oregon Department of Revenue, 2026 summary of legislation",
       "url": "https://www.oregon.gov/dor/pages/2026-summary-of-legislation.aspx"
+    },
+    "or-payroll-1": {
+      "name": "Paid Leave Oregon, employee contribution, 2026 (official agency page)",
+      "url": "https://www.oregon.gov/dor/forms/FormsPubs/combined-payroll_211-155-2_2026.pdf"
+    },
+    "or-payroll-2": {
+      "name": "Statewide Transit Tax (STT), 2026 (official agency page)",
+      "url": "https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx"
     }
   },
   "incomeTax": {
@@ -325,6 +333,30 @@
         }
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "or-payroll-1",
+      "or-payroll-2"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Paid Leave Oregon, employee contribution",
+        "rate": 0.006,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": false
+      },
+      {
+        "name": "Statewide Transit Tax (STT)",
+        "rate": 0.001,
+        "wageBase": null,
+        "wages": "federal",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

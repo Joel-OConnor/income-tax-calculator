@@ -58,6 +58,10 @@
     "ma-form1-inst-2025": {
       "name": "Massachusetts Department of Revenue, 2025 Form 1 instructions, line 46 (NBER copy)",
       "url": "https://taxsim.nber.org/historical_state_tax_forms/MA/2025/ma-dor-2025-inc-form-1-inst.pdf"
+    },
+    "ma-payroll-1": {
+      "name": "Paid Family and Medical Leave (PFML), employee share, 2026 (official agency page)",
+      "url": "https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator"
     }
   },
   "incomeTax": {
@@ -172,6 +176,22 @@
       "mode": "additional",
       "capPerEarner": 2000
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ma-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Paid Family and Medical Leave (PFML), employee share",
+        "rate": 0.0046,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

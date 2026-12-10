@@ -38,6 +38,10 @@
     "pa-act-45-2025": {
       "name": "Pennsylvania Act 45 of 2025 (HB 416), Working Pennsylvanians Tax Credit",
       "url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/HB0416/PN2576"
+    },
+    "pa-payroll-1": {
+      "name": "Unemployment Compensation (employee withholding), 2026 (official agency page)",
+      "url": "https://www.pa.gov/en/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/employee-withholding.html"
     }
   },
   "incomeTax": {
@@ -86,6 +90,22 @@
     },
     "standardDeduction": null,
     "personalExemption": null
+  },
+  "payrollTaxes": {
+    "cites": [
+      "pa-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Unemployment Compensation (employee withholding)",
+        "rate": 0.0007,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

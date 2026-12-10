@@ -1,0 +1,16 @@
+product,statutory_rate,statutory_unit,per_consumer_unit,consumer_unit,read_date,source_url,note
+beer,18.00,USD per 31-gal barrel (general rate; $16 on first 6M barrels; $3.50 on first 60k for small domestic brewers),0.5806,USD per gallon at $18/bbl,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+wine_still_le16pct,1.07,USD per wine gallon (before small-producer credits),1.07,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+wine_16_21pct,1.57,USD per wine gallon,1.57,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+wine_21_24pct,3.15,USD per wine gallon,3.15,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+wine_sparkling,3.40,USD per wine gallon,3.40,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+wine_artificially_carbonated,3.30,USD per wine gallon,3.30,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+hard_cider,0.226,USD per wine gallon,0.226,USD per gallon,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+distilled_spirits,13.50,USD per proof gallon (general; $2.70 first 100k pg; $13.34 to 22.23M pg),10.80,USD per gallon at 80 proof,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+cigarettes_small,50.33,"USD per 1,000 sticks",1.0066,USD per pack of 20,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+cigarettes_large,105.69,"USD per 1,000 sticks",2.1138,USD per pack of 20,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+small_cigars,50.33,"USD per 1,000",1.0066,USD per pack of 20,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,read from TTB page 2026-12-09
+large_cigars,"52.75% of sales price, max 402.60 per 1,000",percent of manufacturer price,0.4026,USD max per cigar,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,"percent rate 52.75% not captured by the extraction; $402.60 cap per 1,000 read from TTB page"
+vapor_e_cigarettes,none,no federal excise on e-cigarettes/vapor products,0,,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,TTB page lists no such tax
+cannabis,none,no federal excise; federally illegal,0,,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,TTB page lists no such tax
+sweetened_beverages,none,no federal excise,0,,2026-12-09,https://www.ttb.gov/taxes/tax-audit/tax-and-fee-rates,TTB page lists no such tax

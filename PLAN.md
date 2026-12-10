@@ -346,10 +346,18 @@ A section after the pay table estimates monthly living costs for the household a
 - **Checked:** 17 engine tests, including groceries and childcare worked by hand. Totals for a single adult came within 8 to 21% of EPI's Family Budget Calculator in three places, mostly from transportation.
 - **Gaps:** transportation and gas are national, childcare is 2022 prices brought forward, rent is a renter's 40th-percentile figure, and state averages hide city differences. A next step would be a rural and urban split for car costs (the survey has a table by area type, and the ZIP table already marks metro ZIPs).
 
+## ZIP map, local taxes and state payroll programs (added 2026-12-01)
+
+A ZIP code map after the state map prices every ZIP on your pay: take-home after federal, state and local income tax, minus living costs at that ZIP's rent, its metro area's prices and its own combined sales tax. Method, sources and gaps are in `dataset/col/README.md`.
+
+- **Engine:** `calculate(profile, data, local)` takes the local tax keys of a ZIP and adds them (with their effect on federal itemizing), and every state's employee payroll programs (`payrollTaxes` in the state files: CA SDI, NY PFL and DBL, NJ, WA, OR and the rest). `estimateBudget` uses the ZIP's metro price level and swaps the area's typical sales tax for the ZIP's own. `livingByZip` prices every ZIP in about 100 ms by running the tax calculation once per state and set of local taxes.
+- **Data:** 2,288 local income taxes and a sales tax rate for all 33,642 ZCTAs, built from each state's official 2026-10-01 tables by `dataset/col/localtax/` (one module per state, each checked against the official file by a second pass). BEA 2024 price parities for 387 metro areas and each state's nonmetro part. ACS population per ZIP. Bundle schema 6, cost-of-living schema 3.
+- **App:** the ZIP entered in the budget now also brings its local income tax into take-home and the tax breakdown. Sync stores the outlines (`map_shapes`) and serves them and a column table of all ZIPs from `/api/map/shapes` and `/api/map/zips`, versioned by hash so the browser caches them.
+- **Map:** canvas, 33k outlines, drag and pinch or Ctrl-scroll to zoom, hover and click for details, "Use this ZIP for my budget", search, zoom to a state, best and worst ZIPs with 5,000+ people. Color by left over, effective cost (living costs plus state and local tax), living costs, or state and local tax, in steps weighted by population.
+- **Checked:** 236 engine tests, including NYC, Pittsburgh and Philadelphia worked through, CA SDI, NY caps, NJ wage bases, and the ZIP table matching the full calculation. Sales tax averages weighted by population match Tax Foundation's within half a point in 44 states; AL, CO, AK, AR, MO, NM and KS run 0.6 to 1.5 points low, where many ZIPs sit outside the city limits that set most of the rate.
+
 ## Later
 
-- State payroll taxes. The 2026 rates and wage caps for all 16 states are already in the state notes with sources, so this is mostly a schema field and a line in the engine. Worth $2,340 a year for a Californian on $180,000.
-- Local taxes (NYC and similar)
 - Itemized deductions
 - Spouse income as a separate input with its own contributions
 - Saver's credit

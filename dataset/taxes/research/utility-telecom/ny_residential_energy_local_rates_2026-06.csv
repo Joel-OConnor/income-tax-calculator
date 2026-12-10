@@ -1,0 +1,80 @@
+energy_group,jurisdiction,local_rate_pct,source
+gas/propane/electricity/steam,Albany School District (Albany County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Cohoes School District (Albany County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Watervliet School District (Albany County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Allegany County,4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Cattaraugus County (outside the following),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Olean (city),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Salamanca (city),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Auburn (city) (Cayuga County),2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Norwich (city) (Chenango County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Hudson School District (Columbia County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Cortland County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Poughkeepsie School District (Dutchess County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Erie County (outside the following),4.75,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Lackawanna School District,7.75,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Franklin County,2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Gloversville School District (Fulton County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Johnstown School District (Fulton County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Batavia School District (Genesee County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Watertown School District (Jefferson County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Oneida (city) (Madison County),2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Johnstown School District (Montgomery County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Glen Cove School District (Nassau County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Long Beach School District (Nassau County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Niagara County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Lockport (city),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Niagara Falls School District,7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Utica School District (Oneida County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Middletown School District (Orange County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Newburgh School District (outside city) (Orange County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Newburgh School District (inside city) (Orange County),6,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Port Jervis (city) (Orange County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Orleans County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Oswego (city) (Oswego County),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Rensselaer School District (Rensselaer County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Troy School District (Rensselaer County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Schenectady County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Schenectady School District,7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Hornell School District (Steuben County),2.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,St. Lawrence County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Ogdensburg School District (outside city),7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Ogdensburg School District (inside city),7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Suffolk County,2.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Tioga County,3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Tompkins County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Ithaca (city),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Westchester County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Mount Vernon School District (outside city),7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Mount Vernon School District (inside city),7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,New Rochelle School District,6,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Peekskill School District,7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Rye City School District,7,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,White Plains School District,6,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,Yonkers (city),4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+gas/propane/electricity/steam,New York City,4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Allegany County,4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Cattaraugus County (outside the following),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Olean (city),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Salamanca (city),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Auburn (city) (Cayuga County),2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Norwich (city) (Chenango County),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Cortland County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Erie County,4.75,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Franklin County,2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Oneida (city) (Madison County),2,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Niagara County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Orleans County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Oswego (city) (Oswego County),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Schenectady County,4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,St. Lawrence County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Ogdensburg (city),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Suffolk County,2.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Tioga County,3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Tompkins County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Ithaca (city),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Westchester County (outside the following),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Mount Vernon (city),4,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,New Rochelle (city),3,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,Yonkers (city),4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm
+coal/fuel oil/wood,New York City,4.5,https://www.tax.ny.gov/forms/publications/st/pub718r.htm

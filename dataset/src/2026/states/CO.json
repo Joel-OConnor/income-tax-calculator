@@ -42,6 +42,10 @@
     "co-crs-39-22-123-5": {
       "name": "C.R.S. 39-22-123.5, earned income tax credit (2024 official publication of Title 39)",
       "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-39.pdf"
+    },
+    "co-payroll-1": {
+      "name": "FAMLI (Paid Family and Medical Leave Insurance) premium, employee share, 2026 (official agency page)",
+      "url": "https://famli.colorado.gov/employers"
     }
   },
   "incomeTax": {
@@ -218,6 +222,22 @@
         }
       }
     ]
+  },
+  "payrollTaxes": {
+    "cites": [
+      "co-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "FAMLI",
+        "rate": 0.0044,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

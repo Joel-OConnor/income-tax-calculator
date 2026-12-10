@@ -54,6 +54,10 @@
     "mn-m1cwfc-2025": {
       "name": "Minnesota Department of Revenue, 2025 Schedule M1CWFC, Minnesota Child and Working Family Credits",
       "url": "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf"
+    },
+    "mn-payroll-1": {
+      "name": "Minnesota Paid Leave premium, employee share, 2026 (official agency page)",
+      "url": "https://pl.mn.gov/resources/calculators/premium-rate-and-contributions"
     }
   },
   "incomeTax": {
@@ -946,6 +950,22 @@
         }
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "mn-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Minnesota Paid Leave premium, employee share",
+        "rate": 0.0044,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

@@ -38,6 +38,10 @@
     "ct-pa-25-168": {
       "name": "Connecticut Public Act 25-168, section 371 ($250 for filers with a qualifying child)",
       "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00168-R00HB-07287-PA.PDF"
+    },
+    "ct-payroll-1": {
+      "name": "CT Paid Leave contribution, 2026 (official agency page)",
+      "url": "https://www.ctpaidleave.org/How-CT-Paid-Leave-Works/contributions"
     }
   },
   "incomeTax": {
@@ -1584,6 +1588,22 @@
         }
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ct-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "CT Paid Leave contribution",
+        "rate": 0.005,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

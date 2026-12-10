@@ -11,14 +11,47 @@ const GROUP_NAMES: Record<string, string> = {
 };
 
 /** What the numbers for this state do not capture, and how fresh its data is. */
-export function StateNotes({ state, taxYear }: { state: State; taxYear: number }) {
+export function StateNotes({
+  state,
+  taxYear,
+  local,
+  localNotes,
+  zipState,
+}: {
+  state: State;
+  taxYear: number;
+  /** Local income taxes the calculation included, for the ZIP code in use. */
+  local: { name: string }[];
+  /** What to know about this state's local taxes, from the data. */
+  localNotes: string[];
+  /** The state of the budget's ZIP code, or null when no ZIP is in use. */
+  zipState: { code: string; name: string } | null;
+}) {
   const notes: string[] = [];
   const { rules, incomeTax } = state;
 
-  if (rules.hasLocalIncomeTaxes) {
-    notes.push("Local income taxes (city, county or school district) are not included.");
+  if (local.length > 0) {
+    notes.push(`Includes local income tax for your ZIP code: ${local.map((l) => l.name).join(", ")}.`);
+  } else if (rules.hasLocalIncomeTaxes) {
+    const where = "Local income taxes (city, county or school district) apply in parts of the state.";
+    if (zipState?.code === state.jurisdiction) {
+      notes.push(`${where} Your ZIP code has none.`);
+    } else if (zipState) {
+      notes.push(
+        `${where} Your budget's ZIP code is in ${zipState.name}, so no local income tax for ${state.name} is included.`,
+      );
+    } else {
+      notes.push(`${where} Enter a ZIP code in the budget to include yours.`);
+    }
   }
-  if (rules.hasStatePayrollTax) {
+  notes.push(...localNotes);
+  if (state.payrollTaxes) {
+    const choice = state.payrollTaxes.programs.some((p) => p.employerChoice);
+    notes.push(
+      `Includes the employee share of ${state.payrollTaxes.programs.map((p) => p.name).join(", ")}.` +
+        (choice ? " Where your employer decides how much you pay, the most it can be is used." : ""),
+    );
+  } else if (rules.hasStatePayrollTax) {
     notes.push("State payroll taxes such as disability or paid leave contributions are not included.");
   }
 

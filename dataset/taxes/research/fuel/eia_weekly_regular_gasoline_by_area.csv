@@ -1,0 +1,29 @@
+sheet,series_key,series_name,latest_week,latest_price_usd_gal,avg_last_52_weeks,n_weeks,avg_2026_ytd,n_weeks_2026
+Data 3,EMM_EPMR_PTE_NUS_DPG,Weekly U.S. Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.464,3.796,52,3.854,49
+Data 3,EMM_EPMR_PTE_R10_DPG,Weekly East Coast Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.425,3.67,52,3.722,49
+Data 3,EMM_EPMR_PTE_R1X_DPG,Weekly New England (PADD 1A) Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.511,3.769,52,3.822,49
+Data 3,EMM_EPMR_PTE_R1Y_DPG,Weekly Central Atlantic (PADD 1B) Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.704,3.851,52,3.905,49
+Data 3,EMM_EPMR_PTE_R1Z_DPG,Weekly Lower Atlantic (PADD 1C) Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.232,3.531,52,3.582,49
+Data 3,EMM_EPMR_PTE_R20_DPG,Weekly Midwest Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.166,3.598,52,3.657,49
+Data 3,EMM_EPMR_PTE_R30_DPG,Weekly Gulf Coast Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.003,3.344,52,3.4,49
+Data 3,EMM_EPMR_PTE_R40_DPG,Weekly Rocky Mountain Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.26,3.719,52,3.794,49
+Data 3,EMM_EPMR_PTE_R50_DPG,Weekly West Coast Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,4.614,4.918,52,4.987,49
+Data 3,EMM_EPMR_PTE_SCA_DPG,Weekly California Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,5.132,5.292,52,5.365,49
+Data 3,EMM_EPMR_PTE_SCO_DPG,Weekly Colorado Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.104,3.596,52,3.678,49
+Data 3,EMM_EPMR_PTE_SFL_DPG,Weekly Florida Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.358,3.6,52,3.653,49
+Data 3,EMM_EPMR_PTE_SMA_DPG,Weekly Massachusetts Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.449,3.744,52,3.796,49
+Data 3,EMM_EPMR_PTE_SMN_DPG,Weekly Minnesota Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.181,3.594,52,3.646,49
+Data 3,EMM_EPMR_PTE_SNY_DPG,Weekly New York Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.677,3.835,52,3.888,49
+Data 3,EMM_EPMR_PTE_SOH_DPG,Weekly Ohio Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,2.824,3.625,52,3.682,49
+Data 3,EMM_EPMR_PTE_STX_DPG,Weekly Texas Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,2.948,3.304,52,3.358,49
+Data 3,EMM_EPMR_PTE_SWA_DPG,Weekly Washington Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,4.281,4.85,52,4.913,49
+Data 3,EMM_EPMR_PTE_YBOS_DPG,"Weekly Boston, MA Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon)",2026-12-07,3.493,3.769,52,3.823,49
+Data 3,EMM_EPMR_PTE_YORD_DPG,Weekly Chicago Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.692,4.016,52,4.076,49
+Data 3,EMM_EPMR_PTE_YCLE_DPG,"Weekly Cleveland, OH Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon)",2026-12-07,2.886,3.695,52,3.754,49
+Data 3,EMM_EPMR_PTE_YDEN_DPG,Weekly Denver Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,2.986,3.572,52,3.654,49
+Data 3,EMM_EPMR_PTE_Y44HO_DPG,Weekly Houston Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,2.969,3.286,52,3.344,49
+Data 3,EMM_EPMR_PTE_Y05LA_DPG,Weekly Los Angeles Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,5.085,5.271,52,5.343,49
+Data 3,EMM_EPMR_PTE_YMIA_DPG,"Weekly Miami, FL Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon)",2026-12-07,3.397,3.659,52,3.712,49
+Data 3,EMM_EPMR_PTE_Y35NY_DPG,Weekly New York City Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,3.573,3.767,52,3.824,49
+Data 3,EMM_EPMR_PTE_Y05SF_DPG,Weekly San Francisco Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon),2026-12-07,5.162,5.347,52,5.426,49
+Data 3,EMM_EPMR_PTE_Y48SE_DPG,"Weekly Seattle, WA Regular All Formulations Retail Gasoline Prices  (Dollars per Gallon)",2026-12-07,4.526,5.07,52,5.128,49

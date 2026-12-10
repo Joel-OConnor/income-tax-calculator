@@ -22,6 +22,8 @@ interface Props {
   base: Breakdown;
   scenario: Breakdown;
   hasChange: boolean;
+  /** Local tax keys for the ZIP code in use, so the curve matches the rest of the page. */
+  local: string[];
 }
 
 interface Row {
@@ -45,7 +47,7 @@ const SAMPLES = 200;
 const SERIES = [
   { key: "total", label: "Total tax", color: "var(--ink)" },
   { key: "federal", label: "Federal income tax", color: "var(--series-1)" },
-  { key: "state", label: "State income tax", color: "var(--series-2)" },
+  { key: "state", label: "State and local tax", color: "var(--series-2)" },
   { key: "payroll", label: "Social Security and Medicare", color: "var(--series-3)" },
 ] as const;
 
@@ -59,8 +61,8 @@ function crossing(low: number, high: number, reached: (basePay: number) => boole
   return high;
 }
 
-function buildCurve(profile: Profile, bundle: Bundle, maxGross: number) {
-  const at = (basePay: number) => calculate(withBasePay(profile, basePay), bundle);
+function buildCurve(profile: Profile, bundle: Bundle, maxGross: number, local: string[]) {
+  const at = (basePay: number) => calculate(withBasePay(profile, basePay), bundle, local);
   const maxBase = Math.max(0, maxGross - profile.bonus);
   const samples = Array.from({ length: SAMPLES + 1 }, (_, i) => {
     const basePay = (maxBase * i) / SAMPLES;
@@ -74,7 +76,7 @@ function buildCurve(profile: Profile, bundle: Bundle, maxGross: number) {
       gross: b.gross.total,
       total: b.totals.tax,
       federal: b.federal.tax,
-      state: b.state.tax,
+      state: b.state.tax + b.local.total + b.statePayroll.total,
       payroll: b.fica.total,
       marginal: step > 0 ? (b.totals.tax - previous.totals.tax) / step : 0,
     };
@@ -166,15 +168,15 @@ function RateTip({ row }: { row?: Row }) {
   );
 }
 
-export function TaxCurve({ profile, bundle, base, scenario, hasChange }: Props) {
+export function TaxCurve({ profile, bundle, base, scenario, hasChange, local }: Props) {
   const maxGross = useMemo(() => {
     const top = Math.max(base.gross.total, hasChange ? scenario.gross.total : 0);
     return Math.max(250_000, Math.ceil((top * 1.6) / 50_000) * 50_000);
   }, [base.gross.total, scenario.gross.total, hasChange]);
 
   const { rows, markers } = useMemo(
-    () => buildCurve(profile, bundle, maxGross),
-    [profile, bundle, maxGross],
+    () => buildCurve(profile, bundle, maxGross, local),
+    [profile, bundle, maxGross, local],
   );
 
   const axis = {
@@ -341,7 +343,7 @@ export function TaxCurve({ profile, bundle, base, scenario, hasChange }: Props) 
               <tr>
                 <th className="num">Gross pay</th>
                 <th className="num">Federal</th>
-                <th className="num">State</th>
+                <th className="num">State and local</th>
                 <th className="num">Social Security and Medicare</th>
                 <th className="num">Total tax</th>
                 <th className="num">Tax on the next dollar</th>

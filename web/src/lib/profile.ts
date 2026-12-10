@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { BUDGET_LINES } from "@engine";
-import type { BudgetSettings, PayChange, Profile } from "@engine";
+import { BUDGET_LINES, RENTING } from "@engine";
+import type { BudgetSettings, CustomExpense, HomeSettings, PayChange, Profile } from "@engine";
 
 const amount = z.strictObject({
   kind: z.enum(["dollars", "percent"]),
@@ -62,22 +62,48 @@ export const ChangeSchema = z.strictObject({
   per: z.enum(["year", "hour"]),
 }) satisfies z.ZodType<PayChange>;
 
-export const BudgetSchema = z.strictObject({
-  level: z.enum(["basic", "moderate", "comfortable"]),
-  zip: z.string().regex(/^\d{5}$/).nullable(),
-  bedrooms: z.number().int().min(0).max(4).nullable(),
-  overrides: z.partialRecord(z.enum(BUDGET_LINES), money),
-  custom: z
-    .array(
-      z.strictObject({
-        id: z.string().min(1).max(40),
-        label: z.string().max(60),
-        monthly: money,
-        replaces: z.enum(["housing", "carPayment"]).optional(),
-      }),
-    )
-    .max(40),
-}) satisfies z.ZodType<BudgetSettings>;
+const HomeSchema = z.strictObject({
+  own: z.boolean(),
+  value: money.nullable(),
+  payment: money.nullable(),
+  escrow: z.boolean(),
+}) satisfies z.ZodType<HomeSettings>;
+
+export const BudgetSchema = z
+  .strictObject({
+    level: z.enum(["basic", "moderate", "comfortable"]),
+    zip: z.string().regex(/^\d{5}$/).nullable(),
+    bedrooms: z.number().int().min(0).max(4).nullable(),
+    overrides: z.partialRecord(z.enum(BUDGET_LINES), money),
+    custom: z
+      .array(
+        z.strictObject({
+          id: z.string().min(1).max(40),
+          label: z.string().max(60),
+          monthly: money,
+          /** "housing" is from before owning was its own setting: a mortgage that stood in for rent. */
+          replaces: z.enum(["housing", "carPayment"]).optional(),
+        }),
+      )
+      .max(40),
+    /** Missing from budgets saved before owning was its own setting. */
+    home: HomeSchema.optional(),
+  })
+  .transform(({ home, custom, ...rest }): BudgetSettings => {
+    // An old mortgage row becomes the home's payment. Its preset was named
+    // "Mortgage, property tax and insurance", so the payment is taken as escrowed.
+    const payments = custom.filter((c) => c.replaces === "housing");
+    const kept = custom.filter((c): c is CustomExpense => c.replaces !== "housing");
+    if (home || payments.length === 0) return { ...rest, custom: kept, home: home ?? RENTING };
+    // While a mortgage row stood in for rent, the housing line was utilities, so its override moves.
+    const { housing, ...overrides } = rest.overrides;
+    return {
+      ...rest,
+      overrides: housing === undefined || overrides.utilities !== undefined ? overrides : { ...overrides, utilities: housing },
+      custom: kept,
+      home: { own: true, value: null, payment: payments.reduce((a, c) => a + c.monthly, 0), escrow: true },
+    };
+  }) satisfies z.ZodType<BudgetSettings>;
 
 /** Everything the page remembers between visits. */
 export const SavedStateSchema = z.strictObject({
@@ -97,6 +123,7 @@ export const defaultBudget: BudgetSettings = {
   bedrooms: null,
   overrides: {},
   custom: [],
+  home: RENTING,
 };
 
 export const defaultState: SavedState = {

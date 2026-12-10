@@ -1,0 +1,26 @@
+state,jurisdiction,tax,usd_per_gal,effective,applies_to,source_url,how_read
+IL,DuPage County,county motor fuel tax,0.1,2026-07-01..2027-06-30,retail motor fuel,https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-22.pdf,IDOR bulletin FY 2026-22 read from PDF
+IL,Lake County,county motor fuel tax,0.049,2026-07-01..2027-06-30,retail motor fuel,https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-22.pdf,IDOR bulletin FY 2026-22 read from PDF
+IL,McHenry County,county motor fuel tax,0.087,2026-07-01..2027-06-30,retail motor fuel,https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-22.pdf,IDOR bulletin FY 2026-22 read from PDF
+IL,Will County,county motor fuel tax,0.051,2026-07-01..2027-06-30,retail motor fuel,https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-22.pdf,IDOR bulletin FY 2026-22 read from PDF
+IL,Kane County,county motor fuel tax,0.08,2026-07-01,retail motor fuel (5.0c through 2026-06-30),https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/bulletins/documents/2026/fy-2026-20.pdf,IDOR bulletin FY 2026-20 read from PDF
+IL,Chicago (city),vehicle fuel tax,0.08,2021-01-01,vehicle fuel purchased in the city,https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list/vehicle_fuel_tax.html,city tax page read with curl
+IL,Cook County,gasoline and diesel fuel tax,,,,https://www.cookcountyil.gov/service/gasoline-and-diesel-fuel-tax,"page fetched but it does not state the rate; commonly cited as 6c/gal, NOT verified this session"
+IL,Municipalities (many),municipal motor fuel tax,,,,https://mytax.illinois.gov/,IDOR MyTax Illinois Tax Rate Finder is the lookup; no bulk file found; not read
+HI,City & County of Honolulu,county fuel tax,0.165,"2020-07-01 schedule, printed in Oct 2026 report",highway gasoline and diesel,https://files.hawaii.gov/tax/stats/monthly/202610fuels.pdf,DOTAX monthly liquid fuel report read from PDF
+HI,County of Maui,county fuel tax,0.24,"2020-07-01 schedule, printed in Oct 2026 report",highway gasoline and diesel,https://files.hawaii.gov/tax/stats/monthly/202610fuels.pdf,DOTAX monthly liquid fuel report read from PDF
+HI,County of Hawai'i,county fuel tax,0.23,"2020-07-01 schedule, printed in Oct 2026 report",highway gasoline and diesel,https://files.hawaii.gov/tax/stats/monthly/202610fuels.pdf,DOTAX monthly liquid fuel report read from PDF
+HI,County of Kaua'i,county fuel tax,0.17,"2020-07-01 schedule, printed in Oct 2026 report",highway gasoline and diesel,https://files.hawaii.gov/tax/stats/monthly/202610fuels.pdf,DOTAX monthly liquid fuel report read from PDF
+MS,Harrison County,seawall tax,0.03,as of EIA July 2026 table,gasoline only,https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx,EIA table note; Mississippi DOR page not opened
+MS,Hancock County,seawall tax,0.03,as of EIA July 2026 table,gasoline only,https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx,EIA table note; Mississippi DOR page not opened
+MS,Jackson County,seawall tax,0.03,as of EIA July 2026 table,gasoline only,https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx,EIA table note; Mississippi DOR page not opened
+AL,Bullock County,county fuel tax (ADOR administered),0.03,page as of 2026-12-09,gasoline and diesel,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Cherokee County,county fuel tax (ADOR administered),0.01,page as of 2026-12-09,gasoline and diesel,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Cullman County,county fuel tax (ADOR administered),0.01,page as of 2026-12-09,gasoline only,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Jackson County,county fuel tax (ADOR administered),0.03,page as of 2026-12-09,gasoline and diesel,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Lowndes County,county fuel tax (ADOR administered),0.02,page as of 2026-12-09,gasoline and diesel,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Marshall County,county fuel tax (ADOR administered),0.01,page as of 2026-12-09,"gasoline, diesel and other",https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Walker County,county fuel tax (ADOR administered),0.0125,page as of 2026-12-09,gasoline; 1c inside cities/towns whose own gasoline tax is 0.25c or more,https://www.revenue.alabama.gov/tax-types/county-fuel-taxes/,ADOR page read with curl
+AL,Other counties and cities,locally administered gasoline taxes,,,ADOR says 0.5c to 9c,https://www.revenue.alabama.gov/tax-types/terminal-excise-tax-gasoline-and-diesel-fuel-taxes/,range quoted from a search result of the ADOR page; no table; not read
+OR,Cities and counties (list on ODOT page),local fuel tax,,,,https://www.oregon.gov/odot/FTG/Pages/Current%20Fuel%20Tax%20Rates.aspx,list is rendered by script; not readable with curl; needs a browser
+WA,Counties bordering Canada,border area motor fuel tax option,0.01,as of EIA July 2026 table,,https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx,EIA table note only

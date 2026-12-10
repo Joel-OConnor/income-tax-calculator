@@ -77,9 +77,9 @@ export function applyChange(profile: Profile, change: PayChange): Profile {
  * and state. Measured by adding `step` dollars of pay, so it reflects
  * phase-outs and credits as well as brackets.
  */
-export function marginalRate(profile: Profile, data: Bundle, step = 100): number {
-  const base = calculate(profile, data).totals.tax;
-  const bumped = calculate({ ...profile, bonus: profile.bonus + step }, data).totals.tax;
+export function marginalRate(profile: Profile, data: Bundle, step = 100, local: string[] = []): number {
+  const base = calculate(profile, data, local).totals.tax;
+  const bumped = calculate({ ...profile, bonus: profile.bonus + step }, data, local).totals.tax;
   return (bumped - base) / step;
 }
 
@@ -144,14 +144,16 @@ export function taxCurve(
   data: Bundle,
   maxBasePay: number,
   points = 200,
+  local: string[] = [],
 ): CurvePoint[] {
   return Array.from({ length: points + 1 }, (_, i) => {
-    const b: Breakdown = calculate(withBasePay(profile, (maxBasePay * i) / points), data);
+    const b: Breakdown = calculate(withBasePay(profile, (maxBasePay * i) / points), data, local);
     return {
       gross: b.gross.total,
       federal: b.federal.tax,
       fica: b.fica.total,
-      state: b.state.tax,
+      // State and local income tax, with state payroll programs.
+      state: b.state.tax + b.local.total + b.statePayroll.total,
       totalTax: b.totals.tax,
       takeHome: b.totals.takeHome,
     };

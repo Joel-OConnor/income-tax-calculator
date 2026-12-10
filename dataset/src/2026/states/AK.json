@@ -10,6 +10,10 @@
     "ak-ui-2026": {
       "name": "Alaska Department of Labor, 2026 unemployment insurance tax rates",
       "url": "https://labor.alaska.gov/estax/2026-experience-rates.html"
+    },
+    "ak-payroll-1": {
+      "name": "Unemployment insurance (employee contribution), 2026 (official agency page)",
+      "url": "https://labor.alaska.gov/estax/2026-experience-rates.html"
     }
   },
   "incomeTax": {
@@ -18,6 +22,22 @@
       "tf-2026"
     ],
     "confidence": "secondary"
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ak-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Unemployment insurance (employee contribution)",
+        "rate": 0.005,
+        "wageBase": 54200,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

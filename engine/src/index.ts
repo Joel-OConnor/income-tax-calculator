@@ -5,19 +5,26 @@ export {
   estimateBudget,
   household,
   livingByState,
+  livingByZip,
   prepaidFrom,
+  RENTING,
 } from "./budget.ts";
+export { localTaxAmount, localTaxes, statePayrollTaxes } from "./local.ts";
 export type {
   Budget,
   BudgetLevel,
   BudgetLine,
   BudgetLineKey,
+  BudgetProperty,
   BudgetSettings,
   CostOfLiving,
   CustomExpense,
+  HomeSettings,
   Prepaid,
   StateLiving,
+  ZipLivingTable,
   ZipPlace,
+  ZipPrices,
 } from "./budget.ts";
 export { childAges, DEFAULT_CHILD_AGE } from "./state.ts";
 export {

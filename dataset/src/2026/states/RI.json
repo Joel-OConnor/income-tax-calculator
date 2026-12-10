@@ -34,6 +34,10 @@
     "rigl-44-30-2-6": {
       "name": "R.I. Gen. Laws 44-30-2.6(c)(2)(N), earned income credit",
       "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm"
+    },
+    "ri-payroll-1": {
+      "name": "Temporary Disability Insurance / Temporary Caregiver Insurance (TDI/TCI), 2026 (official agency page)",
+      "url": "https://dlt.ri.gov/press-releases/2026-tax-rates-unemployment-insurance-and-temporary-disability-insurance"
     }
   },
   "incomeTax": {
@@ -306,6 +310,22 @@
         }
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ri-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Temporary Disability Insurance / Temporary Caregiver Insurance",
+        "rate": 0.011,
+        "wageBase": 100000,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

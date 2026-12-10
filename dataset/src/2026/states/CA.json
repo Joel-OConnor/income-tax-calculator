@@ -34,6 +34,10 @@
     "ca-rtc-17052": {
       "name": "California Revenue and Taxation Code section 17052, earned income tax credit",
       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17052"
+    },
+    "ca-payroll-1": {
+      "name": "State Disability Insurance (SDI, includes PFL), 2026 (official agency page)",
+      "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/"
     }
   },
   "incomeTax": {
@@ -478,6 +482,22 @@
       "hoh": 158,
       "dependent": 491
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ca-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "State Disability Insurance (SDI, includes PFL)",
+        "rate": 0.013,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

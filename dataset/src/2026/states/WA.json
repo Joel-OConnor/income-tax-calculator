@@ -14,6 +14,14 @@
     "seattle-payroll-expense": {
       "name": "City of Seattle, payroll expense tax",
       "url": "https://www.seattle.gov/city-finance/business-taxes-and-licenses/seattle-taxes/payroll-expense-tax"
+    },
+    "wa-payroll-1": {
+      "name": "Paid Family and Medical Leave, employee premium, 2026 (official agency page)",
+      "url": "https://paidleave.wa.gov/employer-roles-responsibilities/"
+    },
+    "wa-payroll-2": {
+      "name": "WA Cares Fund (long-term care) premium, 2026 (official agency page)",
+      "url": "https://paidleave.wa.gov/employer-roles-responsibilities/"
     }
   },
   "incomeTax": {
@@ -23,6 +31,30 @@
     ],
     "confidence": "secondary",
     "note": "Washington taxes long-term capital gains only. Wages are not taxed."
+  },
+  "payrollTaxes": {
+    "cites": [
+      "wa-payroll-1",
+      "wa-payroll-2"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Paid Family and Medical Leave, employee premium",
+        "rate": 0.008072,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      },
+      {
+        "name": "WA Cares Fund (long-term care) premium",
+        "rate": 0.0058,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

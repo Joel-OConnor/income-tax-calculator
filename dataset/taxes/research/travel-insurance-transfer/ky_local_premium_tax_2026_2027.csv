@@ -1,0 +1,418 @@
+tax_code,amended_flag,jurisdiction,jurisdiction_code,kind,fire_allied,casualty_liability,automobile,inland_marine,health,life,all_other,min_tax_fee,period,source_url
+27,,Adairville,0121,city,10%,5%,5%,10%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+11,,Albany,0122,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Alexandria,0123,city,10%,10%,10%,10%,None,None,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Allen,0237,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Anchorage,0124,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Anderson County,0852,county,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+41,,Arlington,0239,city,8%,8%,8%,8%,8%,8%,8%,25.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ashland,0003,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+16,,Auburn,0125,city,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Audubon Park,0126,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Augusta,0030,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bancroft,0240,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Barbourmeade,0242,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Barbourville,0031,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bardwell,0127,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+19,,Barlow,0243,city,3% or 7%,3% or 7%,3% or 7%,3% or 7%,3% or 7%,3% or 7%,3% or 7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+17,,Beattyville,0128,city,8%,8%,8%,8%,4%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Beaver Dam,0033,city,6.9%,6.9%,6.9%,6.9%,None,None,6.9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bedford,0244,city,11%,11%,11%,11%,11%,11%,11%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Beechwood Village,0129,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+E,,Bell County,0856,county,7%,7%,7%,7%,None,7%,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bellemeade,0247,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bellevue,0034,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bellewood,0248,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Benham,1046,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Benton,0035,city,7.5%,7.5%,7.5%,7.5%,7.5%,$18.75 Flat,7.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Berea,0036,city,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Berry,0249,city,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Blue Ridge Manor,0251,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+07,,Bowling Green,0004,city,7%,2%,2%,7%,2%,2%,7%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Bradfordsville,0254,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brandenburg,0132,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+30,,Breckinridge County,0863,county,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Briarwood,0256,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brodhead,0259,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Broeck Pointe,0455,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bromley,0133,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brooksville,0134,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brownsboro Farm,0260,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brownsboro Village,1015,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Brownsville,0135,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Buckhorn,1048,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Bullitt County,0864,county,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Burgin,0136,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Burkesville,0137,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Burnside,0138,city,9%,9%,9%,9%,9%,9%,9%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Butler,0139,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cadiz,0140,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Calhoun,0141,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,California,0264,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+54,,Calloway County,1047,county,None,None,7%,None,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Calvert City,0037,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cambridge,0266,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Campbell County,0868,county,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Campbellsburg,0142,city,12%,12%,12%,12%,12%,12%,12%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Campbellsville,0011,city,10%,10%,10%,10%,10%,2%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Campton,0267,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Caneyville,0268,city,5.2%,5.2%,5.2%,5.2%,None,None,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Carlisle,0038,city,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Carlisle County,1035,county,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Carrollton,0039,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Carter County,0870,county,6.5%,6.5%,6.5%,6.5%,None,None,6.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Casey County,0872,county,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Catlettsburg,0040,city,16%,16%,16%,16%,16%,16%,16%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cave City,0143,city,8%,8%,8%,8%,8%,8%,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Centertown,0272,city,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+09,,Central City,0041,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Clark County,0994,county,4%,4%,4%,4%,None,None,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Clarkson,0276,city,5%,5%,5%,5%,5%,5%,5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Clay,0144,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Clay City,0145,city,10%,10%,10%,10%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Clinton,1051,city,5.74%,5.74%,5.74%,5.74%,None,5.74%,5.74%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+24,,Cloverport,0147,city,9%,9%,9%,9%,9%,None,9%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Coal Run Village,1011,city,4%,4%,4%,4%,None,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cold Spring,0148,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Coldstream,0447,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Columbia,0042,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Corbin,0012,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Corinth,0279,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Corydon,0150,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Covington,0005,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crab Orchard,0280,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Creekside,0458,city,5.8%,5.8%,5.8%,5.8%,5.8%,5.8%,5.8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crescent Springs,0151,city,5%,5%,5%,5%,5%,10%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crestview,0282,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+J,,Crestwood,0284,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+14,,Crittenden,0285,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crittenden County,1007,county,3%,3%,3%,3%,None,None,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crofton,0153,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Crossgate,0286,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cumberland,0043,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cumberland County,1049,county,4%,4%,4%,4%,None,None,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Cynthiana,0044,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Danville,0013,city,8%,8%,8%,4%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+E-12,,Daviess County,0879,county,6%,6%,6%,6%,6%,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Dawson Springs,0045,city,10%,10%,10%,10%,5%,5%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+01,,Dayton,0046,city,11%,11%,11%,11%,None,None,11%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Dixon,0288,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Douglass Hills,0047,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Dover,0289,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Druid Hills,0290,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Dry Ridge,0156,city,8.5%,8.5%,8.5%,8.5%,8.5%,8.5%,8.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Earlington,0048,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Eddyville,0157,city,10%,10%,5%,10%,None,None,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Edmonton,0158,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Ekron,0292,city,3%,3%,3%,3%,3%,10%,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Elizabethtown,0050,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Elkhorn City,0051,city,3%,3%,3%,3%,None,3%,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Elkton,0052,city,8%,8%,8%,8%,None,None,8%,10.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Elliott County,0999,county,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Elsmere,0053,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Eminence,0054,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Erlanger,0014,city,9.5%,9.5%,9.5%,9.5%,9.5%,9.5%,9.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Evarts,0159,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ewing,1002,city,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Falmouth,0055,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ferguson,1034,city,6.32%,6.32%,6.32%,6.32%,6.32%,8%,6.32%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fincastle,0297,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Flatwoods,0015,city,11%,11%,8%,8%,None,$25.00 Flat,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+36,,Fleming County,1005,county,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fleming-Neon,0161,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+K,,Flemingsburg,0056,city,6%,6%,6%,6%,6%,6%,6%,10.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Florence,0016,city,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Floyd County,1029,county,4%,4%,4%,4%,4%,4%,4%,10.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fordsville,0298,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Forest Hills,0299,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+H,,Fort Mitchell,0057,city,7%,7%,7%,7%,7%,7%,7%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fort Thomas,0058,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+P,,Fort Wright,0059,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fountain Run,0301,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fox Chase,0967,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Frankfort,0006,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Franklin,0060,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Franklin County,0886,county,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Fredonia,0162,city,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Frenchburg,0302,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Fulton,1037,city,3%,3%,3%,3%,3%,3%,3%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B-04,,Fulton County,0887,county,3%,3%,3%,3%,None,3%,3%,10.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Gamaliel,0303,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Georgetown,0062,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ghent,1003,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Glasgow,0017,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Glencoe,0309,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Glenview,0464,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Glenview Hills,0307,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Glenview Manor,0308,city,5%,5%,5%,5%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Goose Creek,0310,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Goshen,0451,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Graymoor-Devondale,0312,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Grayson,0063,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+48-43,,Green County,1025,county,3%,3%,3%,3%,None,None,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Green Spring,0313,city,6.75%,6.75%,6.75%,6.75%,None,6.75%,6.75%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Greensburg,0164,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Greenup,0165,city,8%,8%,8%,8%,None,None,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Greenville,0064,city,11%,11%,11%,11%,11%,11%,11%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Guthrie,0166,city,8%,8%,8%,8%,None,5%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hanson,0314,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hardinsburg,0168,city,6%,6%,6%,6%,6%,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Harlan,0065,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Harrodsburg,0066,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hartford,0169,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hawesville,0974,city,8%,8%,8%,8%,8%,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hazard,0018,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hebron Estates,0981,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+52,,Henderson,0019,city,11%,11%,11%,11%,11%,11%,11%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Henderson County,0900,county,4.875%,4.875%,4.875%,4.875%,4.875%,4.875%,4.875%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Heritage Creek,0996,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Hickman,0067,city,4%,4%,4%,4%,4%,None,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hickory Hill,0444,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Highland Heights,0171,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hills And Dales,0448,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hillview,1020,city,7%,7%,7%,7%,None,None,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Hindman,0172,city,3%,3%,3%,3%,None,3%,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+47,,Hodgenville,0069,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hollow Creek,0318,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Hopkins County,0903,county,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hopkinsville,0020,city,8.5%,8.5%,8.5%,8.5%,8.5%,8.5%,8.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Horse Cave,0173,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Houston Acres,0321,city,7%,7%,7%,7%,None,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hunters Hollow,0969,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hurstbourne,0449,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hurstbourne Acres,0322,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hustonville,0174,city,9%,9%,9%,9%,None,None,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Hyden,0323,city,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Indian Hills,0176,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Irvine,0070,city,10%,10%,10%,10%,None,10%,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Irvington,0177,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Island,0326,city,11%,11%,11%,11%,11%,11%,11%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jackson,0071,city,8.5%,8.5%,8.5%,8.5%,None,None,8.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jackson County,0904,county,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jamestown,0178,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jeffersontown,0072,city,7%,7%,7%,7%,5%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jeffersonville,0439,city,4%,4%,4%,4%,None,4%,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Jenkins,0073,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+51,,Jessamine County,1036,county,9%,9%,9%,9%,None,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Junction City,0179,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+L-35,,Kenton County,1000,county,8%,8%,8%,8%,None,None,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Kevil,1053,city,3%,3%,3%,3%,None,None,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Kingsley,0330,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Knott County,1028,county,4%,4%,4%,4%,None,None,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+15,,Kuttawa,0180,city,10%,10%,5%,10%,None,None,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,La Center,0181,city,3%,3%,3%,3%,None,3%,3%,25.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lafayette,0331,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lagrange,0074,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lakeside Park,0182,city,8%,8%,8%,8%,8%,10%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lancaster,0183,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Langdon Place,0332,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Lawrenceburg,0075,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lebanon,0076,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lebanon Junction,0975,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lee County,1050,county,8%,8%,8%,8%,None,None,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Leitchfield,0077,city,8%,8%,8%,8%,8%,8%,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lewis County,0917,county,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+08,,Lewisburg,0185,city,10%,6%,6%,6%,None,None,6%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lewisport,1043,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+D,,Lexington-Fayette,0002,merged city-county or service district,5%,5%,5%,5%,5%,5%,5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Liberty,0187,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lincolnshire,0336,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Livermore,0188,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Livingston,0337,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,London,0078,city,7%,7%,7%,7%,7%,7%,7%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Loretto,0339,city,3%,3%,3%,3%,3%,3%,3%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+29,,Louisa,0189,city,8%,8%,8%,8%,8%,8%,8%,25.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+R,,Louisville Urban Services Dist,1017,merged city-county or service district,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+R,,Louisville-Jefferson,0001,merged city-county or service district,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Loyall,0190,city,9.2%,9.2%,9.2%,9.2%,9.2%,9.2%,9.2%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ludlow,0079,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lynch,1022,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+H,,Lyndon,0080,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Lynnview,0192,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Madison County,1039,county,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Madisonville,0081,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Manchester,0082,city,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Manor Creek,0341,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Marion,0083,city,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Martin,0084,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Maryhill Estates,0342,city,5.75%,5.75%,5.75%,5.75%,5.75%,5.75%,5.75%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+31,,Mason County,0930,county,7%,7%,7%,7%,None,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mayfield,0021,city,9%,9%,9%,9%,9%,9%,9%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Maysville,0022,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mc Henry,0985,city,5%,5%,5%,5%,5%,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,McCracken Co.,1040,city,4.9%,4.9%,4.9%,4.9%,None,4.9%,4.9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,McKee,0193,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Meade County,0931,county,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Meadow Vale,0194,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Meadowbrook Farm,0344,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Meadowview Estates,0345,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Melbourne,0346,city,10%,10%,10%,10%,10%,10%,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Menifee County,0932,county,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mentor,0347,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Middlesboro,0023,city,3%,3%,3%,3%,3%,2%,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Middletown,0085,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Midway,0195,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+32,,Millersburg,0196,city,12%,12%,12%,12%,12%,12%,12%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A-46,,Milton,0348,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mockingbird Valley,1016,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Monticello,0086,city,6%,6%,6%,6%,None,None,6%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Moorland,1044,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Morehead,0087,city,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,7.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+23,,Morgan County,0937,county,4.5%,4.5%,4.5%,4.5%,None,None,4.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Morganfield,0088,city,7%,7%,7%,7%,None,None,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+15,,Morgantown,0198,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mortons Gap,0199,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+50,,Mount Olivet,1027,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mount Sterling,0089,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mount Vernon,1010,city,4%,4%,4%,4%,4%,4%,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Mount Washington,1008,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Muldraugh,0202,city,9.5%,9.5%,9.5%,9.5%,9.5%,9.5%,9.5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Munfordville,0203,city,9.2%,9.2%,9.2%,9.2%,9.2%,9.2%,9.2%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Murray,0024,city,7.25%,7.25%,7.25%,7.25%,None,None,7.25%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Murray Hill,0446,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Nebo,0352,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+40,,New Castle,0353,city,12%,12%,12%,12%,None,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+02,,New Haven,0354,city,8%,8%,8%,8%,None,None,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Newport,0007,city,15%,15%,15%,10%,15%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+42.0,,Nicholas County,1038,county,5%,5%,7%,7%,None,None,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Nicholasville,0025,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Norbourne Estates,0355,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,North Middletown,0206,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Northfield,0205,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Nortonville,0207,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Norwood,0356,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Oak Grove,0208,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Oakland,0357,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Old Brownsboro Place,0443,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Oldham County,0942,county,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+26,,Olive Hill,0091,city,9%,9%,9%,9%,None,None,9%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Orchard Grass Hills,0358,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+Q-18,,Owen County,0943,county,7.5%,7.5%,7.5%,7.5%,None,None,7.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Owensboro,0008,city,10%,10%,10%,10%,4%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Owingsville,0092,city,8%,8%,8%,8%,None,8%,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Owsley County,0944,county,7%,7%,7%,7%,None,None,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Paducah,0009,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+25,,Paintsville,0093,city,8%,8%,8%,8%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Paris,0026,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Park City,0360,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+G,,Park Hills,0094,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Parkway Village,0361,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Pembroke,0362,city,5.5%,5.5%,5.5%,5.5%,5.5%,5.5%,5.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Perryville,0210,city,10%,10%,10%,10%,None,10%,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+06,,Pewee Valley,0211,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Pineville,0096,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Pioneer Village,0441,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,*,Plantation,0212,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Pleasureville,0367,city,10%,10%,10%,10%,10%,10%,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Plum Springs,0368,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+03,,Powderly,0370,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Powell County,1013,county,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Prestonsburg,0097,city,8%,8%,8%,8%,8%,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Prestonville,0371,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Princeton,0098,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Prospect,0213,city,7%,7%,7%,7%,7%,5%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Providence,0099,city,7.5%,7.5%,7.5%,7.5%,None,None,7.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+C-A,,Pulaski County,0949,county,5.5%,5.5%,5.5%,5.5%,None,5.5%,5.5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Raceland,0214,city,13%,13%,13%,13%,13%,13%,13%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+33,,Radcliff,0100,city,11%,11%,11%,11%,None,None,11%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ravenna,0215,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Richlawn,0372,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+F,,Richmond,0010,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,River Bluff,0457,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Riverwood,0374,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Robards,0461,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+42,,Robertson County,1024,county,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Rockcastle County,0951,county,4%,4%,4%,4%,None,None,4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Rockport,0377,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Rolling Fields,0378,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Rolling Hills,0216,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Russell,0101,city,4%,4%,None,None,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Russell Springs,0217,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+39,,Russellville,1009,city,7%,7%,7%,7%,None,None,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ryland Heights,0971,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sacramento,0382,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sadieville,0440,city,10%,10%,10%,10%,10%,10%,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Salem,1042,city,5%,5%,5%,5%,None,5%,5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+10,,Salyersville,0105,city,8%,8%,8%,8%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sanders,1033,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sandy Hook,0218,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Science Hill,0387,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Scottsville,0106,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sebree,0219,city,8%,8%,8%,8%,8%,8%,8%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Seneca Gardens,0390,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Shelbyville,0107,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Shepherdsville,0986,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Shively,0027,city,12.5%,12.5%,12.5%,12.5%,1%,12.5%,12.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Silver Grove,0220,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Simpsonville,0997,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Slaughters,0393,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Smithfield,0972,city,6.5%,6.5%,6.5%,6.5%,None,6.5%,6.5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Smithland,0395,city,6%,6%,6%,None,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Smiths Grove,0396,city,7%,7%,7%,7%,5%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Somerset,0028,city,6%,6%,6%,6%,6%,6%,6%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,South Shore,0400,city,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Southgate,0109,city,10%,10%,10%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sparta,0401,city,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Spencer County,1006,county,3%,3%,3%,3%,None,None,3%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Spring Valley,0445,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Springfield,0110,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Springmill,1045,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,St. Charles,0462,city,10%,10%,10%,10%,None,None,10%,25.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+I,,St. Matthews,0463,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,St. Regis Park,0104,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Stamping Ground,0403,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Stanford,0221,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Stanton,0111,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Strathmoor Manor,0405,city,7%,7%,7%,7%,7%,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Strathmoor Village,0406,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sturgis,0112,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Sycamore,0456,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Taylor Mill,0113,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Taylorsville,0407,city,7%,7%,7%,7%,7%,7%,7%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Ten Broeck,0453,city,5%,5%,5%,5%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Thornhill,0408,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+12,,Todd County,1001,county,6%,6%,6%,6%,None,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Tompkinsville,0222,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+28,,Trenton,0409,city,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Trigg County,0960,county,6%,6%,6%,6%,None,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A-45,,Trimble County,1023,county,10%,10%,10%,10%,None,10%,10%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Uniontown,0223,city,12%,12%,12%,12%,None,None,None,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Vanceburg,1004,city,6%,6%,6%,6%,6%,None,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Versailles,0115,city,9%,9%,9%,9%,9%,9%,9%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Villa Hills,0116,city,7%,7%,7%,7%,None,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+20,,Vine Grove,0117,city,10%,10%,10% or 3%,10%,None,None,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Walton,0224,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Warren County,1052,county,7%,2%,2%,7%,2%,2%,7%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Warsaw,0225,city,6%,6%,6%,None,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+B,,Washington County,0964,county,4%,4%,4%,4%,4%,4%,4%,10.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Watterson Park,0450,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wayland,0419,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wayne County,0965,county,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wellington,0973,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+53,,West Buechel,0227,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,West Liberty,0118,city,10%,10%,10%,10%,10%,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,West Point,0228,city,12%,12%,12%,12%,None,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Westwood,0421,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wheatcroft,0422,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,Wheelwright,0423,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+A,,White Plains,0425,city,10%,10%,10%,10%,None,None,10%,25.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Whitesburg,0230,city,5%,5%,5%,5%,5%,5%,5%,5.0,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+12,,Whitesville,0426,city,8.9%,8.9%,8.9%,8.9%,None,None,None,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wickliffe,0231,city,6.4%,6.4%,6.4%,6.4%,None,6.4%,6.4%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wilder,0232,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wildwood,0427,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Williamsburg,0119,city,6%,6%,6%,6%,6%,6%,6%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Williamstown,0233,city,6.75%,6.75%,6.75%,6.75%,None,None,6.75%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wilmore,0120,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Winchester,0029,city,12%,12%,12%,12%,12%,12%,12%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Windy Hills,0234,city,5%,5%,5%,5%,None,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wingo,0430,city,5%,5%,5%,5%,None,None,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+15,,Woodburn,0433,city,7%,2%,7%,7%,2%,2%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Woodbury,0459,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Woodland Hills,0434,city,8%,8%,8%,8%,None,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Woodlawn,0435,city,10%,10%,10%,10%,None,10%,10%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Woodlawn Park,0235,city,7%,7%,7%,7%,None,7%,7%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Worthington,0236,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Worthington Hills,0452,city,8%,8%,8%,8%,8%,8%,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Worthville,0436,city,5%,5%,5%,5%,5%,5%,5%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls
+,,Wurtland,1012,city,8%,8%,8%,8%,None,None,8%,,2026-07-01..2027-06-30,https://insurance.ky.gov/ppc/Documents/2026-2027%20Tax%20Schedule.xls

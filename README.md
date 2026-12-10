@@ -16,6 +16,8 @@ It's an estimate, not tax advice.
 - Charts tax against income and marks where the rules change.
 - Estimates monthly living costs for your household by state or ZIP code (rent, groceries, childcare, car, health care and the rest), lets you change any line and add your own like a student loan or a mortgage, and shows what's left of take-home pay.
 - Maps what's left over in every state, after that state's taxes and living costs.
+- Maps every ZIP code in the country the same way, with that ZIP's rent, its metro area's prices, its own combined sales tax and its local income taxes. Pick a ZIP on the map to use it for your budget.
+- Includes local income taxes (city, county and school district, for the ZIP you enter) and state payroll programs such as California SDI and New York paid leave.
 
 ## Running it
 
@@ -44,8 +46,9 @@ npm test
 - `dataset/`: the tax figures for each year, one JSON file per jurisdiction, each value cited to the publication it came from and marked `primary`, `secondary` or `unverified`. `npm run build:data` validates everything and writes `dataset/dist/`, which the app syncs from at startup. See [dataset/README.md](dataset/README.md).
 - `engine/`: a pure TypeScript library. `calculate(profile, data)` returns the full breakdown. No I/O.
 - `web/`: the Next.js app.
-- `dataset/col/`: the cost-of-living figures (HUD rents by ZIP code, USDA food plans, BLS spending, DOL childcare prices, BEA price levels), with a build script and the method. See [dataset/col/README.md](dataset/col/README.md).
+- `dataset/col/`: the cost-of-living figures (HUD rents by ZIP code, USDA food plans, BLS spending, DOL childcare prices, BEA price levels by metro area), sales tax and local income taxes by ZIP from each state's official tables, and the ZIP outlines, with build scripts and the method. See [dataset/col/README.md](dataset/col/README.md).
 - `oracle/`: scripts that compare the engine against [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us), an independent open-source tax model. Optional, needs Python.
+- `dataset/taxes/`: the list of every tax a household routinely pays, whether the calculator covers it, and the researched tables for the ones it doesn't yet (vehicle, gasoline, phone and utility taxes). Property tax for owners is built, from `dataset/col/property.py` (see "Owning a home" in [dataset/col/README.md](dataset/col/README.md)). See [dataset/taxes/README.md](dataset/taxes/README.md).
 
 [PLAN.md](PLAN.md) has the design, what's been checked and how, and what's still left out.
 

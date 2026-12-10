@@ -4,7 +4,7 @@ import { z } from "zod";
  * Raise this whenever a change means older cost-of-living data no longer fits.
  * The app treats stored data from another version as missing.
  */
-export const COL_SCHEMA_VERSION = 2;
+export const COL_SCHEMA_VERSION = 4;
 
 const money = z.number().nonnegative();
 const StateCode = z.string().regex(/^[A-Z]{2}$/);
@@ -61,6 +61,7 @@ export const SPENDING_KEYS = [
   "entertainment",
   "lifeInsurance",
   "utilities",
+  "homeUpkeep",
 ] as const;
 export type SpendingKey = (typeof SPENDING_KEYS)[number];
 const BySpendingKey = <T extends z.ZodType>(value: T) => z.record(z.enum(SPENDING_KEYS), value);
@@ -75,6 +76,17 @@ const Rpp = z.strictObject({
   utilities: money,
   otherServices: money,
 });
+
+/** Effective property tax rate in percent and median owner-occupied home value in dollars. */
+const PropertyFigures = z.strictObject({
+  ratePct: z.number().positive().max(5),
+  homeValue: money,
+  medianTax: money,
+  ownerShare: z.number().min(0).max(100),
+});
+
+/** Combined state and local sales tax, percents (8.875 means 8.875%). */
+const SalesRates = z.strictObject({ general: z.number().min(0).max(15), grocery: z.number().min(0).max(15) });
 
 const ChildcarePrices = z.strictObject({ year: z.number().int(), monthly: ByChildAge });
 
@@ -108,6 +120,13 @@ export const CostOfLiving = z.strictObject({
       moderate: BySpendingKey(z.number().positive()),
       comfortable: BySpendingKey(z.number().positive()),
     }),
+    /** Owners' adjustments: `homeUpkeep` is per owner, and `utilities` is an all-household mean. */
+    owner: z.strictObject({
+      /** What owners spend on utilities for their home over the all-household `utilities` line. */
+      utilitiesFactor: z.number().positive(),
+      /** Homeowners insurance's share of `homeUpkeep`, the part a mortgage escrow pays. */
+      insuranceShare: z.number().min(0).max(1),
+    }),
   }),
   childcare: group({
     values: z.record(
@@ -118,9 +137,40 @@ export const CostOfLiving = z.strictObject({
   }),
   rpp: group({ year: z.number().int(), unitedStates: Rpp, values: z.record(StateCode, Rpp) }),
   autoInsurance: group({ year: z.number().int(), countrywide: money, values: z.record(StateCode, money) }),
+  /**
+   * Price levels by metro area (CBSA code) and for each state's nonmetro part ("NM-OH").
+   * A ZIP's `priceArea` is one of these keys.
+   */
+  prices: group({
+    year: z.number().int(),
+    unitedStates: Rpp,
+    areas: z.record(z.string(), Rpp.extend({ name: z.string() })),
+  }),
+  /** Population-weighted average sales tax for the nation, each state and each price area. */
+  salesTax: group({
+    effective: z.string(),
+    national: SalesRates,
+    states: z.record(StateCode, SalesRates),
+    areas: z.record(z.string(), SalesRates),
+  }),
+  /** Property tax for owners. Each ZIP's own rate and home value are in the ZIP table. */
+  propertyTax: group({
+    rateYears: z.string(),
+    valueYear: z.number().int(),
+    national: PropertyFigures,
+    states: z.record(StateCode, PropertyFigures),
+    /** States whose assessment limits end on sale, with a sentence saying how. */
+    resetOnSale: z.record(StateCode, z.string().min(1)),
+    /** Relief paid apart from the bill and recent law changes, by state. */
+    notes: z.record(StateCode, z.array(z.string().min(1))),
+  }),
 });
 
-/** [state, place name, metro (1) or not (0), rent studio..4br, 0 Small Area FMR or 1 county FMR] */
+/**
+ * [state, place name, metro (1) or not (0), rent studio..4br, 0 Small Area FMR or 1 county FMR,
+ *  price area, sales tax % on general goods, sales tax % on groceries, local income tax keys, population,
+ *  property tax rate %, median home value, property source 0-4, home value capped (1) or not (0)]
+ */
 export const ZipRow = z.tuple([
   StateCode,
   z.string(),
@@ -131,7 +181,35 @@ export const ZipRow = z.tuple([
   money,
   money,
   z.union([z.literal(0), z.literal(1)]),
+  z.string(),
+  z.number().min(0).max(15),
+  z.number().min(0).max(15),
+  z.array(z.string()),
+  z.number().int().nonnegative(),
+  z.number().positive().max(5),
+  money,
+  z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  z.union([z.literal(0), z.literal(1)]),
 ]);
+
+/** How much of a ZIP's property tax rate is its own, from most to least. */
+export const PROPERTY_SOURCES = ["zip", "blend", "county", "area", "state"] as const;
+export type PropertySource = (typeof PROPERTY_SOURCES)[number];
+
+/** A place's property tax for owners. */
+export interface PlaceProperty {
+  /** Effective rate in percent of home value (0.94 means 0.94%). */
+  ratePct: number;
+  /** Median value of owner-occupied homes, 2025 dollars. */
+  homeValue: number;
+  /**
+   * "zip" mostly its own rate, "blend" with its county, "county" mostly its county, "area" the
+   * average of nearby ZIPs (a ZIP with no ZCTA), "state" the state's.
+   */
+  source: PropertySource;
+  /** True where Census reports the median only as $2,000,000 or more. */
+  capped: boolean;
+}
 
 /** Rent and place name by ZIP code. Kept on the server and looked up one ZIP at a time. */
 export const ZipTable = z.strictObject({
@@ -155,10 +233,20 @@ export interface ZipPlace {
   /** Studio through four bedrooms, monthly. */
   rents: [number, number, number, number, number];
   rentSource: "zip" | "county";
+  /** Key of CostOfLiving `prices.areas`. */
+  priceArea: string;
+  /** Combined state and local sales tax, percents. */
+  sales: { general: number; grocery: number };
+  /** Keys of the tax bundle's `localTaxes` that residents pay. */
+  localTaxes: string[];
+  /** ACS 2020-2024 population of the ZIP's ZCTA; 0 for a ZIP with no ZCTA. */
+  population: number;
+  property: PlaceProperty;
 }
 
 export function zipPlace(zip: string, row: z.infer<typeof ZipRow>): ZipPlace {
-  const [state, name, metro, r0, r1, r2, r3, r4, source] = row;
+  const [state, name, metro, r0, r1, r2, r3, r4, source, priceArea, general, grocery, localTaxes, population] = row;
+  const [ratePct, homeValue, propertySource, capped] = [row[14], row[15], row[16], row[17]];
   return {
     zip,
     state,
@@ -166,5 +254,10 @@ export function zipPlace(zip: string, row: z.infer<typeof ZipRow>): ZipPlace {
     metro: metro === 1,
     rents: [r0, r1, r2, r3, r4],
     rentSource: source === 0 ? "zip" : "county",
+    priceArea,
+    sales: { general, grocery },
+    localTaxes,
+    population,
+    property: { ratePct, homeValue, source: PROPERTY_SOURCES[propertySource], capped: capped === 1 },
   };
 }

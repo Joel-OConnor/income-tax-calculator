@@ -34,6 +34,10 @@
     "hrs-235-55-75": {
       "name": "Hawaii Revised Statutes 235-55.75, earned income tax credit",
       "url": "https://files.hawaii.gov/tax/legal/hrs/hrs_235.pdf"
+    },
+    "hi-payroll-1": {
+      "name": "Temporary Disability Insurance (TDI), employee withholding, 2026 (official agency page)",
+      "url": "https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf"
     }
   },
   "incomeTax": {
@@ -244,6 +248,23 @@
       "hoh": 1144,
       "dependent": 1144
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "hi-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Temporary Disability Insurance (TDI), employee withholding",
+        "rate": 0.005,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": true,
+        "weeklyMax": 7.5
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

@@ -1,0 +1,366 @@
+city,state,airport,loc_id,hub_size,pfc_level_usd,start_date,expiration_date,collecting_on_2026_11_30,as_of,source_url
+Anchorage,AK,Ted Stevens Anchorage International,ANC,M,3,2000-10-01,2029-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fairbanks,AK,Fairbanks International,FAI,S,4.5,2004-04-01,2027-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Juneau,AK,Juneau International,JNU,N,4.5,2001-08-01,2027-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ketchikan,AK,Ketchikan International,KTN,N,4.5,2019-04-01,2054-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sitka,AK,Sitka Rocky Gutierrez,SIT,N,4.5,2018-05-01,2032-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Birmingham,AL,Birmingham-Shuttlesworth International,BHM,S,4.5,2008-10-01,2035-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dothan,AL,Dothan Regional,DHN,N,4.5,2001-08-01,2030-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Gulf Shores,AL,Gulf Shores International/Jack Edwards Field,JKA,N,4.5,2025-11-01,2027-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Huntsville,AL,Huntsville International-Carl T Jones Field,HSV,S,4.5,2004-09-01,2029-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Mobile,AL,Mobile Regional,MOB,N,4.5,2025-05-01,2057-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Montgomery,AL,Montgomery Regional (Dannelly Field),MGM,N,4.5,2005-05-01,2041-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Muscle Shoals,AL,Northwest Alabama Regional,MSL,CS,4.5,2023-03-01,2029-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fayetteville/Springdale/Rogers,AR,Northwest Arkansas Ntl,XNA,S,4.5,2001-04-01,2049-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fort Smith,AR,Fort Smith Regional,FSM,N,4.5,2008-02-01,2032-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Little Rock,AR,Bill and Hillary Clinton Ntl/Adams Field,LIT,S,4.5,2001-09-01,2029-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pago Pago,AS,Pago Pago International,PPG,N,4.5,2006-06-01,2028-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Phoenix,AZ,Mesa Gateway,IWA,S,4.5,2008-11-01,2035-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Phoenix,AZ,Phoenix Sky Harbor International,PHX,L,4.5,2002-07-01,2036-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tucson,AZ,Tucson International,TUS,S,4.5,2006-10-01,2028-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Yuma,AZ,Yuma MCAS/Yuma International,NYL,N,4.5,2025-01-01,2032-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bakersfield,CA,Meadows Field,BFL,N,4.5,2024-11-01,2031-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Burbank,CA,Bob Hope,BUR,M,4.5,2017-12-01,2030-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Carlsbad,CA,McClellan-Palomar,CRQ,N,4.5,2009-01-01,2043-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Crescent City,CA,Jack McNamara Field,CEC,CS,4.5,2014-12-01,2027-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fresno,CA,Fresno Yosemite International,FAT,S,4.5,2023-06-01,2041-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Imperial,CA,Imperial County,IPL,CS,4.5,2003-04-01,2030-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Long Beach,CA,Long Beach (Daugherty Field),LGB,S,4.5,2008-05-01,2040-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Los Angeles,CA,Los Angeles International,LAX,L,4.5,2003-07-01,2055-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Monterey,CA,Monterey Regional,MRY,N,4.5,2006-05-01,2040-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Oakland,CA,Oakland San Francisco Bay,OAK,M,4.5,2003-05-01,2037-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ontario,CA,Ontario International,ONT,M,4.5,2016-04-01,2031-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Palm Springs,CA,Palm Springs International,PSP,S,4.5,2002-01-01,2039-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Redding,CA,Redding Regional,RDD,N,4.5,2007-08-01,2029-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sacramento ,CA,Sacramento International,SMF,M,4.5,2003-09-01,2037-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Diego,CA,San Diego International,SAN,L,4.5,2003-08-01,2062-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Francisco,CA,San Francisco International,SFO,L,4.5,2001-10-01,2030-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Jose,CA,Mineta San Jose International,SJC,M,4.5,2001-04-01,2030-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Luis Obispo,CA,San Luis Obispo County Regional,SBP,N,4.5,2014-06-01,2029-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Santa Ana,CA,John Wayne/Orange County,SNA,M,4.5,2006-07-01,2027-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Santa Barbara,CA,Santa Barbara Municipal,SBA,S,4.5,2003-11-01,2039-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Santa Maria,CA,Santa Maria Public/Capt G Allan Hancock Field,SMX,N,4.5,2007-10-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Santa Rosa,CA,Charles M Schulz/Sonoma County,STS,N,4.5,2013-07-01,2049-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Stockton,CA,Stockton Metro,SCK,N,4.5,2025-07-01,2027-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Alamosa,CO,San Luis Valley Regional/Bergman Field,ALS,N,4.5,2016-07-01,2034-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Aspen,CO,Aspen-Pitkin County/Sardy Field,ASE,N,4.5,2005-01-01,2032-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Colorado Springs,CO,City of Colorado Springs Municipal,COS,S,4.5,2016-08-01,2032-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cortez,CO,Cortez Municipal,CEZ,CS,4.5,2008-03-01,2030-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Denver,CO,Denver International,DEN,L,4.5,2001-04-01,2049-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Durango,CO,Durango-La Plata County,DRO,N,4.5,2013-09-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Eagle,CO,Eagle County Regional,EGE,N,4.5,2009-07-01,2034-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Grand Junction,CO,Grand Junction Regional,GJT,N,4.5,2006-09-01,2036-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Gunnison,CO,Gunnison-Crested Butte Regional,GUC,N,4.5,2023-10-01,2028-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hayden,CO,Yampa Valley,HDN,N,4.5,2001-07-01,2039-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Montrose,CO,Montrose Regional,MTJ,N,4.5,2024-05-01,2029-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pueblo,CO,Pueblo Memorial,PUB,CS,4.5,2015-03-01,2036-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Telluride,CO,Telluride Regional,TEX,N,4.5,2020-02-01,2030-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New Haven,CT,Tweed/New Haven,HVN,S,4.5,2006-05-01,2053-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Windsor Locks,CT,Bradley International,BDL,M,4.5,2001-05-01,2036-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wilmington,DE,New Castle ,ILG,N,4.5,2014-07-01,2028-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Daytona Beach,FL,Daytona Beach International,DAB,N,4.5,2005-11-01,2031-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fort Lauderdale,FL,Fort Lauderdale/Hollywood International,FLL,L,4.5,2005-10-01,2035-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fort Myers,FL,Southwest Florida International,RSW,M,4.5,2003-11-01,2060-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Gainesville,FL,Gainesville Regional,GNV,N,4.5,2016-03-01,2027-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jacksonville,FL,Jacksonville International,JAX,M,4.5,2003-05-01,2048-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Key West,FL,Key West International,EYW,S,4.5,2005-10-01,2053-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Melbourne,FL,Melbourne Orlando International,MLB,N,4.5,2018-07-01,2044-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Miami,FL,Miami International,MIA,L,4.5,2002-01-01,2039-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Orlando,FL,Orlando International,MCO,L,4.5,2007-04-01,2046-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Orlando,FL,Orlando Sanford International,SFB,S,4,2011-09-01,2028-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Panama City,FL,Northwest Florida Beaches International,ECP,S,4.5,2004-05-01,2039-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pensacola,FL,Pensacola International,PNS,S,4.5,2002-12-01,2057-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Punta Gorda,FL,Punta Gorda,PGD,S,4.5,2019-01-01,2029-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sarasota/Bradenton,FL,Sarasota/Bradenton International,SRQ,S,4.5,2002-05-01,2029-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+St Petersburg-Clearwater,FL,St Pete-Clearwater International,PIE,S,4.5,2006-11-01,2027-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tallahassee,FL,Tallahassee International,TLH,N,4.5,2002-10-01,2030-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tampa,FL,Tampa International,TPA,L,4.5,2002-06-01,2044-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Valparaiso/Destin-Ft Walton Beach,FL,Eglin AFB/Destin-Ft Walton Beach,VPS,S,3,2022-08-01,2027-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+West Palm Beach ,FL,President Donald J Trump International,DJT,M,4.5,2022-09-01,2028-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Albany,GA,Southwest Georgia Regional,ABY,N,4.5,2022-08-01,2029-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Atlanta,GA,Hartsfield/Jackson Atlanta International,ATL,L,4.5,2001-04-01,2040-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Augusta,GA,Augusta Regional at Bush Field,AGS,N,4.5,2001-07-01,2032-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Brunswick,GA,Brunswick Golden Isles,BQK,N,4.5,2018-04-01,2042-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbus,GA,Columbus,CSG,N,4.5,2020-02-01,2028-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Savannah,GA,Savannah/Hilton Head International,SAV,S,4.5,2010-05-01,2030-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Valdosta,GA,Valdosta Regional,VLD,N,4.5,2025-07-01,2027-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tamuning,GU,Guam International,GUM,S,4.5,2002-11-01,2053-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hilo,HI,Hilo International,ITO,S,4.5,2014-02-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Honolulu,HI,Daniel K Inouye International,HNL,L,4.5,2008-11-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kahului,HI,Kahului,OGG,M,4.5,2008-11-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kailua Kona,HI,Ellison Onizuka Kona International at Keahole,KOA,S,4.5,2008-11-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lihue,HI,Lihue,LIH,S,4.5,2008-11-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Burlington,IA,Southeast Iowa Regional,BRL,CS,4.5,2001-09-01,2028-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cedar Rapids,IA,The Eastern Iowa,CID,S,4.5,2004-05-01,2042-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Des Moines,IA,Des Moines International,DSM,S,4.5,2001-08-01,2059-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dubuque,IA,Dubuque Regional,DBQ,CS,4.5,2001-05-01,2033-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Mason City,IA,Mason City Municipal,MCW,CS,4.5,2003-08-01,2029-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sioux City,IA,Sioux Gateway/Brig General Bud Day Field,SUX,N,4.5,2004-11-01,2044-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Waterloo,IA,Waterloo Regional,ALO,N,4.5,2001-07-01,2028-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Boise,ID,Boise Air Trml/Gowen Field,BOI,M,4.5,2020-05-01,2031-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hailey,ID,Friedman Memorial,SUN,N,4.5,2024-12-01,2029-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Idaho Falls,ID,Idaho Falls Regional,IDA,N,4.5,2024-05-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lewiston,ID,Lewiston/Nez Perce County,LWS,N,4.5,2022-09-01,2031-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pocatello,ID,Pocatello Regional,PIH,N,4.5,2001-05-01,2039-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Twin Falls,ID,Joslin Field/Magic Valley Regional,TWF,N,4.5,2007-07-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Belleville,IL,Scott AFB/Midamerica St Louis,BLV,N,4.5,2026-05-01,2040-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bloomington/Normal,IL,Central Il Regional/Bloomington-Normal,BMI,N,4.5,2001-04-01,2030-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Champaign/Urbana,IL,University of Illinois/Willard,CMI,N,4.5,2005-10-01,2033-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Chicago,IL,Chicago Midway International,MDW,M,4.5,2007-01-01,2056-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Chicago,IL,Chicago O'Hare International,ORD,L,4.5,2001-04-01,2039-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Chicago/Rockford,IL,Chicago/Rockford International,RFD,N,4.5,2007-06-01,2038-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Decatur,IL,Decatur,DEC,N,4.5,2006-06-01,2030-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Moline,IL,Quad Cities International,MLI,N,4.5,2002-01-01,2037-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Peoria,IL,General Downing - Peoria International,PIA,N,4.5,2008-11-01,2027-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Quincy,IL,Quincy Regional-Baldwin Field,UIN,CS,4.5,2008-01-01,2052-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Springfield,IL,Abraham Lincoln Capital,SPI,N,4.5,2002-05-01,2033-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Evansville,IN,Evansville Regional,EVV,N,4.5,2008-12-01,2027-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fort Wayne,IN,Fort Wayne International,FWA,N,4.5,2005-12-01,2029-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Indianapolis,IN,Indianapolis International,IND,M,4.5,2001-04-01,2033-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+South Bend,IN,South Bend International,SBN,S,4.5,2011-07-01,2031-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Garden City,KS,Garden City Regional,GCK,N,4.5,2013-10-01,2028-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hays,KS,Hays Regional,HYS,N,4.5,2015-04-01,2029-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Manhattan,KS,Manhattan Regional,MHK,N,4.5,2002-03-01,2035-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Topeka,KS,Topeka Regional,FOE,GA,4.5,2007-08-01,2033-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wichita,KS,Wichita Dwight D Eisenhower Ntl,ICT,S,4.5,2010-11-01,2046-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Covington,KY,Cincinnati/Northern Kentucky International,CVG,M,4.5,2013-01-01,2038-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lexington,KY,Blue Grass,LEX,S,4.5,2003-12-01,2041-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Louisville,KY,Louisville Muhammad Ali International,SDF,S,4.5,2019-05-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Paducah,KY,Barkley Regional,PAH,N,4.5,2025-02-01,2027-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Alexandria,LA,Alexandria International,AEX,N,4.5,2002-01-01,2034-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Baton Rouge,LA,"Baton Rouge Metro, Ryan Field",BTR,N,4.5,2005-10-01,2031-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lafayette,LA,Lafayette Regional/Paul Fournet Field,LFT,N,4.5,2017-10-01,2029-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lake Charles,LA,Lake Charles Regional,LCH,N,4.5,2018-02-01,2038-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Monroe,LA,Monroe Regional,MLU,N,4.5,2008-11-01,2036-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New Orleans,LA,Louis Armstrong New Orleans International,MSY,M,4.5,2002-04-01,2034-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Shreveport,LA,Shreveport Regional,SHV,N,4.5,2025-04-01,2028-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Boston,MA,General Edward Lawrence Logan International,BOS,L,4.5,2005-10-01,2036-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hyannis,MA,Cape Cod Gateway,HYA,N,3,2022-08-01,2033-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Nantucket,MA,Nantucket Memorial,ACK,N,4.5,2014-07-01,2029-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Vineyard Haven,MA,Martha's Vineyard,MVY,N,4.5,2022-07-01,2029-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Baltimore,MD,Baltimore/Washington International Thurgood Marshall,BWI,L,4.5,2002-06-01,2045-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hagerstown,MD,Hagerstown Regional/Richard A Henson Field,HGR,N,4.5,2024-12-01,2028-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Salisbury,MD,Salisbury-Ocean City Wicomico Regional,SBY,N,4.5,2008-03-01,2042-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bangor,ME,Bangor International,BGR,N,4.5,2021-07-01,2034-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Portland,ME,Portland International Jetport,PWM,S,4.5,2009-02-01,2040-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Presque Isle,ME,Presque Isle International,PQI,N,4.5,2019-02-01,2029-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Alpena,MI,Alpena County Regional,APN,N,4.5,2022-05-01,2027-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Detroit,MI,Detroit Metro Wayne County,DTW,L,4.5,2001-10-01,2034-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Flint,MI,Bishop International,FNT,N,4.5,2001-10-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Grand Rapids,MI,Gerald R Ford International,GRR,S,4.5,2005-11-01,2034-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hancock,MI,Houghton County Memorial,CMX,N,4.5,2018-11-01,2033-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Iron Mountain Kingsford,MI,Ford,IMT,N,4.5,2025-09-01,2027-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ironwood,MI,Gogebic/Iron County,IWD,CS,4.5,2025-11-01,2032-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kalamazoo,MI,Kalamazoo/Battle Creek International,AZO,N,4.5,2025-05-01,2029-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lansing,MI,Capital Region International,LAN,N,4.5,2002-07-01,2032-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Manistee,MI,Manistee County/Blacker,MBL,CS,4.5,2008-06-01,2043-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Marquette,MI,Marquette Sawyer Regional,SAW,N,4.5,2024-02-01,2028-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Muskegon,MI,Muskegon County,MKG,CS,4.5,2004-05-01,2054-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pellston,MI,Pellston Regional/Emmet County,PLN,N,4.5,2011-07-01,2027-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Saginaw,MI,MBS International,MBS,N,4.5,2026-10-01,2031-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sault Ste. Marie,MI,Chippewa County International,CIU,N,4.5,2005-11-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Traverse City,MI,Cherry Capital,TVC,N,4.5,2017-02-01,2032-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bemidji,MN,Bemidji Regional,BJI,N,4.5,2006-06-01,2031-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Brainerd,MN,Brainerd Lakes Regional,BRD,N,4.5,2001-07-01,2033-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Duluth,MN,Duluth International,DLH,N,4.5,2005-04-01,2029-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hibbing,MN,Range Regional,HIB,N,4.5,2003-07-01,2029-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+International Falls,MN,Falls International/Einarson Field,INL,N,4.5,2005-11-01,2048-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Minneapolis,MN,Minneapolis-St Paul International/Wold-Chamberlain,MSP,L,4.5,2001-04-01,2029-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Rochester,MN,Rochester International,RST,N,4.5,2002-03-01,2043-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+St. Cloud,MN,St Cloud Sky Central,STC,N,4.5,2002-07-01,2060-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Thief River Falls,MN,Thief River Falls Regional,TVF,CS,4.5,2003-06-01,2046-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cape Girardeau,MO,Cape Girardeau Regional,CGI,N,4.5,2026-07-01,2033-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbia,MO,Columbia Regional,COU,N,4.5,2016-06-01,2034-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Joplin,MO,Joplin Regional,JLN,N,4.5,2003-04-01,2046-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kansas City,MO,Kansas City International,MCI,M,4.5,2005-08-01,2058-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Springfield,MO,Springfield-Branson Ntl,SGF,S,4.5,2007-01-01,2036-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+St. Louis,MO,St Louis Lambert International,STL,M,4.5,2001-12-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbus/W Point/Starkville,MS,Golden Triangle Regional,GTR,N,4.5,2001-04-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Greenville,MS,Greenville Mid-Delta,GLH,CS,4.5,2020-07-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Gulfport,MS,Gulfport-Biloxi International,GPT,N,4.5,2003-05-01,2030-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hattiesburg-Laurel,MS,Hattiesburg/Laurel Regional,PIB,N,4.5,2022-12-01,2032-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jackson,MS,Jackson-Medgar Wiley Evers International,JAN,S,4.5,2003-10-01,2030-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Meridian,MS,Key Field,MEI,N,4.5,2005-10-01,2032-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tupelo,MS,Tupelo Regional,TUP,N,4.5,2025-02-01,2029-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Billings ,MT,Billings Logan International,BIL,S,4.5,2019-10-01,2047-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bozeman,MT,Bozeman Yellowstone International,BZN,S,4.5,2009-03-01,2033-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Butte,MT,Bert Mooney,BTM,N,4.5,2010-03-01,2036-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Great Falls,MT,Great Falls International,GTF,N,4.5,2025-09-01,2028-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Helena,MT,Helena Regional,HLN,N,4.5,2002-08-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kalispell,MT,Glacier Park International,GPI,S,4.5,2005-04-01,2048-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Missoula,MT,Missoula Montana,MSO,S,4.5,2001-04-01,2052-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+West Yellowstone,MT,Yellowstone,WYS,N,4.5,2011-06-01,2029-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Asheville,NC,Asheville Regional,AVL,S,4.5,2007-10-01,2039-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Charlotte,NC,Charlotte/Douglas International,CLT,L,4.5,2024-06-01,2058-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fayetteville,NC,Fayetteville Regional/Grannis Field,FAY,N,4.5,2019-03-01,2027-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Greensboro,NC,Piedmont Triad International,GSO,S,4.5,2011-09-01,2029-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Greenville,NC,Pitt-Greenville,PGV,N,4.5,2016-07-01,2028-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jacksonville,NC,Albert J Ellis,OAJ,N,4.5,2012-02-01,2030-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Raleigh/Durham,NC,Raleigh-Durham International,RDU,M,4.5,2004-10-01,2032-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wilmington,NC,Wilmington International,ILM,S,4.5,2003-05-01,2030-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bismarck,ND,Bismarck Municipal,BIS,N,4.5,2002-04-01,2030-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dickinson,ND,Dickinson/Theodore Roosevelt Regional,DIK,N,4.5,2014-04-01,2039-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fargo,ND,Hector International,FAR,S,4.5,2002-08-01,2029-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Grand Forks,ND,Grand Forks International,GFK,N,4.5,2009-01-01,2027-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jamestown,ND,Jamestown Regional,JMS,N,4.5,2018-08-01,2034-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Minot,ND,Minot International,MOT,N,4.5,2002-02-01,2029-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Williston,ND,Williston Basin International,XWA,N,4.5,2013-04-01,2034-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Grand Island,NE,Central Nebraska Regional,GRI,N,4.5,2001-05-01,2033-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Kearney,NE,Kearney Regional,EAR,N,4.5,2011-10-01,2037-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lincoln,NE,Lincoln,LNK,N,4.5,2016-11-01,2028-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+North Platte,NE,North Platte Regional/Lee Bird Field,LBF,N,4.5,2025-07-01,2045-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Omaha,NE,Eppley Airfield,OMA,M,4.5,2018-02-01,2044-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Scottsbluff,NE,Scottsbluff/Western Nebraska Regional/Wm B Heilig Field,BFF,N,4.5,2004-07-01,2034-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lebanon,NH,Lebanon Municipal,LEB,CS,4.5,2014-10-01,2041-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Manchester,NH,Manchester Boston Regional,MHT,S,4.5,2008-01-01,2036-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Atlantic City,NJ,Atlantic City International,ACY,N,4.5,2014-09-01,2028-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Newark,NJ,Newark Liberty International,EWR,L,4.5,2006-04-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Trenton,NJ,Trenton Mercer,TTN,N,4.5,2004-05-01,2036-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Albuquerque,NM,Albuquerque International Sunport,ABQ,M,4.5,2011-07-01,2030-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Roswell,NM,Roswell Air Center,ROW,N,4.5,2008-03-01,2027-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Santa Fe,NM,Santa Fe Regional,SAF,N,3,2026-09-01,2027-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Elko,NV,Elko Regional,EKO,N,4.5,2023-03-01,2037-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Las Vegas,NV,Harry Reid International,LAS,L,4.5,2008-10-01,2053-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Reno,NV,Reno/Tahoe International,RNO,S,4.5,2007-12-01,2060-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Albany,NY,Albany International,ALB,S,4.5,2009-09-01,2030-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Binghamton,NY,Greater Binghamton/Edwin A Link Field,BGM,N,4.5,2008-05-01,2030-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Buffalo,NY,Buffalo Niagara International,BUF,M,4.5,2007-08-01,2031-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Elmira/Corning,NY,Elmira/Corning Regional,ELM,N,4.5,2008-05-01,2037-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ithaca,NY,Ithaca Tompkins International,ITH,N,4.5,2009-03-01,2029-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Massena,NY,Massena International-Richards Field,MSS,CS,3,1996-04-01,2061-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New York,NY,Long Island MacArthur,ISP,S,4.5,2005-09-01,2027-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New York,NY,John F Kennedy International,JFK,L,4.5,2006-04-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New York,NY,Laguardia,LGA,L,4.5,2006-04-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+New York,NY,New York Stewart International,SWF,N,4.5,2010-07-01,2030-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Niagara Falls,NY,Niagara Falls International,IAG,N,4.5,2025-02-01,2042-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ogdensburg,NY,Ogdensburg International,OGS,N,4.5,2016-07-01,2032-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Plattsburgh,NY,Plattsburgh International,PBG,N,4.5,2009-01-01,2044-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Rochester,NY,Frederick Douglass/Greater Rochester International,ROC,S,4.5,2004-09-01,2032-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Saranac Lake,NY,Adirondack Regional,SLK,CS,4.5,2011-02-01,2033-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Syracuse,NY,Syracuse Hancock International,SYR,S,4.5,2007-04-01,2033-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Watertown,NY,Watertown International,ART,N,4.5,2017-04-01,2031-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+White Plains,NY,Westchester County,HPN,S,4.5,2016-08-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Akron,OH,Akron-Canton Regional,CAK,N,4.5,2002-09-01,2045-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cleveland,OH,Cleveland-Hopkins International,CLE,M,4.5,2002-03-01,2027-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbus,OH,John Glenn Columbus International,CMH,M,4.5,2002-04-01,2027-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbus,OH,Rickenbacker International,LCK,N,4.5,2026-11-01,2048-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dayton,OH,James M Cox Dayton International,DAY,S,4.5,2001-09-01,2034-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Toledo,OH,Eugene F Kranz Toledo Express,TOL,N,4.5,2024-10-01,2026-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Youngstown/Warren,OH,Youngstown/Warren Regional,YNG,GA,4.5,2007-04-01,2027-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lawton,OK,Lawton-Fort Sill Regional,LAW,N,4.5,2007-11-01,2038-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Oklahoma City,OK,Okc Will Rogers International,OKC,S,4.5,2010-04-01,2033-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Stillwater,OK,Stillwater Regional,SWO,N,4.5,2020-10-01,2027-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tulsa,OK,Tulsa International,TUL,S,4.5,2010-12-01,2032-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Eugene,OR,Mahlon Sweet Field,EUG,S,4.5,2001-06-01,2028-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Medford,OR,Rogue Valley International/Medford,MFR,S,4.5,2001-04-01,2028-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+North Bend,OR,Southwest Oregon Regional,OTH,N,4.5,2001-08-01,2038-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pendleton,OR,Eastern Oregon Regional at Pendleton,PDT,CS,4.5,2018-12-01,2027-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Portland,OR,Portland International,PDX,M,4.5,2001-10-01,2041-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Redmond,OR,Roberts Field/Redmond Municipal,RDM,S,4.5,2007-03-01,2040-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Allentown,PA,Lehigh Valley International,ABE,N,4.5,2003-09-01,2033-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Altoona,PA,Altoona/Blair County,AOO,N,4.5,2021-08-01,2034-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bradford,PA,Bradford Regional,BFD,CS,4.5,2003-05-01,2032-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+DuBois,PA,Dubois Regional,DUJ,CS,4.5,2004-04-01,2030-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Erie,PA,Erie International/Tom Ridge Field,ERI,N,4.5,2005-07-01,2031-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Harrisburg,PA,Harrisburg International,MDT,S,4.5,2003-01-01,2034-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Johnstown,PA,John Murtha Johnstown/Cambria County,JST,N,4.5,2007-07-01,2035-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lancaster,PA,Lancaster,LNS,N,4.5,2013-07-01,2036-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Latrobe,PA,Arnold Palmer Regional,LBE,N,4.5,2012-08-01,2028-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Philadelphia,PA,Philadelphia International,PHL,L,4.5,2013-03-01,2028-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pittsburgh,PA,Pittsburgh International,PIT,M,4.5,2004-12-01,2054-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+State College,PA,State College Regional,UNV,N,4.5,2003-11-01,2036-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wilkes-Barre/Scranton,PA,Wilkes-Barre/Scranton International,AVP,N,4.5,2001-05-01,2036-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Williamsport,PA,Williamsport Regional,IPT,GA,4.5,2013-11-01,2028-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Aguadilla,PR,Rafael Hernandez,BQN,N,4.5,2026-09-01,2031-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Ponce,PR,Mercedita,PSE,N,4.5,2020-09-01,2033-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Juan,PR,Luis Munoz Marin International,SJU,M,4.5,2005-12-01,2033-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Providence,RI,Rhode Island Tf Green International,PVD,S,4.5,2006-09-01,2032-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Charleston,SC,Charleston AFB/International,CHS,M,4.5,2010-03-01,2039-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Columbia,SC,Columbia Metro,CAE,S,4.5,2001-12-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Florence,SC,Florence Regional,FLO,N,4.5,2025-04-01,2041-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Greer,SC,Greenville Spartanburg International,GSP,S,4.5,2020-05-01,2027-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Hilton Head Island,SC,Hilton Head,HXD,N,4.5,2024-12-01,2037-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Myrtle Beach,SC,Myrtle Beach International,MYR,S,4.5,2010-06-01,2032-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Aberdeen,SD,Aberdeen Regional,ABR,N,4.5,2002-01-01,2029-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pierre,SD,Pierre Regional,PIR,N,4.5,2009-09-01,2042-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Rapid City,SD,Rapid City Regional,RAP,N,4.5,2006-06-01,2034-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sioux Falls,SD,Joe Foss Field,FSD,S,4.5,2017-01-01,2029-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Watertown,SD,Watertown Regional,ATY,N,4.5,2019-10-01,2031-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bristol/Johnson/Kingsport,TN,Tri-Cities,TRI,N,4.5,2007-07-01,2029-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Chattanooga,TN,Lovell Field,CHA,S,4.5,2005-02-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jackson,TN,Jackson Regional,MKL,N,4.5,2026-04-01,2032-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Knoxville,TN,McGhee Tyson,TYS,S,4.5,2003-10-01,2028-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Memphis,TN,Frederick W Smith International/Memphis,MEM,S,4.5,2018-09-01,2029-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Nashville,TN,Nashville International,BNA,L,4.5,2015-05-01,2046-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Abilene,TX,Abilene Regional,ABI,N,4.5,2023-08-01,2032-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Amarillo,TX,Rick Husband Amarillo International,AMA,N,4.5,2009-01-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Austin,TX,Austin-Bergstrom International,AUS,L,4.5,2004-04-01,2035-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Beaumont/Port Arthur,TX,Jack Brooks Regional,BPT,N,4.5,2002-03-01,2030-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Brownsville,TX,Brownsville/South Padre Island International,BRO,N,4.5,2003-05-01,2045-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+College Station,TX,Easterwood Field,CLL,N,4.5,2001-04-01,2031-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Corpus Christi,TX,Corpus Christi International,CRP,N,4.5,2003-03-01,2031-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dallas,TX,Dallas Love Field,DAL,M,4.5,2010-02-01,2031-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dallas-Fort Worth,TX,Dallas-Fort Worth International,DFW,L,4.5,2002-07-01,2038-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Del Rio,TX,Del Rio International,DRT,GA,4.5,2010-02-01,2028-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+El Paso,TX,El Paso International,ELP,S,4.5,2013-06-01,2028-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Fort Hood (Killeen),TX,Robert Gray AAF,GRK,N,4.5,2006-06-01,2032-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Harlingen,TX,Valley International,HRL,S,4.5,2009-08-01,2031-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Houston,TX,William P Hobby,HOU,M,4.5,2015-03-01,2042-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Houston,TX,George Bush Intcntl/Houston,IAH,L,4.5,2015-03-01,2039-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Laredo,TX,Laredo International,LRD,N,4.5,2009-06-01,2040-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Longview,TX,East Texas Regional,GGG,N,4.5,2025-01-01,2044-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lubbock,TX,Lubbock Preston Smith International,LBB,S,4.5,2008-06-01,2037-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+McAllen,TX,McAllen International,MFE,S,4.5,2011-06-01,2034-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Midland,TX,Midland International Air And Space Port,MAF,S,4.5,2014-11-01,2031-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Angelo,TX,San Angelo Regional/Mathis Field,SJT,N,4.5,2002-04-01,2031-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+San Antonio,TX,San Antonio International,SAT,M,4.5,2007-10-01,2036-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Tyler,TX,Tyler Pounds Regional,TYR,N,4.5,2003-09-01,2037-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Waco,TX,Waco Regional,ACT,N,4.5,2001-10-01,2028-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wichita Falls,TX,Sheppard AFB/Wichita Falls Municipal,SPS,N,4.5,2008-10-01,2058-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cedar City,UT,Cedar City Regional,CDC,N,4.5,2012-02-01,2043-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Provo,UT,Provo Municipal,PVU,S,4.5,2024-04-01,2032-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Salt Lake City,UT,Salt Lake City International,SLC,L,4.5,2001-04-01,2037-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+St. George,UT,St George Regional,SGU,N,4.5,2003-06-01,2032-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Arlington,VA,Ronald Reagan Washington Ntl,DCA,L,4.5,2001-05-01,2036-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Charlottesville,VA,Charlottesville-Albemarle ,CHO,N,4.5,2010-08-01,2027-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Dulles,VA,Washington Dulles International,IAD,L,4.5,2001-05-01,2038-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lynchburg,VA,Lynchburg Regional/Preston Glenn Field,LYH,N,4.5,2002-06-01,2039-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Newport News,VA,Newport News/Williamsburg International,PHF,N,4.5,2010-07-01,2036-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Norfolk,VA,Norfolk International,ORF,M,4.5,2010-09-01,2029-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Richmond,VA,Richmond International,RIC,M,4.5,2005-01-01,2030-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Roanoke,VA,Roanoke/Blacksburg Regional (Woodrum Field),ROA,N,4.5,2001-12-01,2030-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Staunton/Waynesboro/Harrisonburg,VA,Shenandoah Valley Regional,SHD,CS,4.5,2007-06-01,2030-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Charlotte Amalie,VI,Cyril E King,STT,S,4.5,2012-04-01,2031-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Burlington,VT,Patrick Leahy Burlington International,BTV,S,4.5,2009-12-01,2038-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Bellingham,WA,Bellingham International,BLI,N,4.5,2010-10-01,2027-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Everett,WA,Seattle Paine Field International,PAE,N,4.5,2020-11-01,2029-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Friday Harbor,WA,Friday Harbor,FHR,N,4.5,2018-04-01,2029-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pasco,WA,Tri-Cities,PSC,S,4.5,2001-10-01,2040-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Pullman,WA,Pullman/Moscow Regional,PUW,N,4.5,2013-11-01,2066-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Seattle,WA,Seattle-Tacoma International,SEA,L,4.5,2001-10-01,2043-01-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Spokane,WA,Spokane International,GEG,S,4.5,2003-04-01,2036-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Walla Walla,WA,Walla Walla Regional,ALW,N,4.5,2001-10-01,2042-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Wenatchee,WA,Pangborn Memorial,EAT,N,4.5,2010-05-01,2049-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Yakima,WA,Yakima Air Trml/McAllister Field,YKM,N,4.5,2011-04-01,2028-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Appleton,WI,Appleton International,ATW,S,4.5,2008-09-01,2050-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Eau Claire,WI,Chippewa Valley Regional,EAU,N,4.5,2006-08-01,2031-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Green Bay,WI,Green Bay/Austin Straubel International,GRB,N,4.5,2002-03-01,2028-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+La Crosse,WI,La Crosse Regional,LSE,N,4.5,2001-04-01,2039-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Madison,WI,Dane County Regional/Truax Field,MSN,S,4.5,2001-11-01,2045-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Milwaukee,WI,General Mitchell International,MKE,M,4.5,2012-11-01,2033-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Mosinee,WI,Central Wisconsin,CWA,N,4.5,2007-09-01,2027-09-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Beckley,WV,Raleigh County Memorial,BKW,CS,4.5,2017-08-01,2039-08-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Charleston,WV,West Virginia International Yeager,CRW,N,4.5,2001-11-01,2061-06-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Clarksburg,WV,North Central West Virginia,CKB,N,4.5,2004-05-01,2054-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Huntington,WV,Tri-State/Milton J Ferguson Field,HTS,N,4.5,2012-07-01,2028-10-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Lewisburg,WV,Greenbrier Valley,LWB,CS,4.5,2011-04-01,2042-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Morgantown,WV,Morgantown Municipal/Walter L Bill Hart Field,MGW,N,4.5,2009-06-01,2033-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Parkersburg,WV,Mid-Ohio Valley Regional,PKB,CS,4.5,2003-08-01,2031-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Casper,WY,Casper/Natrona County International,CPR,N,4.5,2019-10-01,2031-07-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Cheyenne,WY,Cheyenne Regional/Jerry Olson Field,CYS,N,4.5,2014-09-01,2031-04-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Gillette,WY,Northeast Wyoming Regional,GCC,N,4.5,2023-06-01,2031-12-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Jackson,WY,Jackson Hole,JAC,S,4.5,2001-04-01,2036-03-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Laramie,WY,Laramie Regional,LAR,N,4.5,2013-06-01,2064-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Riverton,WY,Central Wyoming Regional,RIW,N,4.5,2001-04-01,2036-11-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Rock Springs,WY,Southwest Wyoming Regional,RKS,N,4.5,2006-04-01,2035-05-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx
+Sheridan,WY,Sheridan County,SHR,N,4.5,2008-10-01,2030-02-01,yes,2026-11-30,https://www.faa.gov/sites/faa.gov/files/2026-11/arp-pfc-monthly-reports-airports-20261130.xlsx

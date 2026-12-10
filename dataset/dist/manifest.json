@@ -1,10 +1,10 @@
 {
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "years": [
     {
       "taxYear": 2026,
       "file": "2026.json",
-      "sha256": "65ba00f76f41388c87282c278c4be2e57109110bf6ac0c326111372691b66640",
+      "sha256": "d0c02fc54324877e5038810106b6b73d3f7ab2d2aed58c3b3b510770550e6631",
       "states": [
         "AK",
         "AL",
@@ -62,9 +62,11 @@
   ],
   "costOfLiving": {
     "file": "col.json",
-    "sha256": "e7282183e7f1dec3e8a8fb4128f6446e5133e02d0555fbb5659fa378e3bc6475",
+    "sha256": "a6b5e3355e95e6779bdd269930ccf87ba494c329f5ef0990f085cb2c02767155",
     "zipsFile": "col-zips.json",
-    "zipsSha256": "7bef33d4424382c76d58633e7e4b369ee8e2a921313e9ca39b9604884cf96aaf",
-    "priceMonth": "2026-10"
+    "zipsSha256": "48c0b3fd787ed7a402a4f6570c8087518caa1ebc5a1468ded500bd4dba40c0d3",
+    "priceMonth": "2026-10",
+    "shapesFile": "zip-shapes.json",
+    "shapesSha256": "9cf851ed4c4cf54e406d3326d5df2ee6224e7c96daa56ce1ad07da25788aa883"
   }
 }

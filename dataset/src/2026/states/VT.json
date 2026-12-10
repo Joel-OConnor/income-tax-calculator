@@ -34,6 +34,10 @@
     "vt-32-5828b": {
       "name": "32 V.S.A. 5828b, Vermont earned income tax credit",
       "url": "https://legislature.vermont.gov/statutes/section/32/151/05828b"
+    },
+    "vt-payroll-1": {
+      "name": "Child Care Contribution (employee share), 2026 (official agency page)",
+      "url": "https://tax.vermont.gov/business/child-care-contribution"
     }
   },
   "incomeTax": {
@@ -180,6 +184,22 @@
       "hoh": 5300,
       "dependent": 5300
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "vt-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Child Care Contribution (employee share)",
+        "rate": 0.0011,
+        "wageBase": null,
+        "wages": "federal",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

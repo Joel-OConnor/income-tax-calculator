@@ -1,6 +1,7 @@
 import { employerMatch, iraContributions, payrollContributions } from "./contributions.ts";
 import { earnedIncomeCredit, federalTax, ficaTax } from "./federal.ts";
-import { grossPay } from "./income.ts";
+import { grossPay, weeksPerYear } from "./income.ts";
+import { localTaxes, statePayrollTaxes } from "./local.ts";
 import { stateTax } from "./state.ts";
 import type { Breakdown, Bundle, Profile } from "./types.ts";
 
@@ -22,10 +23,13 @@ function roundMoney<T>(value: T, key = ""): T {
 
 /**
  * The full yearly picture for one profile: gross pay, contributions, federal
- * income tax, Social Security and Medicare, state income tax, and take-home.
+ * income tax, Social Security and Medicare, state income tax, state payroll
+ * taxes, local income taxes, and take-home.
+ * `local` lists the bundle's local tax keys for where the person lives (a ZIP
+ * code's `localTaxes`); none are charged when it is empty.
  * Pure: the same profile and data always give the same answer.
  */
-export function calculate(profile: Profile, data: Bundle): Breakdown {
+export function calculate(profile: Profile, data: Bundle, local: string[] = []): Breakdown {
   const state = data.states[profile.state];
   if (!state) throw new Error(`No tax data for state "${profile.state}"`);
   const { federal, taxYear } = data;
@@ -87,14 +91,24 @@ export function calculate(profile: Profile, data: Bundle): Breakdown {
       payrollTax: fica.total,
     });
 
+  // Local income taxes build on the state's figures and, like state tax, can be itemized.
+  const localFor = (s: Breakdown["state"]) => localTaxes(local, data, { profile, ficaWages, federalWages, state: s });
+
+  // Weekly caps count only the weeks actually worked.
+  const statePayroll = statePayrollTaxes(state, { fica: ficaWages, federal: federalWages }, weeksPerYear(profile.income));
+
   // Federal tax can depend on state tax (itemizing) and state tax on federal
   // tax (states that deduct it), so the two are solved together. A few passes
-  // settle to the cent.
+  // settle to the cent. The IRS treats mandatory employee contributions to state
+  // disability, paid leave and unemployment funds as state income taxes, so
+  // they count toward the itemized state tax too.
   let federalResult = standardFederal;
   let stateResult = stateFor(federalResult);
+  let localResult = localFor(stateResult);
   for (let pass = 0; pass < 10; pass++) {
-    const nextFederal = federalFor(stateResult.tax);
+    const nextFederal = federalFor(stateResult.tax + localResult.total + statePayroll.total);
     const nextState = stateFor(nextFederal);
+    localResult = localFor(nextState);
     const settled =
       Math.abs(nextFederal.tax - federalResult.tax) < 0.005 &&
       Math.abs(nextState.tax - stateResult.tax) < 0.005;
@@ -117,7 +131,7 @@ export function calculate(profile: Profile, data: Bundle): Breakdown {
     payroll.healthPremiums +
     payroll.fsa +
     payroll.commuter;
-  const totalTax = federalResult.tax + fica.total + stateResult.tax;
+  const totalTax = federalResult.tax + fica.total + stateResult.tax + localResult.total + statePayroll.total;
 
   return roundMoney<Breakdown>({
     taxYear,
@@ -139,6 +153,8 @@ export function calculate(profile: Profile, data: Bundle): Breakdown {
     federal: federalResult,
     fica,
     state: stateResult,
+    local: localResult,
+    statePayroll,
     totals: {
       tax: totalTax,
       employeeContributions: employeeTotal,

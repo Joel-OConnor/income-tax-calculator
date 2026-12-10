@@ -34,7 +34,7 @@ export function Summary({ base, scenario, baseMarginal, hasChange }: Props) {
         <div className="card tile">
           <span className="label">Tax on your next dollar</span>
           <span className="value">{pct(baseMarginal)}</span>
-          <span className="delta">Federal, payroll and state combined</span>
+          <span className="delta">Federal, payroll, state and local combined</span>
         </div>
         <div className="card tile">
           <span className="label">Saved and spent before pay</span>

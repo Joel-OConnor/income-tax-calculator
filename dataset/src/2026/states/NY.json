@@ -54,6 +54,14 @@
     "ny-eic": {
       "name": "New York State Department of Taxation and Finance, Earned income credit (updated September 24, 2026)",
       "url": "https://www.tax.ny.gov/pit/credits/earned_income_credit.htm"
+    },
+    "ny-payroll-1": {
+      "name": "Paid Family Leave (PFL), 2026 (official agency page)",
+      "url": "https://paidfamilyleave.ny.gov/2026"
+    },
+    "ny-payroll-2": {
+      "name": "Disability Benefits (DBL / SDI), employee contribution, 2026 (official agency page)",
+      "url": "https://apps.wcb.ny.gov/content/main/DisabilityBenefits/employer-disability-benefits.jsp"
     }
   },
   "incomeTax": {
@@ -344,6 +352,32 @@
         ]
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "ny-payroll-1",
+      "ny-payroll-2"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Paid Family Leave (PFL)",
+        "rate": 0.00432,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": true,
+        "annualMax": 411.91
+      },
+      {
+        "name": "Disability Benefits (DBL / SDI), employee contribution",
+        "rate": 0.005,
+        "wageBase": null,
+        "wages": "fica",
+        "employerChoice": true,
+        "weeklyMax": 0.6
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

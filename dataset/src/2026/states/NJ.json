@@ -42,6 +42,22 @@
     "nj-pl-2021-c130": {
       "name": "New Jersey P.L.2021, c.130, amending N.J.S.A. 54A:4-7 (earned income tax credit)",
       "url": "https://pub.njleg.gov/bills/2020/PL21/130_.PDF"
+    },
+    "nj-payroll-1": {
+      "name": "Unemployment Insurance (worker), 2026 (official agency page)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/"
+    },
+    "nj-payroll-2": {
+      "name": "Workforce Development / Supplemental Workforce Fund (worker), 2026 (official agency page)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/"
+    },
+    "nj-payroll-3": {
+      "name": "Temporary Disability Insurance (worker), 2026 (official agency page)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/"
+    },
+    "nj-payroll-4": {
+      "name": "Family Leave Insurance (worker), 2026 (official agency page)",
+      "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/"
     }
   },
   "incomeTax": {
@@ -301,6 +317,46 @@
       "hoh": 1000,
       "dependent": 1500
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "nj-payroll-1",
+      "nj-payroll-2",
+      "nj-payroll-3",
+      "nj-payroll-4"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Unemployment Insurance (worker)",
+        "rate": 0.003825,
+        "wageBase": 44800,
+        "wages": "fica",
+        "employerChoice": false
+      },
+      {
+        "name": "Workforce Development / Supplemental Workforce Fund (worker)",
+        "rate": 0.000425,
+        "wageBase": 44800,
+        "wages": "fica",
+        "employerChoice": false
+      },
+      {
+        "name": "Temporary Disability Insurance (worker)",
+        "rate": 0.0019,
+        "wageBase": 171100,
+        "wages": "fica",
+        "employerChoice": false
+      },
+      {
+        "name": "Family Leave Insurance (worker)",
+        "rate": 0.0023,
+        "wageBase": 171100,
+        "wages": "fica",
+        "employerChoice": false
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

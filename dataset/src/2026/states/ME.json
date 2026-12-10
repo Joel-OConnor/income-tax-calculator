@@ -66,6 +66,10 @@
     "mrs-36-5219-s": {
       "name": "36 MRS 5219-S, Maine earned income credit",
       "url": "https://legislature.maine.gov/statutes/36/title36sec5219-S.html"
+    },
+    "me-payroll-1": {
+      "name": "Paid Family and Medical Leave, employee share, 2026 (official agency page)",
+      "url": "https://www1.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf"
     }
   },
   "incomeTax": {
@@ -300,6 +304,22 @@
         }
       }
     }
+  },
+  "payrollTaxes": {
+    "cites": [
+      "me-payroll-1"
+    ],
+    "confidence": "primary",
+    "programs": [
+      {
+        "name": "Paid Family and Medical Leave, employee share",
+        "rate": 0.005,
+        "wageBase": 184500,
+        "wages": "fica",
+        "employerChoice": true
+      }
+    ],
+    "note": "Employee shares for 2026, read from each agency's page. Where the employer decides the employee's share, the most it can be is used."
   },
   "rules": {
     "cites": [

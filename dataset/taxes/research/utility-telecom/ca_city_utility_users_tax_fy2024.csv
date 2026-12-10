@@ -1,0 +1,483 @@
+county,city,fiscal_year_ending,uut_revenue_usd,uut_tax_rate_pct,note,source_url
+Alameda,Alameda,2024,9779914,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Albany,2024,2765849,9.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Berkeley,2024,16795837,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Dublin,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Emeryville,2024,4244643,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Fremont,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Hayward,2024,24453592,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Livermore,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Newark,2024,4003698,3.25,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Oakland,2024,66217111,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Piedmont,2024,1401197,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Pleasanton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,San Leandro,2024,14112099,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Alameda,Union City,2024,6596476,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Amador,Amador,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Amador,Ione,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Amador,Jackson,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Amador,Plymouth,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Amador,Sutter Creek,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Butte,Biggs,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Butte,Chico,2024,10406138,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Butte,Gridley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Butte,Oroville,2024,2864704,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Butte,Paradise,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Calaveras,Angels,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Colusa,Colusa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Colusa,Williams,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Antioch,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Brentwood,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Clayton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Concord,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Danville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,El Cerrito,2024,4015551,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Hercules,2024,4011166,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Lafayette,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Martinez,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Moraga,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Oakley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Orinda,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Pinole,2024,2683163,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Pittsburg,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Pleasant Hill,2024,64031,1.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Richmond,2024,59120237,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,San Pablo,2024,3260238,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,San Ramon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Contra Costa,Walnut Creek,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Del Norte,Crescent City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+El Dorado,Placerville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+El Dorado,South Lake Tahoe,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Clovis,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Coalinga,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Firebaugh,2024,1265831,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Fowler,2024,680463,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Fresno,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Huron,2024,216686,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Kerman,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Kingsburg,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Mendota,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Orange Cove,2024,672553,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Parlier,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Reedley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,San Joaquin,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Sanger,2024,2049284,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Fresno,Selma,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Glenn,Orland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Glenn,Willows,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Arcata,2024,1207451,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Blue Lake,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Eureka,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Ferndale,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Fortuna,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Rio Dell,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Humboldt,Trinidad,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Brawley,2024,2774995,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Calexico,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Calipatria,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,El Centro,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Holtville,2024,570879,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Imperial,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Imperial,Westmorland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Inyo,Bishop,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Arvin,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Bakersfield,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,California City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Delano,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Maricopa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,McFarland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Ridgecrest,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Shafter,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Taft,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Tehachapi,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kern,Wasco,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kings,Avenal,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kings,Corcoran,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kings,Hanford,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Kings,Lemoore,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Lake,Clearlake,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Lake,Lakeport,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Lassen,Susanville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Agoura Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Alhambra,2024,4895540,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Arcadia,2024,20814690,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Artesia,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Avalon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Azusa,2024,3941187,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Baldwin Park,2024,3234907,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Bell,2024,4052225,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Bell Gardens,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Bellflower,2024,3796632,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Beverly Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Bradbury,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Burbank,2024,18687489,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Calabasas,2024,3679997,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Carson,2024,10311117,2.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Cerritos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Claremont,2024,5132627,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Commerce,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Compton,2024,13075988,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Covina,2024,6024393,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Cudahy,2024,1343823,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Culver City,2024,16459634,11.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Diamond Bar,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Downey,2024,9851423,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Duarte,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,El Monte,2024,7998408,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,El Segundo,2024,12580371,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Gardena,2024,6404308,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Glendale,2024,28882357,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Glendora,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Hawaiian Gardens,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Hawthorne,2024,8029444,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Hermosa Beach,2024,2741200,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Hidden Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Huntington Park,2024,6880278,9.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Industry,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Inglewood,2024,20377585,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Irwindale,2024,4606460,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,La Canada Flintridge,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,La Habra Heights,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,La Mirada,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,La Puente,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,La Verne,2024,2872411,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Lakewood,2024,3836274,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Lancaster,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Lawndale,2024,2121004,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Lomita,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Long Beach,2024,47319214,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Los Angeles,2024,684070725,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Lynwood,2024,6308756,9.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Malibu,2024,3027417,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Manhattan Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Maywood,2024,1515226,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Monrovia,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Montebello,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Monterey Park,2024,3780890,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Norwalk,2024,5690673,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Palmdale,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Palos Verdes Estates,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Paramount,2024,4652691,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Pasadena,2024,32027241,8.28,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Pico Rivera,2024,3881820,4.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Pomona,2024,20950629,9.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Rancho Palos Verdes,2024,2691520,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Redondo Beach,2024,8481267,4.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Rolling Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Rolling Hills Estates,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Rosemead,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,San Dimas,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,San Fernando,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,San Gabriel,2024,5481125,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,San Marino,2024,2124689,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Santa Clarita,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Santa Fe Springs,2024,8611459,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Santa Monica,2024,34975996,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Sierra Madre,2024,3275120,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Signal Hill,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,South El Monte,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,South Gate,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,South Pasadena,2024,3935376,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Temple City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Torrance,2024,40683522,6.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Vernon,2024,12925358,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Walnut,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,West Covina,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,West Hollywood,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Westlake Village,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Los Angeles,Whittier,2024,8302880,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Madera,Chowchilla,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Madera,Madera,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Belvedere,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Corte Madera,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Fairfax,2024,517487,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Larkspur,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Mill Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Novato,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Ross,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,San Anselmo,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,San Rafael,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Sausalito,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Marin,Tiburon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Mendocino,Fort Bragg,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Mendocino,Point Arena,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Mendocino,Ukiah,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Mendocino,Willits,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Atwater,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Dos Palos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Gustine,2024,349273,1.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Livingston,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Los Banos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Merced,Merced,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Modoc,Alturas,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Mono,Mammoth Lakes,2024,1287687,2.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Carmel-By-The-Sea,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Del Rey Oaks,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Gonzales,2024,320472,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Greenfield,2024,556619,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,King City,2024,536660,2.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Marina,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Monterey,2024,4915491,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Pacific Grove,2024,2118068,8.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Salinas,2024,14050246,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Sand City,2024,238218,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Seaside,2024,3258843,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Monterey,Soledad,2024,1005992,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Napa,American Canyon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Napa,Calistoga,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Napa,Napa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Napa,St. Helena,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Napa,Yountville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Nevada,Grass Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Nevada,Nevada City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Nevada,Truckee,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Aliso Viejo,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Anaheim,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Brea,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Buena Park,2024,4642146,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Costa Mesa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Cypress,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Dana Point,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Fountain Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Fullerton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Garden Grove,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Huntington Beach,2024,23282648,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Irvine,2024,7104835,1.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,La Habra,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,La Palma,2024,1183337,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Laguna Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Laguna Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Laguna Niguel,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Laguna Woods,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Lake Forest,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Los Alamitos,2024,2830000,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Mission Viejo,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Newport Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Orange,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Placentia,2024,3048378,3.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Rancho Santa Margarita,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,San Clemente,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,San Juan Capistrano,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Santa Ana,2024,28489463,5.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Seal Beach,2024,5510086,10.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Stanton,2024,2479283,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Tustin,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Villa Park,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Westminster,2024,5348665,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Orange,Yorba Linda,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Auburn,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Colfax,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Lincoln,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Loomis,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Rocklin,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Placer,Roseville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Plumas,Portola,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Banning,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Beaumont,2024,2549379,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Blythe,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Calimesa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Canyon Lake,2024,954656,3.95,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Cathedral City,2024,3777878,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Coachella,2024,3436456,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Corona,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Desert Hot Springs,2024,4904386,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Eastvale,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Hemet,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Indian Wells,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Indio,2024,10929249,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Jurupa Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,La Quinta,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Lake Elsinore,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Menifee,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Moreno Valley,2024,19496246,5.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Murrieta,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Norco,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Palm Desert,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Palm Springs,2024,13688713,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Perris,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Rancho Mirage,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Riverside,2024,32221552,6.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,San Jacinto,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Temecula,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Riverside,Wildomar,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Citrus Heights,2024,2732097,2.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Elk Grove,2024,6540426,2.25,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Folsom,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Galt,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Isleton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Rancho Cordova,2024,3781824,2.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sacramento,Sacramento,2024,64133000,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Benito,Hollister,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Benito,San Juan Bautista,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Adelanto,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Apple Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Barstow,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Big Bear Lake,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Chino,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Chino Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Colton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Fontana,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Grand Terrace,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Hesperia,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Highland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Loma Linda,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Montclair,2024,2336896,3.89,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Needles,2024,401439,2.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Ontario,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Rancho Cucamonga,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Redlands,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Rialto,2024,18137784,8.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,San Bernardino,2024,28671310,7.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Twentynine Palms,2024,177984,9.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Upland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Victorville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Yucaipa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Bernardino,Yucca Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Carlsbad,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Chula Vista,2024,3607996,4.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Coronado,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Del Mar,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,El Cajon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Encinitas,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Escondido,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Imperial Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,La Mesa,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Lemon Grove,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,National City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Oceanside,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Poway,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,San Diego,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,San Marcos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Santee,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Solana Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Diego,Vista,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Francisco,San Francisco,2024,121931317,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Escalon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Lathrop,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Lodi,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Manteca,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Ripon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Stockton,2024,42799092,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Joaquin,Tracy,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,Arroyo Grande,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,Atascadero,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,El Paso De Robles,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,Grover Beach,2024,194834,1.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,Morro Bay,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,Pismo Beach,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Luis Obispo,San Luis Obispo,2024,6301505,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Atherton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Belmont,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Brisbane,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Burlingame,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Colma,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Daly City,2024,7095237,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,East Palo Alto,2024,2052280,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Foster City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Half Moon Bay,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Hillsborough,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Menlo Park,2024,,1.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Millbrae,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Pacifica,2024,2673871,6.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Portola Valley,2024,1451564,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Redwood City,2024,11351962,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,San Bruno,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,San Carlos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,San Mateo,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,South San Francisco,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+San Mateo,Woodside,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Buellton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Carpinteria,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Goleta,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Guadalupe,2024,495116,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Lompoc,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Santa Barbara,2024,16330697,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Santa Maria,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Barbara,Solvang,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Campbell,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Cupertino,2024,3935918,2.40,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Gilroy,2024,6563469,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Los Altos,2024,3517437,3.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Los Altos Hills,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Los Gatos,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Milpitas,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Monte Sereno,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Morgan Hill,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Mountain View,2024,7647779,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Palo Alto,2024,19012528,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,San Jose,2024,152062539,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Santa Clara,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Saratoga,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Clara,Sunnyvale,2024,10816575,2.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Cruz,Capitola,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Cruz,Santa Cruz,2024,14150178,8.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Cruz,Scotts Valley,2024,1096825,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Santa Cruz,Watsonville,2024,4675775,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Shasta,Anderson,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Shasta,Redding,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Shasta,Shasta Lake,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sierra,Loyalton,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Dorris,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Dunsmuir,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Etna,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Fort Jones,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Montague,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Mt. Shasta,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Tulelake,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Weed,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Siskiyou,Yreka,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Benicia,2024,6337745,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Dixon,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Fairfield,2024,6310382,2.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Rio Vista,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Suisun City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Vacaville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Solano,Vallejo,2024,15413998,7.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Cloverdale,2024,559658,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Cotati,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Healdsburg,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Petaluma,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Rohnert Park,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Santa Rosa,2024,13855048,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Sebastopol,2024,883179,3.75,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Sonoma,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sonoma,Windsor,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Ceres,2024,1403136,3.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Hughson,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Modesto,2024,21173728,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Newman,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Oakdale,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Patterson,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Riverbank,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Turlock,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Stanislaus,Waterford,2024,656667,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sutter,Live Oak,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Sutter,Yuba City,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tehama,Corning,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tehama,Red Bluff,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tehama,Tehama,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Dinuba,2024,2229716,7.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Exeter,2024,779912,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Farmersville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Lindsay,2024,964108,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Porterville,2024,5279475,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Tulare,2024,8582610,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Visalia,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tulare,Woodlake,2024,526436,6.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Tuolumne,Sonora,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Camarillo,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Fillmore,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Moorpark,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Ojai,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Oxnard,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Port Hueneme,2024,1224556,4.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,San Buenaventura,2024,9470310,5.00,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Santa Paula,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Simi Valley,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Ventura,Thousand Oaks,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yolo,Davis,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yolo,West Sacramento,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yolo,Winters,2024,686145,9.50,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yolo,Woodland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yuba,Marysville,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih
+Yuba,Wheatland,2024,,,single rate reported by city to State Controller (Financial Transactions Report); not split by utility type,https://bythenumbers.sco.ca.gov/d/v3bn-nbih

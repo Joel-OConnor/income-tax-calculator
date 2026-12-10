@@ -36,6 +36,7 @@
   --step-ink-2: #0b0b0b;
   --step-ink-3: #ffffff;
   --step-ink-4: #ffffff;
+  --map-border: rgba(11, 11, 11, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -74,6 +75,7 @@
     --step-ink-2: #ffffff;
     --step-ink-3: #0b0b0b;
     --step-ink-4: #0b0b0b;
+    --map-border: rgba(255, 255, 255, 0.6);
   }
 }
 
@@ -821,6 +823,42 @@ tr.homerow td {
   max-width: 46ch;
 }
 
+.homefield {
+  display: grid;
+  gap: 10px;
+}
+
+.owncontrols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin: -2px 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--page);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.owncontrols .check {
+  min-height: 32px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1000px) {
+  .owncontrols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .owncontrols .check {
+    margin-top: 0;
+  }
+}
+
+.budget tr.mortgage td.num:not(.muted) {
+  font-variant-numeric: tabular-nums;
+  padding-right: 12px;
+}
+
 .callout.mismatch {
   margin-bottom: 12px;
 }
@@ -1056,5 +1094,203 @@ table.budget tfoot td.num {
 @media (max-width: 560px) {
   .tile-state .amount {
     display: none;
+  }
+}
+
+/* ZIP map */
+
+.zipfind {
+  display: flex;
+  gap: 8px;
+}
+
+.zipfind .control:first-child {
+  width: 120px;
+}
+
+.zipfind .control:last-child {
+  width: 190px;
+}
+
+.zipmap {
+  position: relative;
+  margin: 12px 0 14px;
+  transition: opacity 0.15s;
+}
+
+.zipmap.stale {
+  opacity: 0.7;
+}
+
+.zipcanvas {
+  position: relative;
+  width: 100%;
+}
+
+.zipcanvas canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 8px;
+}
+
+.zipcanvas canvas:active {
+  cursor: grabbing;
+}
+
+.zoombar {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.zoombar button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--axis);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoombar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mapskeleton {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1.6;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--muted);
+}
+
+.maptip {
+  position: absolute;
+  transform: translate(12px, -110%);
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  z-index: 2;
+}
+
+.zipdetail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.zipdetail h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.zipdetail dl {
+  display: grid;
+  grid-template-columns: repeat(2, auto 1fr);
+  gap: 4px 14px;
+  margin: 0 0 8px;
+}
+
+.zipdetail dt {
+  color: var(--ink-2);
+}
+
+.zipdetail dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .zipdetail dl {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.ziplists table {
+  width: 100%;
+}
+
+.ziplists h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.maphelp {
+  margin: -6px 0 12px;
+}
+
+/* The map help names mouse or touch gestures, whichever this screen has. */
+.maphelp .touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .maphelp .touch {
+    display: inline;
+  }
+
+  .maphelp .mouse {
+    display: none;
+  }
+}
+
+.zipnote {
+  margin: 6px 0 0;
+}
+
+@media (max-width: 560px) {
+  .segmented.zipmeasures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    width: 100%;
+  }
+
+  .segmented.zipmeasures button {
+    height: 30px;
+  }
+
+  .zipfind {
+    width: 100%;
+  }
+
+  .zipfind .control:last-child {
+    flex: 1;
+    width: auto;
+  }
+}
+
+.ziplists td.key {
+  white-space: normal;
+}
+
+/* On touch screens a vertical swipe scrolls the page; the map pans sideways and zooms with a pinch or its buttons. */
+@media (pointer: coarse) {
+  .zipcanvas canvas {
+    touch-action: pan-y;
   }
 }

@@ -1,0 +1,79 @@
+state,jurisdiction,method,rate,note,effective,source_url
+NY,New York State,cents_per_gallon,8,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,New York State/MCTD,cents_per_gallon,8.75,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Dutchess County,cents_per_gallon,11,footnote 1,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Onondaga County,cents_per_gallon,16,footnote 1,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Orange County,cents_per_gallon,8,footnote 1,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Putnam County,cents_per_gallon,12,footnote 2,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Rockland County,cents_per_gallon,12,footnote 1,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Albany County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Allegany County,percent_of_taxable_receipt,4.5,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Broome County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Cattaraugus County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Olean (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Salamanca (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Cayuga County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Auburn (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Chautauqua County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Chemung County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Chenango County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Norwich (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Clinton County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Columbia County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Cortland County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Delaware County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Erie County,percent_of_taxable_receipt,4.75,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Essex County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Franklin County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Fulton County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Gloversville (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Johnstown (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Genesee County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Greene County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Hamilton County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Herkimer County,percent_of_taxable_receipt,4.25,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Jefferson County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Lewis County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Livingston County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Madison County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Oneida (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Monroe County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Montgomery County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Nassau County,percent_of_taxable_receipt,4.25,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,New York City,percent_of_taxable_receipt,4.5,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Niagara County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Oneida County (outside the following),percent_of_taxable_receipt,4.75,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Rome (city),percent_of_taxable_receipt,4.75,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Utica (city),percent_of_taxable_receipt,4.75,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Ontario County,percent_of_taxable_receipt,3.5,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Orleans County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Oswego County (outside city the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Oswego (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Otsego County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Rensselaer County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,St. Lawrence County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Ogdensburg (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Saratoga County (outside the following),percent_of_taxable_receipt,3,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Saratoga Springs (city),percent_of_taxable_receipt,3,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Schenectady County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Schoharie County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Schuyler County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Seneca County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Steuben County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Suffolk County,percent_of_taxable_receipt,4.375,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Sullivan County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Tioga County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Tompkins County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Ithaca (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Ulster County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Warren County (outside the following),percent_of_taxable_receipt,3,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Glens Falls (city),percent_of_taxable_receipt,3,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Washington County,percent_of_taxable_receipt,3,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Wayne County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Westchester County (outside the following),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Mount Vernon (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,New Rochelle (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,White Plains (city),percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Yonkers (city),percent_of_taxable_receipt,4.5,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Wyoming County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm
+NY,Yates County,percent_of_taxable_receipt,4,,2026-12-01,https://www.tax.ny.gov/forms/publications/st/pub718f.htm

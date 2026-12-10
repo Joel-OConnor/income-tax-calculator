@@ -10,11 +10,12 @@ import type {
   BudgetSettings,
   CostOfLiving as Col,
   CustomExpense,
+  HomeSettings,
   Profile,
   ZipPlace,
 } from "@engine";
 import { pct, usd } from "@/lib/format";
-import { Segmented, SelectField } from "./fields";
+import { Checkbox, Segmented, SelectField } from "./fields";
 
 export type ZipStatus = "none" | "loading" | "found" | "missing" | "error";
 
@@ -52,7 +53,7 @@ const LEVELS: { value: BudgetLevel; label: string; hint: string }[] = [
 
 /** Table sections, and the colored part of the bar each one belongs to. */
 const SECTIONS: { title: string; keys: BudgetLineKey[]; part: number }[] = [
-  { title: "Home", keys: ["housing", "household"], part: 0 },
+  { title: "Home", keys: ["housing", "utilities", "propertyTax", "homeUpkeep", "household"], part: 0 },
   { title: "Food", keys: ["groceries", "dining"], part: 1 },
   { title: "Getting around", keys: ["carCosts", "carPayment", "transit"], part: 2 },
   { title: "Family and health", keys: ["childcare", "health", "lifeInsurance"], part: 3 },
@@ -69,10 +70,12 @@ const PARTS = [
   { label: "Left over", color: "var(--series-neutral)", ink: "var(--ink)" },
 ];
 
-/** Quick adds. A home payment takes the place of rent, and a car loan the place of the car estimate. */
+/** Lines that only owners have; a renter's rent already pays for them. */
+const OWNER_ONLY = new Set<BudgetLineKey>(["utilities", "propertyTax", "homeUpkeep"]);
+
+/** Quick adds. A car loan takes the place of the car estimate. */
 const PRESETS: { label: string; name: string; replaces?: CustomExpense["replaces"] }[] = [
   { label: "Student loan", name: "Student loan" },
-  { label: "Mortgage", name: "Mortgage, property tax and insurance", replaces: "housing" },
   { label: "Car loan", name: "Car loan", replaces: "carPayment" },
   { label: "Credit card", name: "Credit card" },
   { label: "Renter's insurance", name: "Renter's insurance" },
@@ -81,7 +84,7 @@ const PRESETS: { label: string; name: string; replaces?: CustomExpense["replaces
   { label: "Other", name: "" },
 ];
 
-const REPLACES = { housing: "In place of rent", carPayment: "In place of the car estimate" } as const;
+const REPLACES = { carPayment: "In place of the car estimate" } as const;
 
 const BEDROOMS = ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "4 bedrooms"];
 
@@ -118,10 +121,56 @@ function MoneyInput(props: { value: number; onChange: (n: number) => void; label
   );
 }
 
+/** A dollar field that may be left empty, meaning "not given". */
+function OptionalMoney(props: {
+  label: string;
+  value: number | null;
+  onChange: (n: number | null) => void;
+  placeholder: string;
+  after?: string;
+  hint?: string;
+}) {
+  const { label, value, onChange, placeholder, after, hint } = props;
+  const show = (n: number | null) => (n === null ? "" : Math.round(n).toLocaleString("en-US"));
+  const [text, setText] = useState(show(value));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => {
+    if (!focused) setText(show(value));
+  }, [value, focused]);
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <div className="control">
+        <span className="affix">$</span>
+        <input
+          inputMode="decimal"
+          aria-label={label}
+          placeholder={placeholder}
+          value={text}
+          onFocus={(e) => {
+            setFocused(true);
+            e.target.select();
+          }}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => {
+            setText(e.target.value);
+            const raw = e.target.value.replace(/[,$\s]/g, "");
+            if (raw === "") return onChange(null);
+            const n = Number(raw);
+            if (Number.isFinite(n)) onChange(Math.max(0, n));
+          }}
+        />
+        {after && <span className="affix after">{after}</span>}
+      </div>
+      {hint && <span className="hint">{hint}</span>}
+    </label>
+  );
+}
+
 function BudgetBar({ budget, takeHome }: { budget: Budget; takeHome: number }) {
   const [hover, setHover] = useState<number | null>(null);
   const byKey = new Map(budget.lines.map((l) => [l.key, l.amount]));
-  const values = [0, 0, 0, 0, budget.customTotal, Math.max(0, takeHome - budget.total)];
+  const values = [budget.mortgage ?? 0, 0, 0, 0, budget.customTotal, Math.max(0, takeHome - budget.total)];
   for (const section of SECTIONS) {
     for (const key of section.keys) values[section.part] += byKey.get(key) ?? 0;
   }
@@ -179,9 +228,12 @@ function BudgetBar({ budget, takeHome }: { budget: Budget; takeHome: number }) {
 
 function LineRow({
   line,
+  locked,
   onOverride,
 }: {
   line: BudgetLine;
+  /** Shown but not editable, as when property tax is paid through the mortgage. */
+  locked?: boolean;
   onOverride: (key: BudgetLineKey, value: number | undefined) => void;
 }) {
   return (
@@ -192,11 +244,11 @@ function LineRow({
       </td>
       <td className="num muted">{usd(line.estimate)}</td>
       <td className="num">
-        <MoneyInput
-          label={`${line.label}, monthly`}
-          value={line.amount}
-          onChange={(n) => onOverride(line.key, n)}
-        />
+        {locked ? (
+          usd(line.amount)
+        ) : (
+          <MoneyInput label={`${line.label}, monthly`} value={line.amount} onChange={(n) => onOverride(line.key, n)} />
+        )}
       </td>
       <td className="reset">
         {line.overridden && (
@@ -212,6 +264,19 @@ function LineRow({
 export function CostOfLiving(props: Props) {
   const { profile, settings, onSettings, budget, takeHome, place, zipStatus, col, onUseState } = props;
   const set = (patch: Partial<BudgetSettings>) => onSettings({ ...settings, ...patch });
+  const escrowedWith = (h: HomeSettings) => h.own && h.escrow && h.payment !== null && h.payment > 0;
+  const setHome = (patch: Partial<HomeSettings>) => {
+    const home = { ...settings.home, ...patch };
+    // Property tax and upkeep mean something else once the mortgage pays tax and insurance, so
+    // overrides of them made under the other arrangement are dropped rather than counted twice.
+    if (escrowedWith(home) !== escrowedWith(settings.home)) {
+      const { propertyTax: _tax, homeUpkeep: _upkeep, ...overrides } = settings.overrides;
+      set({ home, overrides });
+    } else set({ home });
+  };
+  const owns = settings.home.own;
+  const property = budget.property;
+  const yourOwn = budget.customTotal + (budget.mortgage ?? 0);
   const [zipText, setZipText] = useState(settings.zip ?? "");
   useEffect(() => setZipText(settings.zip ?? ""), [settings.zip]);
 
@@ -238,7 +303,7 @@ export function CostOfLiving(props: Props) {
   else if (place) {
     where = `${place.name ? `${place.name}, ` : ""}${place.state}. Rent is HUD's figure for ${
       place.rentSource === "zip" ? "this ZIP code" : "the county"
-    }.`;
+    }${budget.priceArea ? `; prices are the ${budget.priceArea.name} area's` : ""}.`;
   } else where = `Using ${stateName}'s average rent. Add a ZIP code for local rent.`;
 
   return (
@@ -246,8 +311,8 @@ export function CostOfLiving(props: Props) {
       <h2>What&apos;s left after living costs</h2>
       <p className="sub">
         Typical monthly costs for your household where you live, taken out of your take-home pay.
-        Every line is an estimate you can change, and you can add what you pay yourself, like a
-        student loan or a mortgage.
+        Every line is an estimate you can change. If you own, switch Housing to Own for your
+        mortgage and property tax, and add what else you pay yourself, like a student loan.
       </p>
 
       <div className="colcontrols">
@@ -280,16 +345,64 @@ export function CostOfLiving(props: Props) {
           />
           <span className="hint">{level.hint}</span>
         </div>
-        <SelectField
-          label="Home size"
-          value={settings.bedrooms === null ? "auto" : String(settings.bedrooms)}
-          options={[
-            { value: "auto", label: `Fit to household (${BEDROOMS[autoBedrooms].toLowerCase()})` },
-            ...BEDROOMS.map((label, i) => ({ value: String(i), label })),
-          ]}
-          onChange={(v) => set({ bedrooms: v === "auto" ? null : Number(v) })}
-        />
+        <div className="field homefield">
+          <Segmented
+            label="Housing"
+            value={owns ? "own" : "rent"}
+            options={[
+              { value: "rent", label: "Rent" },
+              { value: "own", label: "Own" },
+            ]}
+            onChange={(next) => setHome({ own: next === "own" })}
+          />
+          <SelectField
+            label="Home size"
+            value={settings.bedrooms === null ? "auto" : String(settings.bedrooms)}
+            options={[
+              { value: "auto", label: `Fit to household (${BEDROOMS[autoBedrooms].toLowerCase()})` },
+              ...BEDROOMS.map((label, i) => ({ value: String(i), label })),
+            ]}
+            onChange={(v) => set({ bedrooms: v === "auto" ? null : Number(v) })}
+          />
+          {owns && <span className="hint">Sets the rent the maps below use for other places.</span>}
+        </div>
       </div>
+
+      {owns && (
+        <div className="owncontrols">
+          <OptionalMoney
+            label="Home value"
+            value={settings.home.value}
+            onChange={(value) => setHome({ value: value === 0 ? null : value })}
+            placeholder={`${Math.round(property.typicalValue).toLocaleString("en-US")}${property.capped ? "+" : ""}`}
+            hint={
+              !property.valueIsYours
+                ? `Empty uses the typical owner's home ${place ? "here" : `in ${stateName}`}, ${usd(property.typicalValue)}${property.capped ? " or more" : ""}.`
+                : `Property tax is ${property.ratePct.toFixed(2)}% of this, about ${usd(property.monthly * 12)} a year.`
+            }
+          />
+          <OptionalMoney
+            label="Mortgage payment"
+            value={settings.home.payment}
+            onChange={(payment) => setHome({ payment })}
+            placeholder="Optional"
+            after="a month"
+            hint={settings.home.payment === 0 ? "Paid off." : "Enter 0 if it's paid off."}
+          />
+          <div className="field">
+            <Checkbox
+              label="Payment includes property tax and insurance"
+              checked={settings.home.escrow}
+              onChange={(escrow) => setHome({ escrow })}
+            />
+            <span className="hint">
+              {settings.home.escrow && !(settings.home.payment && settings.home.payment > 0)
+                ? "Applies once you enter a payment."
+                : "Most lenders collect these in an escrow account with each payment."}
+            </span>
+          </div>
+        </div>
+      )}
 
       {place && place.state !== profile.state && col.states[place.state] && (
         <p className="callout mismatch">
@@ -311,13 +424,15 @@ export function CostOfLiving(props: Props) {
           <span className="label">Living costs a month</span>
           <span className="value">{usd(budget.total)}</span>
           <span className="delta">
-            {budget.customTotal > 0
-              ? `${usd(budget.linesTotal)} estimated, ${usd(budget.customTotal)} your own`
+            {yourOwn > 0
+              ? `${usd(budget.linesTotal)} estimated, ${usd(yourOwn)} your own`
               : `For ${budget.householdSize} ${budget.householdSize === 1 ? "person" : "people"}, ${level.label.toLowerCase()}`}
           </span>
         </div>
         <div className="card tile hero">
-          <span className="label">Left over a month</span>
+          <span className="label">
+            {owns && budget.mortgage === null ? "Left over before your mortgage" : "Left over a month"}
+          </span>
           <span className={`value ${leftOver < 0 ? "down" : ""}`}>{usd(leftOver)}</span>
           <span className="delta">
             {takeHome > 0
@@ -349,9 +464,35 @@ export function CostOfLiving(props: Props) {
                   {section.title}
                 </th>
               </tr>
-              {section.keys.map((key) => (
-                <LineRow key={key} line={byKey.get(key)!} onOverride={setOverride} />
-              ))}
+              {section.part === 0 && owns && (
+                <tr className="mortgage">
+                  <td className="key">
+                    Mortgage payment
+                    <span className="basis">
+                      {budget.mortgage === null
+                        ? "Not counted yet. Enter your payment above"
+                        : budget.mortgage === 0
+                          ? "Paid off"
+                          : property.escrowed
+                            ? "Your payment, with property tax and insurance"
+                            : "Your payment"}
+                    </span>
+                  </td>
+                  <td className="num muted" />
+                  <td className="num">{budget.mortgage === null ? "" : usd(budget.mortgage)}</td>
+                  <td className="reset" />
+                </tr>
+              )}
+              {section.keys
+                .filter((key) => (owns ? key !== "housing" : !OWNER_ONLY.has(key)))
+                .map((key) => (
+                  <LineRow
+                    key={key}
+                    line={byKey.get(key)!}
+                    locked={key === "propertyTax" && property.escrowed}
+                    onOverride={setOverride}
+                  />
+                ))}
             </tbody>
           ))}
           <tbody>
@@ -431,7 +572,16 @@ export function CostOfLiving(props: Props) {
               </td>
               <td className="reset">
                 {anyOverride && (
-                  <button type="button" className="linkbtn" onClick={() => set({ overrides: {} })}>
+                  <button
+                    type="button"
+                    className="linkbtn"
+                    onClick={() => {
+                      // Only the overrides on screen: ones kept for the other housing mode stay.
+                      const overrides = { ...settings.overrides };
+                      for (const l of budget.lines) if (l.overridden) delete overrides[l.key];
+                      set({ overrides });
+                    }}
+                  >
                     Reset all
                   </button>
                 )}
@@ -452,14 +602,29 @@ export function CostOfLiving(props: Props) {
         <li>
           Rent is HUD&apos;s fair market rent for fiscal {col.rent.fiscalYear}, which includes
           utilities other than phone and internet and sits a little below the middle of the market
-          (the 40th percentile of what recent movers pay). If you own, add your mortgage below: rent
-          then drops to utilities alone, and the map gives every other state its own rent.
+          (the 40th percentile of what recent movers pay). If you own, switch Housing to Own: rent
+          drops to utilities and your mortgage, property tax and upkeep come in. The map and the
+          state comparison still price every place as renting, since your home doesn&apos;t move with you.
         </li>
         <li>
           Other lines start from what U.S. households of your size spent in {col.spending.year}{" "}
           (BLS Consumer Expenditure Survey), brought to {formatMonth(col.priceMonth)} prices and
-          adjusted by each state&apos;s price level (BEA). Car costs use national spending, which
-          runs low for rural areas where people drive more.
+          adjusted by the price level of {place ? "your metro area, or your state outside metro areas" : "your state"}{" "}
+          (BEA). Car costs use national spending, which runs low for rural areas where people drive
+          more.
+        </li>
+        <li>
+          Includes about {usd(budget.salesTax)} a month of sales tax, at{" "}
+          {place ? `${place.zip}'s combined rate of` : `${stateName}'s average combined rate of`}{" "}
+          {budget.salesRates.general}%
+          {budget.salesRates.grocery !== budget.salesRates.general
+            ? ` (${budget.salesRates.grocery}% on groceries)`
+            : ""}
+          , on the taxable part of groceries, eating out, household goods, clothing, entertainment
+          and car purchases.
+          {place && place.localTaxes.length > 0 && place.state === profile.state
+            ? " Take-home above includes this ZIP's local income tax."
+            : ""}
         </li>
       </ul>
     </section>

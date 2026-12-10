@@ -73,8 +73,9 @@ describe("marginalRate", () => {
     expect(marginalRate(profile(100_000), data)).toBeCloseTo(0.2965, 4);
   });
 
-  it("includes state tax", () => {
-    expect(marginalRate(profile(100_000, { state: "CA" }), data)).toBeCloseTo(0.2965 + 0.093, 4);
+  it("includes state tax and state payroll programs", () => {
+    // Federal 22% + FICA 7.65%, California's 9.3% bracket and 1.3% SDI.
+    expect(marginalRate(profile(100_000, { state: "CA" }), data)).toBeCloseTo(0.2965 + 0.093 + 0.013, 4);
   });
 
   it("drops when Social Security stops", () => {
@@ -89,7 +90,8 @@ describe("compareStates", () => {
     expect(rows).toHaveLength(51);
     const byCode = Object.fromEntries(rows.map((r) => [r.code, r]));
     expect(byCode.CA.takeHomeDifference).toBe(0);
-    expect(byCode.TX.takeHomeDifference).toBe(4_910.86);
+    // California's income tax plus 1.3% SDI on $100,000.
+    expect(byCode.TX.takeHomeDifference).toBe(4_910.86 + 1_300);
     expect(rows[0].stateTax).toBe(0);
     expect(rows.at(-1)!.takeHome).toBeLessThan(rows[0].takeHome);
   });

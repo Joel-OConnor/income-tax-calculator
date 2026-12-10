@@ -1,0 +1,32 @@
+tax_year,parameter,filing_status,value,citation,source_url,verification
+2026,long-term capital gains and qualified dividends: 0% rate ceiling (taxable income),MFJ / surviving spouse,98900,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,long-term capital gains and qualified dividends: 0% rate ceiling (taxable income),MFS,49450,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,long-term capital gains and qualified dividends: 0% rate ceiling (taxable income),HOH,66200,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,long-term capital gains and qualified dividends: 0% rate ceiling (taxable income),single,49450,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"long-term capital gains and qualified dividends: 15% rate ceiling, 20% above (taxable income)",MFJ / surviving spouse,613700,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"long-term capital gains and qualified dividends: 15% rate ceiling, 20% above (taxable income)",MFS,306850,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"long-term capital gains and qualified dividends: 15% rate ceiling, 20% above (taxable income)",HOH,579600,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"long-term capital gains and qualified dividends: 15% rate ceiling, 20% above (taxable income)",single,545500,"Rev. Proc. 2025-32, sec. 4.03",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,standard deduction,MFJ / surviving spouse,32200,"Rev. Proc. 2025-32, sec. 4.14(1)",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,standard deduction,HOH,24150,"Rev. Proc. 2025-32, sec. 4.14(1)",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,standard deduction,single or MFS,16100,"Rev. Proc. 2025-32, sec. 4.14(1)",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"additional standard deduction, aged or blind",married (each),1650,"Rev. Proc. 2025-32, sec. 4.14(3)",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,"additional standard deduction, aged or blind","unmarried, not surviving spouse",2050,"Rev. Proc. 2025-32, sec. 4.14(3)",https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,net investment income tax rate (percent) on lesser of NII or MAGI over threshold,all,3.8,IRC 1411; IRS Tax Topic 559 (thresholds not indexed),https://www.irs.gov/taxtopics/tc559,read
+2026,NIIT MAGI threshold,MFJ / surviving spouse,250000,IRC 1411(b); IRS Tax Topic 559,https://www.irs.gov/taxtopics/tc559,read
+2026,NIIT MAGI threshold,MFS,125000,IRC 1411(b); IRS Tax Topic 559,https://www.irs.gov/taxtopics/tc559,read
+2026,NIIT MAGI threshold,single or HOH,200000,IRC 1411(b); IRS Tax Topic 559,https://www.irs.gov/taxtopics/tc559,read
+2026,"Social Security benefits: provisional income base amount, up to 50% taxable above",joint,32000,IRC 86(c)(1) (not indexed); read from CT OLR report 2026-R-0106 Table 3,https://prdext2.cga.ct.gov/2026/rpt/pdf/2026-R-0106.pdf,read (secondary official source)
+2026,"Social Security benefits: provisional income base amount, up to 50% taxable above",single,25000,IRC 86(c)(1) (not indexed); read from CT OLR report 2026-R-0106 Table 3,https://prdext2.cga.ct.gov/2026/rpt/pdf/2026-R-0106.pdf,read (secondary official source)
+2026,"Social Security benefits: adjusted base amount, up to 85% taxable above",joint,44000,IRC 86(c)(2) (not indexed); read from CT OLR report 2026-R-0106 Table 3,https://prdext2.cga.ct.gov/2026/rpt/pdf/2026-R-0106.pdf,read (secondary official source)
+2026,"Social Security benefits: adjusted base amount, up to 85% taxable above",single,34000,IRC 86(c)(2) (not indexed); read from CT OLR report 2026-R-0106 Table 3,https://prdext2.cga.ct.gov/2026/rpt/pdf/2026-R-0106.pdf,read (secondary official source)
+2026,"senior deduction (age 65+, tax years 2025-2028), per eligible individual",all,6000,P.L. 119-21 sec. 70103; IRS fact sheet,https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors,read
+2026,senior deduction phase-out starts at MAGI,single / other,75000,P.L. 119-21 sec. 70103; IRS fact sheet,https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors,read
+2026,senior deduction phase-out starts at MAGI,joint,150000,P.L. 119-21 sec. 70103; IRS fact sheet,https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors,read
+2026,senior deduction phase-out rate (percent of MAGI over threshold),all,6,P.L. 119-21 sec. 70103,,NOT read in this session (from memory of the statute); verify before use
+2026,unemployment compensation: share included in federal gross income (percent),all,100,IRC 85; IRS Tax Topic 418,https://www.irs.gov/taxtopics/tc418,read
+2026,"interest and ordinary (non-qualified) dividends, short-term gains, taxable IRA/pension distributions: taxed at ordinary rates",all,ordinary brackets,IRC 1; brackets in Rev. Proc. 2025-32 sec. 4.01 (already in project),https://www.irs.gov/pub/irs-drop/rp-25-32.pdf,read
+2026,collectibles gain max rate 28 percent; unrecaptured sec. 1250 gain max rate 25 percent,all,28 / 25,"IRC 1(h)(4), 1(h)(1)(E) (statutory, not in the Rev. Proc.)",,NOT read in this session; statutory
+2026,"PCORI fee per covered life, plan years ending Oct 1 2025 to Sep 30 2026",n/a,3.84,IRS Notice 2025-61 as stated on the IRS PCORI Q&A page,https://www.irs.gov/affordable-care-act/patient-centered-outcomes-research-trust-fund-fee-questions-and-answers,read
+2026,"PCORI fee per covered life, plan years ending Oct 1 2026 to Sep 30 2027",n/a,4.05,"trade press (Paylocity) cites IRS Notice 2026-48, but that notice number is a different subject",,UNVERIFIED: secondary source only; notice not found
+2026,"FUTA: 6.0 percent less 5.4 percent credit = 0.6 percent on first $7,000 per worker ($42); California 2026 credit reduction 1.5 points (2.1 percent, $147)",n/a,0.6 / 7000,IRC 3301-3302; DOL final 2026 credit reductions,https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx,read

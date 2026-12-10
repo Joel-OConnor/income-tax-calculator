@@ -160,6 +160,11 @@ export interface Breakdown {
     earnedIncomeCredit: number;
     /** The part of `credits` paid out beyond the tax owed. */
     refundableCredit: number;
+    /**
+     * Tax after nonrefundable credits and before refundable ones, never negative.
+     * Some local taxes (Iowa school surtax, Yonkers) are a share of this figure.
+     */
+    taxBeforeRefundable: number;
     /** Negative when refundable credits exceed the tax. */
     tax: number;
     marginalRate: number;
@@ -168,8 +173,18 @@ export interface Breakdown {
     /** Things about this state the numbers do not capture. */
     notes: string[];
   };
+  /** Local income taxes for the ZIP code the calculation was given, if any. */
+  local: {
+    items: { key: string; name: string; level: string; tax: number }[];
+    total: number;
+  };
+  /** Employee contributions to state disability, paid leave and similar programs. */
+  statePayroll: {
+    items: { name: string; tax: number; employerChoice: boolean }[];
+    total: number;
+  };
   totals: {
-    /** Federal income tax, Social Security, Medicare and state income tax. */
+    /** Federal income tax, Social Security, Medicare, state income tax, local income tax and state payroll taxes. */
     tax: number;
     employeeContributions: number;
     /** Gross pay minus tax minus everything the employee puts into accounts and premiums. */

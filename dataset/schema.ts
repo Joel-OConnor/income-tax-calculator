@@ -5,7 +5,7 @@ import { z } from "zod";
  * (a new required field, a renamed one). The app refuses stored data from
  * another version and asks for a sync instead.
  */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const FILING_STATUSES = ["single", "mfj", "hoh"] as const;
 export const FilingStatus = z.enum(FILING_STATUSES);
@@ -499,14 +499,78 @@ const BracketedIncomeTax = z.strictObject({
   }).nullable(),
 });
 
+/**
+ * A state program paid for by a share of the employee's wages: disability insurance,
+ * paid family and medical leave, unemployment, long-term care, transit.
+ */
+const PayrollProgram = z.strictObject({
+  name: z.string().min(1),
+  rate,
+  /** Yearly wage cap in dollars. Null when every dollar counts. */
+  wageBase: money.nullable(),
+  /** The most the employee pays in a week (New York disability, Hawaii TDI). */
+  weeklyMax: money.optional(),
+  /** The most the employee pays in a year (New York paid family leave). */
+  annualMax: money.optional(),
+  /**
+   * Which wages count. fica: gross pay less cafeteria-plan deductions, 401(k) deferrals
+   * included, as for Social Security. federal: also less 401(k) deferrals, as for income tax withholding.
+   */
+  wages: z.enum(["fica", "federal"]),
+  /** The employer decides how much the employee pays. `rate` is the most it can be, which is what is used. */
+  employerChoice: z.boolean(),
+});
+
 export const State = z.strictObject({
   taxYear: year,
   jurisdiction: z.string().regex(/^[A-Z]{2}$/),
   name: z.string().min(1),
   sources: z.record(z.string(), Source),
   incomeTax: z.discriminatedUnion("type", [NoIncomeTax, BracketedIncomeTax]),
+  /** Employee payroll contributions to state programs. Absent where there are none. */
+  payrollTaxes: group({ programs: z.array(PayrollProgram).min(1) }).optional(),
   rules: StateRules,
 });
+
+/** [income above which the rate applies, rate], ascending from 0. */
+const LocalBrackets = z
+  .array(z.tuple([money, rate]))
+  .min(1)
+  .refine((b) => b[0][0] === 0 && b.every((x, i) => i === 0 || x[0] > b[i - 1][0]), {
+    error: "local brackets must start at 0 and ascend",
+  });
+
+/**
+ * A local tax on residents' income or wages: a county, city, school district or
+ * district income tax, or a flat occupational fee. The engine works it out as:
+ *   1. Take `base` (wages are gross pay less cafeteria-plan deductions), cap it at `wageCap`,
+ *      and take off `exemption` dollars for each exemption (filer, spouse, each dependent).
+ *   2. Nothing is owed when the base is below `minBase`.
+ *   3. Then exactly one of: `flat` dollars a year; `rate` times the base above `threshold`;
+ *      or `brackets` on the base, marginal unless `wholeIncome`, where the rate of the
+ *      bracket the base falls in applies to all of it.
+ */
+export const LocalTax = z
+  .strictObject({
+    name: z.string().min(1),
+    state: z.string().regex(/^[A-Z]{2}$/),
+    level: z.enum(["county", "city", "municipal", "school", "district", "metro"]),
+    base: z.enum(["wages", "federalWages", "stateTaxableIncome", "stateAgi", "stateTax"]),
+    rate: rate.optional(),
+    brackets: perStatus(LocalBrackets).optional(),
+    wholeIncome: z.boolean().optional(),
+    threshold: perStatus(money).optional(),
+    exemption: money.optional(),
+    wageCap: money.optional(),
+    flat: perStatus(money).optional(),
+    minBase: perStatus(money).optional(),
+    /** Key of the bundle's `localTaxes.sources`. */
+    source: z.string(),
+    note: z.string().optional(),
+  })
+  .refine((t) => [t.rate, t.brackets, t.flat].filter((x) => x !== undefined).length === 1, {
+    error: "a local tax needs exactly one of rate, brackets or flat",
+  });
 
 /** One tax year, federal plus every state we have, as the app syncs it. */
 export const Bundle = z.strictObject({
@@ -514,6 +578,17 @@ export const Bundle = z.strictObject({
   taxYear: year,
   federal: Federal,
   states: z.record(z.string(), State),
+  /** Local income taxes, by key. ZIP codes list the keys their residents pay (see dataset/col). */
+  localTaxes: z
+    .strictObject({
+      /** The date the rates were read as of. */
+      effective: z.string(),
+      sources: z.record(z.string(), Source),
+      /** What a user should know about each state's local taxes. */
+      notes: z.record(z.string(), z.array(z.string())),
+      values: z.record(z.string(), LocalTax),
+    })
+    .optional(),
 });
 
 export const Manifest = z.strictObject({
@@ -534,6 +609,9 @@ export const Manifest = z.strictObject({
       zipsFile: z.string(),
       zipsSha256: z.string().regex(/^[0-9a-f]{64}$/),
       priceMonth: z.string(),
+      /** ZIP and state outlines for the ZIP map (TopoJSON), from col/build_geo.sh. */
+      shapesFile: z.string().optional(),
+      shapesSha256: z.string().regex(/^[0-9a-f]{64}$/).optional(),
     })
     .optional(),
 });
@@ -544,3 +622,4 @@ export type Federal = z.infer<typeof Federal>;
 export type State = z.infer<typeof State>;
 export type Bundle = z.infer<typeof Bundle>;
 export type Manifest = z.infer<typeof Manifest>;
+export type LocalTax = z.infer<typeof LocalTax>;

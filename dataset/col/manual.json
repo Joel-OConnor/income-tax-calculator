@@ -24,7 +24,34 @@
     "naic-auto": {
       "name": "NAIC 2024 Auto Insurance Database Average Premium Supplement, Table 4 (September 2026)",
       "url": "https://content.naic.org/sites/default/files/2024-adb-average-premium-supplement.pdf"
-    }
+    },
+    "ptax-al": {"name": "Alabama Act 2024-344 (HB 73), assessed value increase limit", "url": "https://revenue.alabama.gov/wp-content/uploads/2025/03/HB73.pdf"},
+    "ptax-ar": {"name": "Arkansas DFA, Amendment 79 property tax relief", "url": "https://www.dfa.arkansas.gov/office/arkansas-assessment-coordination-division/real-property/property-tax-relief"},
+    "ptax-ca": {"name": "California BOE Publication 29, California Property Tax: An Overview", "url": "https://www.boe.ca.gov/proptaxes/pdf/pub29.pdf"},
+    "ptax-ca-rates": {"name": "California BOE property tax allocations by county, 2024-25 (levies over net taxable value)", "url": "https://boe.ca.gov/dataportal/api/odata/Property_Tax_Allocations?$filter=AssessmentYearFrom%20eq%202024"},
+    "ptax-dc": {"name": "D.C. Code 47-864, assessment cap credit", "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-864"},
+    "ptax-fl": {"name": "Florida Statutes 193.155, Save Our Homes", "url": "https://www.flsenate.gov/Laws/Statutes/2026/193.155"},
+    "ptax-fl-exemption": {"name": "Florida DOR PT-113, homestead exemption", "url": "https://floridarevenue.com/property/Documents/pt113.pdf"},
+    "ptax-ga": {"name": "Georgia HB 581 (2024), statewide floating homestead exemption", "url": "https://gov.georgia.gov/document/2024-signed-legislation/hb-581/download"},
+    "ptax-la-ok": {"name": "Lincoln Institute, assessment limits by state, 2022 (Louisiana and Oklahoma rows, not re-read from state sources)", "url": "https://www.lincolninst.edu/app/uploads/2024/12/assessment_limits_2022-3.xlsx"},
+    "ptax-md": {"name": "Maryland DLS, Homestead Property Tax Credit, 2026", "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026HomesteadPropertyTaxCredit.pdf"},
+    "ptax-mi": {"name": "MCL 211.27a, taxable value cap and uncapping on transfer", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-27a"},
+    "ptax-nm": {"name": "New Mexico HB 103 (2026), residential valuation limit", "url": "https://www.nmlegis.gov/Sessions/26%20Regular/bills/house/HB0103.HTML"},
+    "ptax-sc": {"name": "S.C. Code Title 12 Chapter 37, assessable transfers of interest", "url": "https://www.scstatehouse.gov/code/t12c037.php"},
+    "ptax-tx": {"name": "Texas Comptroller, valuing property (homestead appraisal cap)", "url": "https://comptroller.texas.gov/taxes/property-tax/valuing-property.php"},
+    "ptax-tx-exemption": {"name": "Texas Comptroller, property tax exemptions", "url": "https://comptroller.texas.gov/taxes/property-tax/exemptions/"},
+    "ptax-wy": {"name": "Wyoming 2024 HB 45, residential assessment limit", "url": "https://www.wyoleg.gov/2024/Enroll/HB0045.pdf"},
+    "ptax-nj-anchor": {"name": "New Jersey Treasury, how ANCHOR benefits are calculated", "url": "https://www.nj.gov/treasury/taxation/anchor/calculated.shtml"},
+    "ptax-nj-deduction": {"name": "New Jersey Treasury, property tax deduction or credit", "url": "https://www.nj.gov/treasury/taxation/njit35.shtml"},
+    "ptax-ny-star": {"name": "New York Tax Department, STAR eligibility", "url": "https://www.tax.ny.gov/pit/property/star/eligibility.htm"},
+    "ptax-mn": {"name": "Minnesota Revenue, inflation-adjusted amounts for 2026", "url": "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf"},
+    "ptax-mi-credit": {"name": "Michigan Treasury, Homestead Property Tax Credit, tax year 2025", "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc/tax-year-credit-information/2025"},
+    "ptax-me": {"name": "Maine Property Tax Fairness Credit (via ITEP circuit breaker survey; checked against Maine Revenue amounts for 2026)", "url": "https://itep.org/wp-content/uploads/Circuit-Breaker-Credits-The-Best-Tools-for-Property-Tax-Affordability.pdf"},
+    "ptax-vt": {"name": "32 V.S.A. 6066, property tax credit", "url": "https://legislature.vermont.gov/statutes/section/32/154/06066"},
+    "ptax-il": {"name": "Illinois Publication 108, property tax credit", "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-108.pdf"},
+    "ptax-wi": {"name": "Wis. Stat. 71.07(9), school property tax credit", "url": "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/9"},
+    "ptax-mt": {"name": "Montana Revenue, homestead rate FAQs", "url": "https://revenuefiles.mt.gov/property/property-tax-changes/homestead-faqs"},
+    "ptax-in": {"name": "Indiana DLGF memo on 2026 deductions and credits", "url": "https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Ex.pdf"}
   },
   "inflation": {
     "cites": [
@@ -594,6 +621,97 @@
       "WY": 1011.81
     },
     "note": "Average expenditure per insured vehicle, which NAIC describes as what consumers in the state spent on average. Used only as a ratio to the countrywide figure."
+  },
+  "propertyTax": {
+    "cites": [
+      "ptax-al",
+      "ptax-ar",
+      "ptax-ca",
+      "ptax-ca-rates",
+      "ptax-dc",
+      "ptax-fl",
+      "ptax-fl-exemption",
+      "ptax-ga",
+      "ptax-il",
+      "ptax-in",
+      "ptax-la-ok",
+      "ptax-md",
+      "ptax-me",
+      "ptax-mi",
+      "ptax-mi-credit",
+      "ptax-mn",
+      "ptax-mt",
+      "ptax-nj-anchor",
+      "ptax-nj-deduction",
+      "ptax-nm",
+      "ptax-ny-star",
+      "ptax-sc",
+      "ptax-tx",
+      "ptax-tx-exemption",
+      "ptax-vt",
+      "ptax-wi",
+      "ptax-wy"
+    ],
+    "confidence": "primary",
+    "section": "Assessment limits that reset on sale, and relief or law changes the Census figures leave out. Read 2026-12-09 and 2026-12-10; working tables are in dataset/taxes/research/property-tax/assessment_limits_by_state.csv and property-relief/property_tax_relief_by_state_2026.csv.",
+    "resetOnSale": {
+      "AL": "From October 2024 through the 2027-28 fiscal year, a home's assessed value can rise at most 7% a year until it sells; the limit then expires unless renewed. It started recently, so the gap is small so far.",
+      "AR": "After a reappraisal a homestead's assessed value can rise at most 5% a year, and a buyer starts over at full value.",
+      "CA": "Proposition 13 sets the taxable value at the purchase price and lets it rise at most 2% a year, so a buyer pays about 1.0 to 1.25% of the price (county averages for 2024-25) plus any Mello-Roos and other direct charges, far more than long-time owners.",
+      "DC": "A homestead's taxable value can rise at most 10% a year until the home changes hands.",
+      "FL": "Save Our Homes holds a homestead's assessed value to at most 3% a year and resets it to market value the year after a sale.",
+      "GA": "From 2025 a homestead's taxable value starts from its 2024 level and can rise only with inflation, for the county, city and school taxes that didn't opt out (about two-thirds of school systems did), and the limit ends when the home sells. The first step came in 2026, so the gap is small so far.",
+      "LA": "Homestead reappraisal increases are phased in, and a buyer starts at full value (not checked against Louisiana law).",
+      "MD": "The homestead credit caps a home's taxable value growth at 10% a year or less, and the cap ends when the home sells.",
+      "MI": "A home's taxable value can rise at most the lower of 5% or inflation a year, and it jumps to half of market value the year after a sale.",
+      "NM": "A home's value for tax can rise about 3% a year until it sells.",
+      "OK": "A homestead's value for tax can rise at most 3% a year until it sells (not checked against Oklahoma law).",
+      "SC": "A home's value for tax can rise at most 15% every five years, and it resets to market value when the home sells.",
+      "TX": "A homestead's appraised value can rise at most 10% a year, and the limit restarts with a new owner.",
+      "WY": "Since 2024 a home's assessed value can rise at most 4% a year, and the limit restarts with a new owner. It started recently, so the gap is small so far."
+    },
+    "notes": {
+      "CA": [
+        "Most of a California bill is 1% of the taxable value plus local voter-approved debt. The rate here is what all owners pay on today's value, which is lower because long-time owners' taxable values are far below market."
+      ],
+      "FL": [
+        "Florida voters approved a bigger homestead exemption on 2026-11-03: $150,000 off the value for non-school taxes from 2027 and $250,000 from 2028, so homestead bills drop from 2027."
+      ],
+      "IL": [
+        "Illinois also gives an income tax credit of 5% of property tax on your home if your income is up to $250,000 ($500,000 married filing jointly). It isn't taken off here."
+      ],
+      "IN": [
+        "Indiana raised its supplemental homestead deduction and added a credit of up to $300 for bills paid in 2026, so recent bills run below what the Census figures show."
+      ],
+      "ME": [
+        "Maine's Property Tax Fairness Credit refunds up to $1,500 ($2,000 at 65 or older) of property tax to lower-income households. It isn't taken off here."
+      ],
+      "MI": [
+        "Michigan's Homestead Property Tax Credit refunds part of the tax for households with income up to $71,500 (2025 amounts). It isn't taken off here."
+      ],
+      "MN": [
+        "Minnesota's Homestead Credit Refund pays back part of the tax for households under an income limit (up to $3,480 in 2025). It isn't taken off here."
+      ],
+      "MT": [
+        "From 2026 Montana taxes enrolled homesteads at a lower rate. A home that isn't enrolled pays more than this."
+      ],
+      "NJ": [
+        "New Jersey owners earning up to $250,000 also get an ANCHOR payment of $1,000 to $1,500 a year, and the state income tax lets you deduct up to $15,000 of property tax. Neither is taken off here."
+      ],
+      "NY": [
+        "Owners who signed up for STAR after 2015 get it as a check from the state rather than off the bill. It isn't taken off here."
+      ],
+      "TX": [
+        "Texas raised the homestead exemption for school taxes from $40,000 to $100,000 in 2023 and to $140,000 in 2025, and cut school tax rates, so current homestead bills run below this 2020-2024 rate, by the most on less expensive homes."
+      ],
+      "VT": [
+        "Vermont's property tax credit lowers the following year's bill for most homestead owners, depending on income. It isn't taken off here."
+      ],
+      "WI": [
+        "Wisconsin's income tax gives a credit of 12% of the first $2,500 of property tax on your home. It isn't taken off here."
+      ]
+    },
+    "note": "resetOnSale lists states whose assessment limits end when a home sells, so a recent buyer pays more than the average owner and a long-time owner less. A state missing from it may still limit assessments in a way that doesn't reset; the list was checked for 26 states. notes holds relief paid apart from the bill and law changes after 2024 that the Census figures don't show. Louisiana and Oklahoma rest on the Lincoln Institute's table, not a state source."
   },
   "stateNames": {
     "AL": "Alabama",

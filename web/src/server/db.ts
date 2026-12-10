@@ -34,6 +34,12 @@ const SCHEMA = `
     data           TEXT NOT NULL,
     updated_at     TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS map_shapes (
+    id         INTEGER PRIMARY KEY CHECK (id = 1),
+    sha256     TEXT NOT NULL,
+    data       TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS col_zip (
     zip  TEXT PRIMARY KEY,
     data TEXT NOT NULL

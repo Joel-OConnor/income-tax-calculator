@@ -18,6 +18,11 @@ from pathlib import Path
 
 import openpyxl
 
+from prices import (
+    area_of, ct_zcta_areas, load_localtax, nonmetro_area, price_areas, sales_averages, weighted_rates, zcta_population,
+)
+from property import AREA, STATE, property_tax
+
 HERE = Path(__file__).parent
 RAW = HERE / "raw"
 OUT = HERE / "generated"
@@ -145,6 +150,38 @@ SPENDING = {
     ],
 }
 
+# Owners only: insuring, repairing and keeping up the home they live in. Property management,
+# ground rent and parking are left out: they are condo and HOA fees that only some owners pay.
+owner_extras = detail["Property management and security"] + detail["Ground rent"] + detail["Parking"]
+owner_upkeep_all = detail["Maintenance, repairs, insurance, and other expenses"]
+SPENDING["homeUpkeep"] = [
+    ("Maintenance, repairs, insurance, and other expenses", "Owned dwellings", 1 - owner_extras / owner_upkeep_all)
+]
+# Lines spent only by homeowners, so each table's mean is divided by its share of homeowners.
+OWNER_ONLY = {"homeUpkeep"}
+insurance_share = detail["Homeowners insurance"] / (owner_upkeep_all - owner_extras)
+
+
+def homeowners(table):
+    """Share of consumer units that own their home, in each column."""
+    for r in table:
+        if r[0] == "Homeowner":
+            return [float(v) / 100 for v in r[1:] if v is not None]
+    raise KeyError("Homeowner")
+
+
+size_owners = homeowners(size_table)
+quintile_owners = homeowners(quintile_table)
+
+# What homeowners spend on energy, water and trash for the home they live in, over what every
+# household spends on the same things (renters whose rent covers utilities pull that average down).
+OWNER_UTILITIES = [
+    "Natural gas (owned home)", "Electricity (owned home)", "Fuel oil (owned home)",
+    "Coal, wood, and other fuels (owned home)", "Gas, bottled/tank (owned home)",
+    "Water/sewer maintenance (owned home)", "Trash/garbage collection (owned home)", "Septic tank cleaning (owner)",
+]
+owner_utilities = sum(detail[k] for k in OWNER_UTILITIES) / size_owners[0]
+
 
 def total(means, parts, column):
     return sum(find(means, label, after)[column] * weight for label, after, weight in parts)
@@ -171,7 +208,11 @@ def non_decreasing(values, weights):
     return [v for v, _, n in blocks for _ in range(n)]
 
 
-raw_by_size = {key: [total(size, parts, c) for c in SIZE_COLUMNS] for key, parts in SPENDING.items()}
+raw_by_size = {
+    key: [total(size, parts, c) / (size_owners[c] if key in OWNER_ONLY else 1) for c in SIZE_COLUMNS]
+    for key, parts in SPENDING.items()
+}
+utilities_factor = owner_utilities / total(size, SPENDING["utilities"], 0)
 by_size = {
     key: [monthly(v, CE_FACTOR) for v in non_decreasing(values, size_units)]
     for key, values in raw_by_size.items()
@@ -186,9 +227,20 @@ level_ratio = {}
 for level, q in LEVEL_QUINTILE.items():
     level_ratio[level] = {}
     for key, parts in SPENDING.items():
-        quint = total(quintile, parts, q) / math.sqrt(quintile_people[q])
-        avg = total(quintile, parts, 0) / math.sqrt(quintile_people[0])
-        level_ratio[level][key] = round(quint / avg, 4)
+        owner = key in OWNER_ONLY
+        quint = total(quintile, parts, q) / (quintile_owners[q] if owner else 1) / math.sqrt(quintile_people[q])
+        avg = total(quintile, parts, 0) / (quintile_owners[0] if owner else 1) / math.sqrt(quintile_people[0])
+        level_ratio[level][key] = quint / avg
+# A higher level never spends less on a line: where a fifth's ratio dips below the one under it
+# (homeowners' upkeep per equivalent person is flat across the middle fifths), the two are pooled.
+pooled = []
+for key in SPENDING:
+    levels = list(LEVEL_QUINTILE)
+    smooth = non_decreasing([level_ratio[l][key] for l in levels], [1] * len(levels))
+    if smooth != [level_ratio[l][key] for l in levels]:
+        pooled.append(key)
+    for l, v in zip(levels, smooth):
+        level_ratio[l][key] = round(v, 4)
 
 spending = {
     "cites": ["bls-ce-size", "bls-ce-quintile", "bls-ce-detail"],
@@ -199,6 +251,7 @@ spending = {
     "bySize": by_size,
     "internet": monthly(internet, CE_FACTOR),
     "levelRatio": level_ratio,
+    "owner": {"utilitiesFactor": round(utilities_factor, 4), "insuranceShare": round(insurance_share, 4)},
     "note": (
         f"Monthly, in {PRICE_MONTH} dollars: 2025 annual means times {CE_FACTOR:.5f} (CPI-U) over 12. "
         f"Household sizes are one to five or more people. Where a bigger household spent less, "
@@ -206,7 +259,13 @@ spending = {
         f"household grows: {', '.join(smoothed)}. Internet is the all-households mean, "
         f"taken out of other household expenses at its share of that item ({internet_share:.4f}). "
         f"Level ratios compare the second, third and fourth income quintiles to all households, "
-        f"each divided by the square root of its average household size."
+        f"each divided by the square root of its average household size, and pooled where a higher "
+        f"level came out below a lower one: {', '.join(pooled) or 'none'}. homeUpkeep is homeowners' "
+        f"maintenance, repairs, insurance and other expenses without property management, ground rent and "
+        f"parking ({1 - owner_extras / owner_upkeep_all:.4f} of the item), divided by each column's share of "
+        f"homeowners so it is per owner; insurance is {insurance_share:.4f} of it. owner.utilitiesFactor is "
+        f"what homeowners spend on utilities for their home (the detail table's owned-home items over the "
+        f"{size_owners[0]:.0%} who own) over the all-household mean of the utilities line."
     ),
 }
 
@@ -362,7 +421,7 @@ ref = food["referenceFamily"]
 food["stateFactor"] = {st: round(ref[st] / ref["mainland"], 4) for st in ("AK", "HI")}
 
 col_out = {
-    "schemaVersion": 2,
+    "schemaVersion": 4,
     "priceMonth": PRICE_MONTH,
     "sources": sources,
     "states": {st: NAMES[st] for st in sorted(STATES)},
@@ -420,6 +479,21 @@ for z, (county, _) in zcta_county.items():
     if county[:2] in state_fips:
         prefix_states[z[:3]][state_fips[county[:2]]] += 1
 
+# ---------- Price areas and sales tax ----------
+
+areas, county_area, us_rpp = price_areas(state_fips)
+ct_area = ct_zcta_areas(county_area)
+localtax = load_localtax()
+pop = zcta_population()
+
+
+def hud_area(code):
+    """The metro area a HUD FMR area code names ("METRO35620M35620"), or None."""
+    if code.startswith("METRO") and code[5:10] in areas:
+        return code[5:10]
+    return None
+
+
 zips = {}
 counts = defaultdict(int)
 for z in sorted(set(safmr) | set(zcta_county)):
@@ -460,24 +534,203 @@ for z in sorted(set(safmr) | set(zcta_county)):
         name = re.sub(r",.*$", "", area_names[chosen["area"]]) + " area"
     else:
         name = NAMES[state]
-    zips[z] = [state, name, 1 if metro else 0, *[int(x) for x in rents], source]
+    if county and county.startswith("09") and z in ct_area:
+        area = ct_area[z]
+    elif county:
+        area = area_of(county, county_area, state_fips)
+    else:
+        area = (hud_area(chosen["area"]) if chosen else None) or f"NM-{state}"
+    if area not in areas:  # BEA has no nonmetro price level for this state (Delaware's Sussex County)
+        area = nonmetro_area(state, areas)
+    zips[z] = [state, name, 1 if metro else 0, *[int(x) for x in rents], source, area]
     counts["safmr" if source == 0 else "county"] += 1
 
+sales = {z: tuple(v) for z, v in localtax["sales"].items()}
+zcta_state = {z: row[0] for z, row in zips.items() if z in sales}
+zcta_area = {z: row[9] for z, row in zips.items() if z in sales}
+national_sales, state_sales, area_sales = sales_averages(sales, zcta_state, zcta_area, pop)
+
+# ZIPs with no ZCTA (post office boxes) take the sales rate and local taxes every ZCTA with the same
+# first three digits in the same state shares. Where those ZCTAs differ, the sales rate is the average
+# of the price area's part of the state (a metro can span states with very different rates), else the
+# state's, and there are no local income taxes.
+prefix_sales, prefix_local, area_state = defaultdict(set), defaultdict(set), defaultdict(list)
+for z, st in zcta_state.items():
+    prefix_sales[(z[:3], st)].add(sales[z])
+    prefix_local[(z[:3], st)].add(tuple(localtax["local"].get(z, [])))
+    area_state[(zcta_area[z], st)].append((pop.get(z, 0), *sales[z]))
+area_state_sales = {k: weighted_rates(v) for k, v in area_state.items()}
+for z, row in zips.items():
+    key = (z[:3], row[0])
+    if z in sales:
+        g, f = sales[z]
+        local = localtax["local"].get(z, [])
+        counts["salesFromZcta"] += 1
+    else:
+        if len(prefix_sales[key]) == 1:
+            g, f = next(iter(prefix_sales[key]))
+            counts["salesFromPrefix"] += 1
+        else:
+            avg = area_state_sales.get((row[9], row[0]))
+            counts["salesAreaAverage" if avg else "salesStateAverage"] += 1
+            avg = avg or state_sales[row[0]]
+            g, f = avg["general"], avg["grocery"]
+        local = list(next(iter(prefix_local[key]))) if len(prefix_local[key]) == 1 else []
+        counts["localFromPrefix"] += 1 if local else 0
+    row += [g, f, local, pop.get(z, 0)]
+missing_sales = sorted(set(sales) - set(zips))
+
+# ---------- Property tax ----------
+
+ptax = property_tax(zcta_county, state_fips)
+
+
+def weighted_median(rows):
+    """The middle row by weight, from (weight, rate, value, capped) rows ordered by value."""
+    rows = sorted(rows, key=lambda r: (r[3], r[2]))  # a top-coded home is worth more than any value shown
+    half, seen = sum(r[0] for r in rows) / 2, 0
+    for r in rows:
+        seen += r[0]
+        if seen >= half:
+            return r
+    return rows[-1]
+
+
+# ZIPs with no ZCTA (post office boxes) take the owner-weighted rate and median home value of the
+# ZCTAs with the same first three digits in their state, or the state's.
+prefix_property = defaultdict(list)
+for z, (rate, value, _, capped) in ptax["zcta"].items():
+    if z in zips:
+        owners = ptax["detail"][z]["owners"] or 0
+        prefix_property[(z[:3], zips[z][0])].append((owners, rate, value, capped))
+for z, row in zips.items():
+    if z in ptax["zcta"]:
+        row += list(ptax["zcta"][z])
+        counts["propertyFromZcta"] += 1
+        continue
+    group = [g for g in prefix_property.get((z[:3], row[0]), []) if g[0] > 0]
+    if group:
+        rate = round(sum(g[0] * g[1] for g in group) / sum(g[0] for g in group), 3)
+        _, _, value, capped = weighted_median(group)  # capped when the middle home is a top-coded ZCTA's
+        row += [rate, value, AREA, capped]
+        counts["propertyFromPrefix"] += 1
+    else:
+        row += [ptax["states"][row[0]]["rate"], ptax["states"][row[0]]["homeValue"], STATE, 0]
+        counts["propertyFromState"] += 1
+
+manual_ptax = manual["propertyTax"]
+col_out["propertyTax"] = {
+    "cites": sorted({"census-acs-5y-property", "census-acs-1y-property"} | set(manual_ptax["cites"])),
+    "confidence": "primary",
+    "section": "ACS 2020-2024 5-year B25090 / B25082 (rates), 2025 1-year B25077, B25103, B25003 (values, taxes, owner share)",
+    "rateYears": "2020-2024",
+    "valueYear": 2025,
+    "national": {
+        "ratePct": ptax["national"]["rate"],
+        "homeValue": ptax["national"]["homeValue"],
+        "medianTax": ptax["national"]["medianTax"],
+        "ownerShare": ptax["national"]["ownerShare"],
+    },
+    "states": {
+        st: {
+            "ratePct": ptax["states"][st]["rate"],
+            "homeValue": ptax["states"][st]["homeValue"],
+            "medianTax": ptax["states"][st]["medianTax"],
+            "ownerShare": ptax["states"][st]["ownerShare"],
+        }
+        for st in sorted(STATES)
+    },
+    "resetOnSale": manual_ptax["resetOnSale"],
+    "notes": manual_ptax["notes"],
+    "note": (
+        "ratePct is the effective property tax rate owners report paying: aggregate real estate taxes over "
+        "aggregate home value, ACS 2020-2024. Checked against official 2025 effective rates in New Jersey and "
+        "Wisconsin it came within about 5% at the median; the 2025 1-year rate runs lower because owners' value "
+        "estimates rose faster than bills. homeValue is the 2025 median value of owner-occupied homes. Rates "
+        "for each ZIP are in the ZIP table; the method is in dataset/col/property.py. " + manual_ptax["note"]
+    ),
+}
+col_out["sources"].update(
+    {
+        "census-acs-5y-property": {
+            "name": "Census ACS 2020-2024 5-year summary file, tables B25003, B25032, B25077, B25082, B25090, B25103",
+            "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+        },
+        "census-acs-1y-property": {
+            "name": "Census ACS 2025 1-year summary file, tables B25003, B25077, B25103",
+            "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+        },
+    }
+)
+
+col_out["sources"].update(
+    {
+        "bea-marpp": {"name": "BEA Regional Price Parities by metropolitan area, 2024 (MARPP)", "url": "https://apps.bea.gov/regional/zip/MARPP.zip"},
+        "bea-parpp": {"name": "BEA Regional Price Parities by state metropolitan and nonmetropolitan portion, 2024 (PARPP)", "url": "https://apps.bea.gov/regional/zip/PARPP.zip"},
+        "omb-cbsa-2023": {"name": "OMB Bulletin 23-01 delineation file (Census list1_2023.xlsx)", "url": "https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx"},
+        "census-acs-pop": {"name": "Census ACS 2020-2024 5-year, table B01003 total population (ZCTAs)", "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat"},
+        "census-zcta-cousub": {"name": "Census 2020 ZCTA to county subdivision relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"},
+        **localtax["sources"],
+    }
+)
+col_out["prices"] = {
+    "cites": ["bea-marpp", "bea-parpp", "omb-cbsa-2023"],
+    "confidence": "primary",
+    "section": "MARPP and PARPP line codes 1-5, 2024",
+    "year": 2024,
+    "unitedStates": us_rpp,
+    "areas": dict(sorted(areas.items())),
+    "note": (
+        "Price levels by metropolitan area, and for the part of each state outside metro areas (which includes "
+        "micropolitan counties), with the United States at 100. A ZIP takes the area of its main county under "
+        "OMB's 2023 delineation. A Connecticut ZIP takes the planning region of the town holding most of its land. "
+        "BEA has no figure for nonmetro Delaware, so Sussex County takes Delaware's metro part (MP-DE)."
+    ),
+}
+col_out["salesTax"] = {
+    "cites": sorted(set(localtax["sources"]) | {"census-acs-pop", "census-zcta-cousub"}),
+    "confidence": "primary",
+    "effective": localtax["effective"],
+    "national": national_sales,
+    "states": state_sales,
+    "areas": area_sales,
+    "note": (
+        "Combined state and local sales tax percents, on general goods and on groceries, averaged over each "
+        "state, price area and the nation by ZIP population. Rates by ZIP are in the ZIP table; how each "
+        "state's were built is in dataset/col/README.md."
+    ),
+}
+
 zips_out = {
-    "schemaVersion": 2,
+    "schemaVersion": 4,
     "fiscalYear": 2027,
     "sources": {
+        "census-acs-5y-property": col_out["sources"]["census-acs-5y-property"],
         "hud-safmr": {"name": "HUD FY2027 Small Area Fair Market Rents by ZIP code", "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_safmrs.xlsx"},
         "hud-fmr": sources["hud-fmr"],
         "census-zcta-county": {"name": "Census 2020 ZCTA to county relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"},
         "census-zcta-place": {"name": "Census 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt"},
     },
-    "columns": ["state", "name", "metro", "rent0", "rent1", "rent2", "rent3", "rent4", "rentSource"],
+    "columns": [
+        "state", "name", "metro", "rent0", "rent1", "rent2", "rent3", "rent4", "rentSource",
+        "priceArea", "salesGeneral", "salesGrocery", "localTaxes", "population",
+        "propertyTaxRate", "homeValue", "propertySource", "homeValueCapped",
+    ],
     "note": (
         "rentSource 0 is HUD's Small Area FMR for the ZIP, 1 is the county FMR where HUD lists no Small Area FMR. "
         "A ZIP in several HUD areas takes the one its main county is in. The main county and place are the ones "
         "sharing the most land with the ZIP's ZCTA. ZIPs with no ZCTA take their state from the HUD area, or from "
-        "the first three digits."
+        "the first three digits. priceArea is a key of col.json prices.areas. salesGeneral and salesGrocery "
+        "are combined state and local sales tax percents in effect 2026-10-01 (dataset/col/localtax). "
+        "localTaxes are keys of the tax bundle's localTaxes. population is the ZCTA's ACS 2020-2024 estimate "
+        "(0 for ZIPs with no ZCTA). A ZIP with no ZCTA takes the sales tax and local taxes that every ZCTA with "
+        "the same first three digits in its state shares. Where they differ, it gets its price area's "
+        "population-weighted average sales tax within its state (else its state's) and no local income tax. "
+        "propertyTaxRate is the effective property tax rate in percent (ACS 2020-2024, dataset/col/property.py), "
+        "homeValue the 2025 median value of owner-occupied homes in dollars. propertySource says how much of the "
+        "rate is the ZIP's own: 0 mostly its own, 1 a blend with its county, 2 mostly its county, 3 the "
+        "owner-weighted average of ZCTAs sharing its first three digits in its state (ZIPs with no ZCTA), 4 the "
+        "state's. homeValueCapped is 1 where Census reports the median only as $2,000,000 or more."
     ),
     "zips": zips,
 }
@@ -487,3 +740,9 @@ OUT.mkdir(exist_ok=True)
 (OUT / "zips.json").write_text(json.dumps(zips_out, separators=(",", ":")) + "\n")
 print(f"col.json: {len(col_out['states'])} states, childcare missing for {missing}")
 print(f"zips.json: {len(zips)} ZIP codes ({counts['safmr']} Small Area FMR, {counts['county']} county FMR)")
+print(f"  sales tax: {counts['salesFromZcta']} from their ZCTA, {counts['salesFromPrefix']} from their 3-digit prefix, "
+      f"{counts['salesAreaAverage']} price area average, {counts['salesStateAverage']} state average; "
+      f"{counts['localFromPrefix']} ZIPs with no ZCTA got local taxes from their prefix; "
+      f"{len(missing_sales)} ZCTAs with a rate but no ZIP row; national average {national_sales}")
+print(f"  property tax: {counts['propertyFromZcta']} from their ZCTA, {counts['propertyFromPrefix']} from their "
+      f"3-digit prefix, {counts['propertyFromState']} state; ZCTA sources {ptax['counts']}")

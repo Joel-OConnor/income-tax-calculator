@@ -1,0 +1,54 @@
+state_fips,state,owner_occupied_units,homeownership_pct,median_home_value,median_re_tax_paid,effective_rate_pct_aggregate,mean_re_tax_per_owner_unit,source,source_url
+US,United States,87511734,65.3,371100,3344,0.89,4435,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+01,Alabama,1468988,70.9,246500,946,0.367,1099,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+02,Alaska,185494,66.5,385100,4067,0.877,3713,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+04,Arizona,2028249,66.7,427600,1894,0.435,2258,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+05,Arkansas,858749,67.2,228400,1142,0.507,1471,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+06,California,7739255,55.7,770700,5537,0.704,7085,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+08,Colorado,1621891,65.3,567600,2945,0.527,3676,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+09,Connecticut,970885,66.6,423900,6725,1.354,7673,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+10,Delaware,315269,74.7,392600,1911,0.493,2135,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+11,District of Columbia,126951,38.1,715500,4805,0.63,5621,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+12,Florida,6345311,68.0,396700,3180,0.782,4088,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+13,Georgia,2825592,66.2,346500,2680,0.78,3257,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+15,Hawaii,314269,62.7,901500,2387,0.299,3077,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+16,Idaho,544227,71.1,457800,1924,0.42,2331,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+17,Illinois,3478753,67.8,294400,5655,1.77,6357,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+18,Indiana,1998396,70.9,255200,1884,0.767,2289,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+19,Iowa,967728,71.4,237000,3014,1.227,3464,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+20,Kansas,813999,67.5,252600,3144,1.232,3708,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+21,Kentucky,1286890,68.2,242000,1734,0.735,2061,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+22,Louisiana,1261729,68.0,231800,1268,0.553,1523,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+23,Maine,459164,74.0,370300,3404,0.899,3965,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+24,Maryland,1635289,67.3,445800,4368,0.912,4863,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+25,Massachusetts,1774484,62.8,626900,6345,0.941,7258,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+26,Michigan,3075243,74.1,269500,3163,1.136,3654,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+27,Minnesota,1723926,72.1,353800,3682,1.011,4058,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+28,Mississippi,857689,71.6,192700,1248,0.524,1285,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+29,Missouri,1798959,69.1,271400,2145,0.823,2661,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+30,Montana,334167,69.4,427500,2947,0.614,3301,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+31,Nebraska,545211,65.9,279200,3665,1.266,4110,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+32,Nevada,761654,61.1,459400,2172,0.52,2814,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+33,New Hampshire,412973,71.9,487100,6983,1.366,7436,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+34,New Jersey,2275717,63.8,530800,9648,1.603,10114,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+35,New Mexico,602506,69.8,293400,1856,0.598,2044,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+36,New York,4247594,54.0,470900,6706,1.22,7861,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+37,North Carolina,3040120,67.0,342800,2177,0.635,2667,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+38,North Dakota,217405,61.8,281700,2600,0.879,2814,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+39,Ohio,3343094,67.4,254100,3107,1.246,3803,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+40,Oklahoma,1057933,65.5,234000,1781,0.793,2227,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+41,Oregon,1101360,63.1,507900,4009,0.799,4495,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+42,Pennsylvania,3738856,69.2,292400,3288,1.118,3953,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+44,Rhode Island,293926,65.2,478700,4901,0.92,5361,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+45,South Carolina,1649384,71.8,306200,1367,0.449,1846,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+46,South Dakota,256889,66.3,299100,3098,0.996,3396,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+47,Tennessee,1998766,67.7,341200,1558,0.466,1998,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+48,Texas,7273364,62.7,318100,4205,1.245,5012,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+49,Utah,829454,68.7,543400,2738,0.465,2987,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+50,Vermont,207670,72.7,359800,5418,1.384,5847,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+51,Virginia,2362907,67.9,422600,3003,0.756,3988,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+53,Washington,1997703,62.8,605600,4911,0.74,5646,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+54,West Virginia,558933,74.7,176300,904,0.468,1081,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+55,Wisconsin,1747732,68.1,316500,3810,1.145,4240,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+56,Wyoming,179037,69.8,357300,1987,0.53,2978,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+72,Puerto Rico,871634,69.5,152800,621,0.103,196,ACS 2025 1-year,https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat

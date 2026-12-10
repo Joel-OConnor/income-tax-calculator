@@ -1,0 +1,185 @@
+series_id,item_code,item_label,consumer_unit_group,year,value_usd_or_units,source_url
+CXU220211LB0101M,220211,"Property taxes (owned dwellings), FRED title confirmed",All consumer units,2022,2570,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0101M
+CXU220211LB0101M,220211,"Property taxes (owned dwellings), FRED title confirmed",All consumer units,2023,2666,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0101M
+CXU220211LB0101M,220211,"Property taxes (owned dwellings), FRED title confirmed",All consumer units,2024,2738,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0101M
+CXU220211LB0101M,220211,"Property taxes (owned dwellings), FRED title confirmed",All consumer units,2025,2872,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0101M
+CXU220211LB0102M,220211,"Property taxes (owned dwellings), FRED title confirmed",Lowest 20% income quintile,2023,993,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0102M
+CXU220211LB0102M,220211,"Property taxes (owned dwellings), FRED title confirmed",Lowest 20% income quintile,2024,1054,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0102M
+CXU220211LB0102M,220211,"Property taxes (owned dwellings), FRED title confirmed",Lowest 20% income quintile,2025,1351,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0102M
+CXU220211LB0103M,220211,"Property taxes (owned dwellings), FRED title confirmed",Second 20%,2023,1628,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0103M
+CXU220211LB0103M,220211,"Property taxes (owned dwellings), FRED title confirmed",Second 20%,2024,1643,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0103M
+CXU220211LB0103M,220211,"Property taxes (owned dwellings), FRED title confirmed",Second 20%,2025,1791,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0103M
+CXU220211LB0104M,220211,"Property taxes (owned dwellings), FRED title confirmed",Third 20%,2023,2030,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0104M
+CXU220211LB0104M,220211,"Property taxes (owned dwellings), FRED title confirmed",Third 20%,2024,2155,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0104M
+CXU220211LB0104M,220211,"Property taxes (owned dwellings), FRED title confirmed",Third 20%,2025,2172,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0104M
+CXU220211LB0105M,220211,"Property taxes (owned dwellings), FRED title confirmed",Fourth 20%,2023,2984,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0105M
+CXU220211LB0105M,220211,"Property taxes (owned dwellings), FRED title confirmed",Fourth 20%,2024,3003,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0105M
+CXU220211LB0105M,220211,"Property taxes (owned dwellings), FRED title confirmed",Fourth 20%,2025,2988,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0105M
+CXU220211LB0106M,220211,"Property taxes (owned dwellings), FRED title confirmed",Highest 20%,2023,5685,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0106M
+CXU220211LB0106M,220211,"Property taxes (owned dwellings), FRED title confirmed",Highest 20%,2024,5816,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0106M
+CXU220211LB0106M,220211,"Property taxes (owned dwellings), FRED title confirmed",Highest 20%,2025,6078,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220211LB0106M
+CXU220212LB0101M,220212,UCC 220212 (label not verified; property taxes other/vacation),All consumer units,2022,142,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220212LB0101M
+CXU220212LB0101M,220212,UCC 220212 (label not verified; property taxes other/vacation),All consumer units,2023,136,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220212LB0101M
+CXU220212LB0101M,220212,UCC 220212 (label not verified; property taxes other/vacation),All consumer units,2024,116,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220212LB0101M
+CXU220212LB0101M,220212,UCC 220212 (label not verified; property taxes other/vacation),All consumer units,2025,125,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU220212LB0101M
+CXU250111LB0101M,250111,UCC 250111 (label not verified),All consumer units,2022,6,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU250111LB0101M
+CXU250111LB0101M,250111,UCC 250111 (label not verified),All consumer units,2023,4,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU250111LB0101M
+CXU250111LB0101M,250111,UCC 250111 (label not verified),All consumer units,2024,4,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU250111LB0101M
+CXU250111LB0101M,250111,UCC 250111 (label not verified),All consumer units,2025,4,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU250111LB0101M
+CXU470111LB0101M,470111,UCC 470111 (label not verified; gasoline),All consumer units,2022,2805,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470111LB0101M
+CXU470111LB0101M,470111,UCC 470111 (label not verified; gasoline),All consumer units,2023,2449,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470111LB0101M
+CXU470111LB0101M,470111,UCC 470111 (label not verified; gasoline),All consumer units,2024,2411,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470111LB0101M
+CXU470111LB0101M,470111,UCC 470111 (label not verified; gasoline),All consumer units,2025,2262,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470111LB0101M
+CXU470112LB0101M,470112,UCC 470112 (label not verified; diesel),All consumer units,2022,108,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470112LB0101M
+CXU470112LB0101M,470112,UCC 470112 (label not verified; diesel),All consumer units,2023,85,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470112LB0101M
+CXU470112LB0101M,470112,UCC 470112 (label not verified; diesel),All consumer units,2024,75,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470112LB0101M
+CXU470112LB0101M,470112,UCC 470112 (label not verified; diesel),All consumer units,2025,91,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU470112LB0101M
+CXU520110LB0101M,520110,UCC 520110 (label not verified; state/local vehicle registration),All consumer units,2023,131,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0101M
+CXU520110LB0101M,520110,UCC 520110 (label not verified; state/local vehicle registration),All consumer units,2024,148,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0101M
+CXU520110LB0102M,520110,UCC 520110 (label not verified; state/local vehicle registration),Lowest 20% income quintile,2023,59,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0102M
+CXU520110LB0102M,520110,UCC 520110 (label not verified; state/local vehicle registration),Lowest 20% income quintile,2024,62,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0102M
+CXU520110LB0103M,520110,UCC 520110 (label not verified; state/local vehicle registration),Second 20%,2023,95,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0103M
+CXU520110LB0103M,520110,UCC 520110 (label not verified; state/local vehicle registration),Second 20%,2024,100,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0103M
+CXU520110LB0104M,520110,UCC 520110 (label not verified; state/local vehicle registration),Third 20%,2023,115,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0104M
+CXU520110LB0104M,520110,UCC 520110 (label not verified; state/local vehicle registration),Third 20%,2024,138,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0104M
+CXU520110LB0105M,520110,UCC 520110 (label not verified; state/local vehicle registration),Fourth 20%,2023,160,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0105M
+CXU520110LB0105M,520110,UCC 520110 (label not verified; state/local vehicle registration),Fourth 20%,2024,182,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0105M
+CXU520110LB0106M,520110,UCC 520110 (label not verified; state/local vehicle registration),Highest 20%,2023,225,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0106M
+CXU520110LB0106M,520110,UCC 520110 (label not verified; state/local vehicle registration),Highest 20%,2024,257,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520110LB0106M
+CXU520111LB0101M,520111,UCC 520111 (label not verified; older vehicle registration code),All consumer units,2022,127,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520111LB0101M
+CXU520111LB0101M,520111,UCC 520111 (label not verified; older vehicle registration code),All consumer units,2023,10,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520111LB0101M
+CXU520112LB0101M,520112,UCC 520112 (label not verified),All consumer units,2022,10,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520112LB0101M
+CXU520112LB0101M,520112,UCC 520112 (label not verified),All consumer units,2023,1,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520112LB0101M
+CXU520310LB0101M,520310,UCC 520310 (label not verified; driver's license),All consumer units,2022,10,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520310LB0101M
+CXU520310LB0101M,520310,UCC 520310 (label not verified; driver's license),All consumer units,2023,12,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520310LB0101M
+CXU520310LB0101M,520310,UCC 520310 (label not verified; driver's license),All consumer units,2024,12,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520310LB0101M
+CXU520310LB0101M,520310,UCC 520310 (label not verified; driver's license),All consumer units,2025,12,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520310LB0101M
+CXU520410LB0101M,520410,UCC 520410 (label not verified; vehicle inspection),All consumer units,2022,12,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520410LB0101M
+CXU520410LB0101M,520410,UCC 520410 (label not verified; vehicle inspection),All consumer units,2023,16,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520410LB0101M
+CXU520410LB0101M,520410,UCC 520410 (label not verified; vehicle inspection),All consumer units,2024,14,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520410LB0101M
+CXU520410LB0101M,520410,UCC 520410 (label not verified; vehicle inspection),All consumer units,2025,17,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU520410LB0101M
+CXU800910LB0101M,800910,UCC 800910 (label not verified),All consumer units,2022,171,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU800910LB0101M
+CXU800910LB0101M,800910,UCC 800910 (label not verified),All consumer units,2023,184,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU800910LB0101M
+CXU800910LB0101M,800910,UCC 800910 (label not verified),All consumer units,2024,196,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU800910LB0101M
+CXU800910LB0101M,800910,UCC 800910 (label not verified),All consumer units,2025,199,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU800910LB0101M
+CXU950021LB0101M,950021,UCC 950021 (label not verified),All consumer units,2022,22,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950021LB0101M
+CXU950021LB0101M,950021,UCC 950021 (label not verified),All consumer units,2023,20,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950021LB0101M
+CXU950021LB0101M,950021,UCC 950021 (label not verified),All consumer units,2024,8,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950021LB0101M
+CXU950024LB0101M,950024,UCC 950024 (label not verified; other/personal property taxes),All consumer units,2022,61,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950024LB0101M
+CXU950024LB0101M,950024,UCC 950024 (label not verified; other/personal property taxes),All consumer units,2023,62,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950024LB0101M
+CXU950024LB0101M,950024,UCC 950024 (label not verified; other/personal property taxes),All consumer units,2024,63,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU950024LB0101M
+CXU980230LB0101M,980230,Percent homeowner with mortgage (FRED title confirmed),All consumer units,2022,38,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980230LB0101M
+CXU980230LB0101M,980230,Percent homeowner with mortgage (FRED title confirmed),All consumer units,2023,38,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980230LB0101M
+CXU980230LB0101M,980230,Percent homeowner with mortgage (FRED title confirmed),All consumer units,2024,37,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980230LB0101M
+CXU980230LB0101M,980230,Percent homeowner with mortgage (FRED title confirmed),All consumer units,2025,36,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980230LB0101M
+CXU980260LB0101M,980260,Percent renter (FRED title confirmed),All consumer units,2022,35,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980260LB0101M
+CXU980260LB0101M,980260,Percent renter (FRED title confirmed),All consumer units,2023,35,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980260LB0101M
+CXU980260LB0101M,980260,Percent renter (FRED title confirmed),All consumer units,2024,35,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980260LB0101M
+CXU980260LB0101M,980260,Percent renter (FRED title confirmed),All consumer units,2025,35,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980260LB0101M
+CXU980270LB0101M,980270,UCC 980270 (label not verified),All consumer units,2022,13,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980270LB0101M
+CXU980270LB0101M,980270,UCC 980270 (label not verified),All consumer units,2023,13,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980270LB0101M
+CXU980270LB0101M,980270,UCC 980270 (label not verified),All consumer units,2024,13,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980270LB0101M
+CXU980270LB0101M,980270,UCC 980270 (label not verified),All consumer units,2025,13,https://api.bls.gov/publicAPI/v1/timeseries/data/CXU980270LB0101M
+CXUALCBEVGLB0101M,ALCBEVG,Alcoholic beverages,All consumer units,2022,583,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUALCBEVGLB0101M
+CXUALCBEVGLB0101M,ALCBEVG,Alcoholic beverages,All consumer units,2023,637,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUALCBEVGLB0101M
+CXUALCBEVGLB0101M,ALCBEVG,Alcoholic beverages,All consumer units,2024,643,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUALCBEVGLB0101M
+CXUALCBEVGLB0101M,ALCBEVG,Alcoholic beverages,All consumer units,2025,630,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUALCBEVGLB0101M
+CXUCONSUNITLB0101M,CONSUNIT,Number of consumer units (thousands),All consumer units,2022,134090,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUCONSUNITLB0101M
+CXUCONSUNITLB0101M,CONSUNIT,Number of consumer units (thousands),All consumer units,2023,134556,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUCONSUNITLB0101M
+CXUCONSUNITLB0101M,CONSUNIT,Number of consumer units (thousands),All consumer units,2024,135760,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUCONSUNITLB0101M
+CXUCONSUNITLB0101M,CONSUNIT,Number of consumer units (thousands),All consumer units,2025,137994,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUCONSUNITLB0101M
+CXUFEDTAXESLB0101M,FEDTAXES,Federal income taxes,All consumer units,2022,8275,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFEDTAXESLB0101M
+CXUFEDTAXESLB0101M,FEDTAXES,Federal income taxes,All consumer units,2023,10912,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFEDTAXESLB0101M
+CXUFUELOILLB0101M,FUELOIL,Fuel oil and other fuels,All consumer units,2022,75,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFUELOILLB0101M
+CXUFUELOILLB0101M,FUELOIL,Fuel oil and other fuels,All consumer units,2023,70,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFUELOILLB0101M
+CXUFUELOILLB0101M,FUELOIL,Fuel oil and other fuels,All consumer units,2024,62,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFUELOILLB0101M
+CXUFUELOILLB0101M,FUELOIL,Fuel oil and other fuels,All consumer units,2025,50,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUFUELOILLB0101M
+CXUGASOILLB0101M,GASOIL,"Gasoline, other fuels, motor oil (series ends 2023)",All consumer units,2022,3120,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUGASOILLB0101M
+CXUGASOILLB0101M,GASOIL,"Gasoline, other fuels, motor oil (series ends 2023)",All consumer units,2023,1,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUGASOILLB0101M
+CXUINCAFTAXLB0101M,INCAFTAX,Income after taxes,All consumer units,2022,82944,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCAFTAXLB0101M
+CXUINCAFTAXLB0101M,INCAFTAX,Income after taxes,All consumer units,2023,87869,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCAFTAXLB0101M
+CXUINCBFTAXLB0101M,INCBFTAX,Income before taxes,All consumer units,2022,94003,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0101M
+CXUINCBFTAXLB0101M,INCBFTAX,Income before taxes,All consumer units,2023,101805,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0101M
+CXUINCBFTAXLB0101M,INCBFTAX,Income before taxes,All consumer units,2024,104207,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0101M
+CXUINCBFTAXLB0101M,INCBFTAX,Income before taxes,All consumer units,2025,110847,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0101M
+CXUINCBFTAXLB0102M,INCBFTAX,Income before taxes,Lowest 20% income quintile,2023,15596,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0102M
+CXUINCBFTAXLB0102M,INCBFTAX,Income before taxes,Lowest 20% income quintile,2024,16658,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0102M
+CXUINCBFTAXLB0102M,INCBFTAX,Income before taxes,Lowest 20% income quintile,2025,18125,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0102M
+CXUINCBFTAXLB0103M,INCBFTAX,Income before taxes,Second 20%,2023,40751,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0103M
+CXUINCBFTAXLB0103M,INCBFTAX,Income before taxes,Second 20%,2024,42925,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0103M
+CXUINCBFTAXLB0103M,INCBFTAX,Income before taxes,Second 20%,2025,46080,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0103M
+CXUINCBFTAXLB0104M,INCBFTAX,Income before taxes,Third 20%,2023,71057,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0104M
+CXUINCBFTAXLB0104M,INCBFTAX,Income before taxes,Third 20%,2024,74474,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0104M
+CXUINCBFTAXLB0104M,INCBFTAX,Income before taxes,Third 20%,2025,78584,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0104M
+CXUINCBFTAXLB0105M,INCBFTAX,Income before taxes,Fourth 20%,2023,116717,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0105M
+CXUINCBFTAXLB0105M,INCBFTAX,Income before taxes,Fourth 20%,2024,121548,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0105M
+CXUINCBFTAXLB0105M,INCBFTAX,Income before taxes,Fourth 20%,2025,126349,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0105M
+CXUINCBFTAXLB0106M,INCBFTAX,Income before taxes,Highest 20%,2023,264518,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0106M
+CXUINCBFTAXLB0106M,INCBFTAX,Income before taxes,Highest 20%,2024,264510,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0106M
+CXUINCBFTAXLB0106M,INCBFTAX,Income before taxes,Highest 20%,2025,286188,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUINCBFTAXLB0106M
+CXUOTHRTAXLB0101M,OTHRTAX,Other taxes,All consumer units,2022,84,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOTHRTAXLB0101M
+CXUOTHRTAXLB0101M,OTHRTAX,Other taxes,All consumer units,2023,83,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOTHRTAXLB0101M
+CXUOWNDWELLLB0101M,OWNDWELL,Owned dwellings,All consumer units,2022,8230,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNDWELLLB0101M
+CXUOWNDWELLLB0101M,OWNDWELL,Owned dwellings,All consumer units,2023,8699,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNDWELLLB0101M
+CXUOWNDWELLLB0101M,OWNDWELL,Owned dwellings,All consumer units,2024,9310,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNDWELLLB0101M
+CXUOWNDWELLLB0101M,OWNDWELL,Owned dwellings,All consumer units,2025,9988,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNDWELLLB0101M
+CXUOWNEXPENLB0101M,OWNEXPEN,"Owned dwellings: maintenance, repairs, insurance, other",All consumer units,2022,2559,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNEXPENLB0101M
+CXUOWNEXPENLB0101M,OWNEXPEN,"Owned dwellings: maintenance, repairs, insurance, other",All consumer units,2023,2599,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNEXPENLB0101M
+CXUOWNEXPENLB0101M,OWNEXPEN,"Owned dwellings: maintenance, repairs, insurance, other",All consumer units,2024,2926,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNEXPENLB0101M
+CXUOWNEXPENLB0101M,OWNEXPEN,"Owned dwellings: maintenance, repairs, insurance, other",All consumer units,2025,3303,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUOWNEXPENLB0101M
+CXUPENSIONSLB0101M,PENSIONS,Pensions and Social Security (deductions),All consumer units,2022,8223,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPENSIONSLB0101M
+CXUPENSIONSLB0101M,PENSIONS,Pensions and Social Security (deductions),All consumer units,2023,9011,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPENSIONSLB0101M
+CXUPENSIONSLB0101M,PENSIONS,Pensions and Social Security (deductions),All consumer units,2024,9222,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPENSIONSLB0101M
+CXUPENSIONSLB0101M,PENSIONS,Pensions and Social Security (deductions),All consumer units,2025,9571,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPENSIONSLB0101M
+CXUPERSTAXLB0101M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),All consumer units,2022,11060,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0101M
+CXUPERSTAXLB0101M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),All consumer units,2023,13937,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0101M
+CXUPERSTAXLB0102M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),Lowest 20% income quintile,2023,-575,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0102M
+CXUPERSTAXLB0103M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),Second 20%,2023,130,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0103M
+CXUPERSTAXLB0104M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),Third 20%,2023,4451,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0104M
+CXUPERSTAXLB0105M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),Fourth 20%,2023,12157,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0105M
+CXUPERSTAXLB0106M,PERSTAX,Personal taxes (total; BLS TAXSIM estimate),Highest 20%,2023,53476,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPERSTAXLB0106M
+CXUPHONELB0101M,PHONE,Telephone services,All consumer units,2022,1431,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPHONELB0101M
+CXUPHONELB0101M,PHONE,Telephone services,All consumer units,2023,1403,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPHONELB0101M
+CXUPHONELB0101M,PHONE,Telephone services,All consumer units,2024,1460,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPHONELB0101M
+CXUPHONELB0101M,PHONE,Telephone services,All consumer units,2025,1472,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUPHONELB0101M
+CXUSTATETAXLB0101M,STATETAX,State and local income taxes,All consumer units,2022,2702,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUSTATETAXLB0101M
+CXUSTATETAXLB0101M,STATETAX,State and local income taxes,All consumer units,2023,2942,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUSTATETAXLB0101M
+CXUTOBACCOLB0101M,TOBACCO,Tobacco products and smoking supplies,All consumer units,2022,371,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOBACCOLB0101M
+CXUTOBACCOLB0101M,TOBACCO,Tobacco products and smoking supplies,All consumer units,2023,370,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOBACCOLB0101M
+CXUTOBACCOLB0101M,TOBACCO,Tobacco products and smoking supplies,All consumer units,2024,352,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOBACCOLB0101M
+CXUTOBACCOLB0101M,TOBACCO,Tobacco products and smoking supplies,All consumer units,2025,365,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOBACCOLB0101M
+CXUTOTALEXPLB0101M,TOTALEXP,Average annual expenditures,All consumer units,2022,72973,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0101M
+CXUTOTALEXPLB0101M,TOTALEXP,Average annual expenditures,All consumer units,2023,77280,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0101M
+CXUTOTALEXPLB0101M,TOTALEXP,Average annual expenditures,All consumer units,2024,78535,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0101M
+CXUTOTALEXPLB0101M,TOTALEXP,Average annual expenditures,All consumer units,2025,81905,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0101M
+CXUTOTALEXPLB0102M,TOTALEXP,Average annual expenditures,Lowest 20% income quintile,2023,33776,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0102M
+CXUTOTALEXPLB0102M,TOTALEXP,Average annual expenditures,Lowest 20% income quintile,2024,35046,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0102M
+CXUTOTALEXPLB0102M,TOTALEXP,Average annual expenditures,Lowest 20% income quintile,2025,37935,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0102M
+CXUTOTALEXPLB0103M,TOTALEXP,Average annual expenditures,Second 20%,2023,48923,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0103M
+CXUTOTALEXPLB0103M,TOTALEXP,Average annual expenditures,Second 20%,2024,50054,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0103M
+CXUTOTALEXPLB0103M,TOTALEXP,Average annual expenditures,Second 20%,2025,51405,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0103M
+CXUTOTALEXPLB0104M,TOTALEXP,Average annual expenditures,Third 20%,2023,65487,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0104M
+CXUTOTALEXPLB0104M,TOTALEXP,Average annual expenditures,Third 20%,2024,66900,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0104M
+CXUTOTALEXPLB0104M,TOTALEXP,Average annual expenditures,Third 20%,2025,68983,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0104M
+CXUTOTALEXPLB0105M,TOTALEXP,Average annual expenditures,Fourth 20%,2023,87922,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0105M
+CXUTOTALEXPLB0105M,TOTALEXP,Average annual expenditures,Fourth 20%,2024,89972,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0105M
+CXUTOTALEXPLB0105M,TOTALEXP,Average annual expenditures,Fourth 20%,2025,92250,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0105M
+CXUTOTALEXPLB0106M,TOTALEXP,Average annual expenditures,Highest 20%,2023,150093,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0106M
+CXUTOTALEXPLB0106M,TOTALEXP,Average annual expenditures,Highest 20%,2024,150342,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0106M
+CXUTOTALEXPLB0106M,TOTALEXP,Average annual expenditures,Highest 20%,2025,159512,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUTOTALEXPLB0106M
+CXUUTILSLB0101M,UTILS,"Utilities, fuels, and public services",All consumer units,2022,4549,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUUTILSLB0101M
+CXUUTILSLB0101M,UTILS,"Utilities, fuels, and public services",All consumer units,2023,4625,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUUTILSLB0101M
+CXUUTILSLB0101M,UTILS,"Utilities, fuels, and public services",All consumer units,2024,4736,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUUTILSLB0101M
+CXUUTILSLB0101M,UTILS,"Utilities, fuels, and public services",All consumer units,2025,4931,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUUTILSLB0101M
+CXUVEHOTHXPLB0101M,VEHOTHXP,Other vehicle expenses,All consumer units,2022,3834,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHOTHXPLB0101M
+CXUVEHOTHXPLB0101M,VEHOTHXP,Other vehicle expenses,All consumer units,2023,3845,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHOTHXPLB0101M
+CXUVEHOTHXPLB0101M,VEHOTHXP,Other vehicle expenses,All consumer units,2024,4206,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHOTHXPLB0101M
+CXUVEHOTHXPLB0101M,VEHOTHXP,Other vehicle expenses,All consumer units,2025,4765,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHOTHXPLB0101M
+CXUVEHPURCHLB0101M,VEHPURCH,Vehicle purchases (net outlay),All consumer units,2022,4496,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHPURCHLB0101M
+CXUVEHPURCHLB0101M,VEHPURCH,Vehicle purchases (net outlay),All consumer units,2023,5539,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHPURCHLB0101M
+CXUVEHPURCHLB0101M,VEHPURCH,Vehicle purchases (net outlay),All consumer units,2024,5337,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHPURCHLB0101M
+CXUVEHPURCHLB0101M,VEHPURCH,Vehicle purchases (net outlay),All consumer units,2025,5023,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHPURCHLB0101M
+CXUVEHRNTLCLB0101M,VEHRNTLC,"Vehicle rental, leases, licenses, and other charges",All consumer units,2022,787,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHRNTLCLB0101M
+CXUVEHRNTLCLB0101M,VEHRNTLC,"Vehicle rental, leases, licenses, and other charges",All consumer units,2023,734,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHRNTLCLB0101M
+CXUVEHRNTLCLB0101M,VEHRNTLC,"Vehicle rental, leases, licenses, and other charges",All consumer units,2024,811,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHRNTLCLB0101M
+CXUVEHRNTLCLB0101M,VEHRNTLC,"Vehicle rental, leases, licenses, and other charges",All consumer units,2025,898,https://api.bls.gov/publicAPI/v1/timeseries/data/CXUVEHRNTLCLB0101M

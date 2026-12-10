@@ -8,6 +8,7 @@ import {
   livingByState,
   marginalRate,
   prepaidFrom,
+  RENTING,
 } from "@engine";
 import type { BudgetSettings, Bundle, CostOfLiving as Col, ZipPlace } from "@engine";
 import type { SavedState } from "@/lib/profile";
@@ -23,6 +24,7 @@ import { Summary } from "./Summary";
 import { SyncStatus } from "./SyncStatus";
 import { TaxBreakdown } from "./TaxBreakdown";
 import { TaxCurve } from "./TaxCurve";
+import { ZipLiving } from "./ZipLiving";
 
 type PageState = SavedState & { budget: BudgetSettings };
 
@@ -34,6 +36,7 @@ interface Props {
 }
 
 const LEVEL_LABEL = { basic: "Basic", moderate: "Moderate", comfortable: "Comfortable" } as const;
+const NO_LOCAL: string[] = [];
 
 export function Calculator({ initialBundle, initialStatus, initialState, initialCostOfLiving }: Props) {
   const [bundle, setBundle] = useState(initialBundle);
@@ -42,15 +45,7 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
   const [state, setState] = useState(initialState);
   const { profile, change, pinnedStates, budget: budgetSettings } = state;
 
-  // Everything is computed in the browser from the synced data, so results
-  // update as the user types.
-  const base = useMemo(() => calculate(profile, bundle), [profile, bundle]);
-  const scenarioProfile = useMemo(() => applyChange(profile, change), [profile, change]);
-  const scenario = useMemo(() => calculate(scenarioProfile, bundle), [scenarioProfile, bundle]);
-  const baseMarginal = useMemo(() => marginalRate(profile, bundle), [profile, bundle]);
-  const hasChange = change.amount !== 0;
-
-  // Rent for a ZIP code is looked up on the server, one ZIP at a time.
+  // Rent, prices, sales tax and local taxes for a ZIP code are looked up on the server, one ZIP at a time.
   const zip = budgetSettings.zip;
   const [place, setPlace] = useState<ZipPlace | null>(null);
   const [zipStatus, setZipStatus] = useState<ZipStatus>(zip ? "loading" : "none");
@@ -80,6 +75,23 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
     };
   }, [zip]);
 
+  // A ZIP code in the state taxes are figured for brings its local income taxes along.
+  const localKeys = useMemo(
+    () => (place && place.state === profile.state ? place.localTaxes : NO_LOCAL),
+    [place, profile.state],
+  );
+
+  // Everything is computed in the browser from the synced data, so results
+  // update as the user types.
+  const base = useMemo(() => calculate(profile, bundle, localKeys), [profile, bundle, localKeys]);
+  const scenarioProfile = useMemo(() => applyChange(profile, change), [profile, change]);
+  const scenario = useMemo(
+    () => calculate(scenarioProfile, bundle, localKeys),
+    [scenarioProfile, bundle, localKeys],
+  );
+  const baseMarginal = useMemo(() => marginalRate(profile, bundle, 100, localKeys), [profile, bundle, localKeys]);
+  const hasChange = change.amount !== 0;
+
   const budget = useMemo(
     () => (col ? estimateBudget(profile, budgetSettings, col, place, prepaidFrom(base)) : null),
     [profile, budgetSettings, col, place, base],
@@ -90,7 +102,7 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
   const living = useMemo(
     () =>
       col
-        ? livingByState(profile, { level, bedrooms, custom, zip: null, overrides: {} }, bundle, col)
+        ? livingByState(profile, { level, bedrooms, custom, zip: null, overrides: {}, home: RENTING }, bundle, col)
         : null,
     [profile, level, bedrooms, custom, bundle, col],
   );
@@ -175,6 +187,7 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
             base={base}
             scenario={scenario}
             hasChange={hasChange}
+            local={localKeys}
           />
           <StateCompare
             profile={profile}
@@ -188,14 +201,40 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
               home={profile.state}
               levelLabel={LEVEL_LABEL[level]}
               hasCustom={custom.some((c) => c.monthly > 0)}
+              owns={budgetSettings.home.own}
               onUseState={switchState}
             />
           )}
-          <StateNotes state={bundle.states[profile.state]} taxYear={bundle.taxYear} />
+          {col && status.costOfLiving && (
+            <ZipLiving
+              profile={profile}
+              settings={budgetSettings}
+              bundle={bundle}
+              col={col}
+              zipsSha={status.costOfLiving.zipsSha}
+              shapesSha={status.costOfLiving.shapesSha}
+              homeZip={zipStatus === "found" ? zip : null}
+              levelLabel={LEVEL_LABEL[level]}
+              onUseZip={(nextZip, code) =>
+                setState((s) => ({
+                  ...s,
+                  profile: { ...s.profile, state: code },
+                  budget: { ...s.budget, zip: nextZip },
+                }))
+              }
+            />
+          )}
+          <StateNotes
+            state={bundle.states[profile.state]}
+            taxYear={bundle.taxYear}
+            local={base.local.items}
+            localNotes={bundle.localTaxes?.notes[profile.state] ?? []}
+            zipState={place ? { code: place.state, name: bundle.states[place.state]?.name ?? place.state } : null}
+          />
           <p className="foot">
             An estimate for {bundle.taxYear}, not tax advice. It covers wage income taken with the
-            standard deduction, and leaves out local taxes, itemized deductions, investment income
-            and self-employment.
+            standard deduction, plus the local income taxes of the ZIP code you enter, and leaves out
+            itemized deductions, investment income and self-employment.
           </p>
         </main>
       </div>

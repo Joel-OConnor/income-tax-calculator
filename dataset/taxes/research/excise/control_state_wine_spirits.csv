@@ -1,0 +1,11 @@
+abbr,product,official_mechanism,statutory_excise_per_gal_usd,markup_or_ad_valorem,source_url,read_date,note
+MS,wine,state wholesaler (ABC) excise plus markup,0.35,3% markup in 27-71-7(2); 27.5% total ABC markup reported by DOR but not read this session,https://billstatus.ls.state.ms.us/documents/2025/html/HB/1800-1899/HB1872PS.htm,2026-12-09,"sparkling wine and champagne $1.00/gal; statute text as printed in a 2025 bill, not from the code itself"
+MS,spirits,state wholesaler (ABC) excise plus markup,2.5,same markups,https://billstatus.ls.state.ms.us/documents/2025/html/HB/1800-1899/HB1872PS.htm,2026-12-09,
+NH,wine,"state stores, no excise",,no statutory markup found; profit goes to general fund (RSA 176:16),https://gc.nh.gov/rsa/html/XIII/176/176-16.htm,2026-12-09,no official implied rate
+NH,spirits,"state stores, no excise",,same,https://gc.nh.gov/rsa/html/XIII/176/176-16.htm,2026-12-09,no official implied rate
+PA,wine,state stores (PLCB),,"18% liquor tax on PLCB price including markup, handling charge and federal tax",https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/malt-beverage-and-liquor-tax,2026-12-09,PLCB markup itself not read
+PA,spirits,state stores (PLCB),,same 18% liquor tax,https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/malt-beverage-and-liquor-tax,2026-12-09,
+UT,wine,state stores (DABS),,markup not less than 88.5% above landed case cost (49% for qualifying small producers),https://le.utah.gov/xcode/Title32B/Chapter2/C32B-2-S304_2026031320260313.html,2026-12-09,section version effective 2026-03-13
+UT,spirits,state stores (DABS),,markup not less than 88.5% above landed case cost,https://le.utah.gov/xcode/Title32B/Chapter2/C32B-2-S304_2026031320260313.html,2026-12-09,heavy beer 66.5%
+WY,wine,state wholesaler (Liquor Division) excise plus markup,0.2839,profit not to exceed 17.6% above cost (W.S. 12-2-303),https://wyoleg.gov/statutes/compress/title12.pdf,2026-12-09,0.75 cent per 100 mL (W.S. 12-3-101)
+WY,spirits,state wholesaler (Liquor Division) excise plus markup,0.9464,profit not to exceed 17.6% above cost,https://wyoleg.gov/statutes/compress/title12.pdf,2026-12-09,2.5 cents per 100 mL

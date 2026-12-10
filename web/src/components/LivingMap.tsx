@@ -10,6 +10,8 @@ interface Props {
   home: string;
   levelLabel: string;
   hasCustom: boolean;
+  /** You own where you live now; other states are still priced as renting. */
+  owns: boolean;
   onUseState: (code: string) => void;
 }
 
@@ -102,7 +104,7 @@ function nearest(n: number): number {
   return Math.round(n / step) * step;
 }
 
-export function LivingMap({ rows, home, levelLabel, hasCustom, onUseState }: Props) {
+export function LivingMap({ rows, home, levelLabel, hasCustom, owns, onUseState }: Props) {
   const [measure, setMeasure] = useState<Measure>("leftOver");
   const [hover, setHover] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; descending: boolean }>({ key: "leftOver", descending: true });
@@ -149,6 +151,7 @@ export function LivingMap({ rows, home, levelLabel, hasCustom, onUseState }: Pro
         Your pay through each state&apos;s income tax, minus {levelLabel.toLowerCase()} living costs at
         that state&apos;s average rent and prices.{" "}
         {hasCustom ? "Your own expenses are included everywhere. " : ""}
+        {owns ? "Every state is priced as renting, since your home stays where it is. " : ""}
         Changes you made to the estimates are not carried to other states, since they describe
         where you live now.
       </p>

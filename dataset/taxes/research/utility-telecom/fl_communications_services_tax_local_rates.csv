@@ -1,0 +1,482 @@
+county_fips3,city_fips,place_feature_id,county,jurisdiction,adopted_rate,county_surtax_conversion_rate,total_local_rate,effective_mmddyyyy,state_cst_rate,gross_receipts_rate,total_cst_rate,source
+1,0,0,ALACHUA,ALACHUA Unincorporated Area,0.069,0.008,0.077,1012023,0.0492,0.0252,0.1514,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,375,2403070,ALACHUA,ALACHUA,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,1775,2403109,ALACHUA,ARCHER,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,25175,2403676,ALACHUA,GAINESVILLE,0.0557,0.008,0.0637,1012023,0.0492,0.0252,0.1381,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,29275,2404666,ALACHUA,HAWTHORNE,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,30525,2404697,ALACHUA,HIGH SPRINGS,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,37300,2405962,ALACHUA,LA CROSSE,0.0342,0.008,0.0422,1012023,0.0492,0.0252,0.1166,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,45225,2406153,ALACHUA,MICANOPY,0.051,0.008,0.059,1012023,0.0492,0.0252,0.1334,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,48200,2404370,ALACHUA,NEWBERRY,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+1,74925,2405660,ALACHUA,WALDO,0.0522,0.008,0.0602,1012023,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+3,0,0,BAKER,BAKER Unincorporated Area,0.0184,0.005,0.0234,01012008,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+3,26075,2406577,BAKER,GLEN ST MARY,0.053,0.005,0.058,10012002,0.0492,0.0252,0.1324,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+3,41950,2404984,BAKER,MACCLENNY,0.0602,0.005,0.0652,10012002,0.0492,0.0252,0.1396,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,0,0,BAY,BAY Unincorporated Area,0.0184,0.005,0.0234,1012017,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,9725,2403971,BAY,CALLAWAY,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,41825,2404981,BAY,LYNN HAVEN,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,44300,2404246,BAY,MEXICO BEACH,0.0288,0.005,0.0338,1012017,0.0492,0.0252,0.1082,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,54700,2404468,BAY,PANAMA CITY,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,54725,2404469,BAY,PANAMA CITY BEACH,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,55075,2404479,BAY,PARKER,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+5,68275,2405513,BAY,SPRINGFIELD,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+7,0,0,BRADFORD,BRADFORD Unincorporated Area,0.0064,0.006,0.0124,10012002,0.0492,0.0252,0.0868,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+7,8725,2405327,BRADFORD,BROOKER,0.03,0.006,0.036,10012002,0.0492,0.0252,0.1104,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+7,28575,2403791,BRADFORD,HAMPTON,0.022,0.006,0.028,10012002,0.0492,0.0252,0.1024,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+7,39700,2404898,BRADFORD,LAWTEY,0.011,0.006,0.017,10012002,0.0492,0.0252,0.0914,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+7,68525,2405523,BRADFORD,STARKE,0.0522,0.006,0.0582,01012006,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,0,0,BREVARD,BREVARD Unincorporated Area,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,10250,2403989,BREVARD,CAPE CANAVERAL,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,13150,2404089,BREVARD,COCOA,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,13175,2404090,BREVARD,COCOA BEACH,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,27256,2406605,BREVARD,GRANT-VALKARIA,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,33375,2405883,BREVARD,INDIALANTIC,0.058,0.006,0.064,1012017,0.0492,0.0252,0.1384,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,33450,2404756,BREVARD,INDIAN HARBOUR BEACH,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,42625,2406082,BREVARD,MALABAR,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,43975,2405067,BREVARD,MELBOURNE,0.0593,0.006,0.0653,1012017,0.0492,0.0252,0.1397,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,44000,2406142,BREVARD,MELBOURNE BEACH,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,44075,2406143,BREVARD,MELBOURNE VILLAGE,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,54000,2404463,BREVARD,PALM BAY,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,54425,2407069,BREVARD,PALM SHORES,0.0522,0.006,0.0582,1012020,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,61500,2404638,BREVARD,ROCKLEDGE,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,64400,2405426,BREVARD,SATELLITE BEACH,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,71900,2405592,BREVARD,TITUSVILLE,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+9,76500,2405709,BREVARD,WEST MELBOURNE,0.0552,0.006,0.0612,1012017,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,0,0,BROWARD,BROWARD Unincorporated Area,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,13275,2404091,BROWARD,COCONUT CREEK,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,14125,2404124,BROWARD,COOPER CITY,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,14400,2404127,BROWARD,CORAL SPRINGS,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,16335,2404182,BROWARD,DANIA BEACH,0.0532,0.005,0.0582,01012019,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,16475,2406359,BROWARD,DAVIE,0.052,0.005,0.057,01012019,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,16725,2404210,BROWARD,DEERFIELD BEACH,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,24000,2403640,BROWARD,FORT LAUDERDALE,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,28452,2403783,BROWARD,HALLANDALE BEACH,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,30850,2405839,BROWARD,HILLSBORO BEACH,0.012,0.005,0.017,01012019,0.0492,0.0252,0.0914,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,32000,2404719,BROWARD,HOLLYWOOD,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,39525,2404887,BROWARD,LAUDERDALE LAKES,0.0532,0.005,0.0582,01012019,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,39475,2405991,BROWARD,LAUDERDALE-BY-THE-SEA,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,39550,2404888,BROWARD,LAUDERHILL,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,39750,2407489,BROWARD,LAZY LAKE,0.006,0.005,0.011,01012019,0.0492,0.0252,0.0854,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,40450,2404926,BROWARD,LIGHTHOUSE POINT,0.0622,0.005,0.0672,01012019,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,43125,2405016,BROWARD,MARGATE,0.0532,0.005,0.0582,01012019,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,45975,2404275,BROWARD,MIRAMAR,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,49425,2404392,BROWARD,NORTH LAUDERDALE,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,50575,2404413,BROWARD,OAKLAND PARK,0.0542,0.005,0.0592,01012019,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,55125,2404482,BROWARD,PARKLAND,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,55750,2407094,BROWARD,PEMBROKE PARK,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,55775,2404502,BROWARD,PEMBROKE PINES,0.0542,0.005,0.0592,01012019,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,57425,2404536,BROWARD,PLANTATION,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,58050,2404547,BROWARD,POMPANO BEACH,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,64725,2407543,BROWARD,SEA RANCH LAKES,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,68135,2407376,BROWARD,SOUTHWEST RANCHES,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,69700,2405550,BROWARD,SUNRISE,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,70675,2405567,BROWARD,TAMARAC,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,76658,2405714,BROWARD,WEST PARK,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,76582,2405720,BROWARD,WESTON,0.0522,0.005,0.0572,01012019,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+11,78000,2405760,BROWARD,WILTON MANORS,0.0562,0.005,0.0612,01012019,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+13,0,0,CALHOUN,CALHOUN Unincorporated Area,0.0184,0.008,0.0264,01012009,0.0492,0.0252,0.1008,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+13,1000,2405144,CALHOUN,ALTHA,0.0522,0.008,0.0602,01012009,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+13,6925,2403881,CALHOUN,BLOUNTSTOWN,0.0522,0.008,0.0602,01012009,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+15,0,0,CHARLOTTE,CHARLOTTE Unincorporated Area,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+15,59200,2404578,CHARLOTTE,PUNTA GORDA,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+17,0,0,CITRUS,CITRUS Unincorporated Area,0.0224,0,0.0224,10012002,0.0492,0.0252,0.0968,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+17,15775,2404164,CITRUS,CRYSTAL RIVER,0.0522,0,0.0522,10012002,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+17,33950,2404763,CITRUS,INVERNESS,0.0532,0,0.0532,10012002,0.0492,0.0252,0.1276,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+19,0,0,CLAY,CLAY Unincorporated Area,0.0592,0.008,0.0672,01012021,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+19,27400,2403735,CLAY,GREEN COVE SPRINGS,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+19,36475,2404827,CLAY,KEYSTONE HEIGHTS,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+19,52125,2407050,CLAY,ORANGE PARK,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+19,55875,2407097,CLAY,PENNEY FARMS,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+21,0,0,COLLIER,COLLIER Unincorporated Area,0.021,0,0.021,01012024,0.0492,0.0252,0.0954,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+21,21425,2403583,COLLIER,EVERGLADES CITY,0.039,0,0.039,01012024,0.0492,0.0252,0.1134,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+21,43083,2405015,COLLIER,MARCO ISLAND,0.021,0,0.021,01012024,0.0492,0.0252,0.0954,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+21,47625,2404348,COLLIER,NAPLES,0.0522,0,0.0522,01012024,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+23,0,0,COLUMBIA,COLUMBIA Unincorporated Area,0.0522,0.009,0.0612,01012023,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+23,24500,2406511,COLUMBIA,FORT WHITE,0.006,0.009,0.015,01012023,0.0492,0.0252,0.0894,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+23,37775,2404863,COLUMBIA,LAKE CITY,0.0522,0.009,0.0612,01012023,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+27,0,0,DESOTO,DESOTO Unincorporated Area,0.0234,0.008,0.0314,01012015,0.0492,0.0252,0.1058,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+27,1750,2403107,DESOTO,ARCADIA,0.0522,0.008,0.0602,01012015,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+29,0,0,DIXIE,DIXIE Unincorporated Area,0.0184,0.005,0.0234,01012005,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+29,15575,2406338,DIXIE,CROSS CITY,0.025,0.005,0.03,01012005,0.0492,0.0252,0.1044,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+29,32650,2405866,DIXIE,HORSESHOE BEACH,0.062,0.005,0.067,01012005,0.0492,0.0252,0.1414,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+31,2400,2403127,DUVAL,ATLANTIC BEACH,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+31,3250,2405203,DUVAL,BALDWIN,0.0622,0.008,0.0702,01012021,0.0492,0.0252,0.1446,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+31,35050,2404785,DUVAL,JACKSONVILLE BEACH,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+31,35000,2404783,DUVAL,JACKSONVILLE DUVAL,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+31,48100,2404355,DUVAL,NEPTUNE BEACH,0.0522,0.008,0.0602,01012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+33,0,0,ESCAMBIA,ESCAMBIA Unincorporated Area,0.0184,0.009,0.0274,10012002,0.0492,0.0252,0.1018,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+33,11362,2406251,ESCAMBIA,CENTURY,0.021,0.009,0.03,10012002,0.0492,0.0252,0.1044,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+33,55925,2404503,ESCAMBIA,PENSACOLA,0.0522,0.009,0.0612,10012002,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,0,0,FLAGLER,FLAGLER Unincorporated Area,0.0184,0.007,0.0254,10012002,0.0492,0.0252,0.0998,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,6100,2405260,FLAGLER,BEVERLY BEACH,0.051,0.007,0.058,10012002,0.0492,0.0252,0.1324,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,9550,2403953,FLAGLER,BUNNELL,0.0575,0.007,0.0645,11012005,0.0492,0.0252,0.1389,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,22550,2403613,FLAGLER,FLAGLER BEACH,0.051,0.007,0.058,10012002,0.0492,0.0252,0.1324,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,43250,2406098,FLAGLER,MARINELAND,0.004,0.007,0.011,10012002,0.0492,0.0252,0.0854,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+35,54200,2404465,FLAGLER,PALM COAST,0.0522,0.007,0.0592,10012002,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+37,0,0,FRANKLIN,FRANKLIN Unincorporated Area,0.009,0.009,0.018,01012023,0.0492,0.0252,0.0924,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+37,1625,2403102,FRANKLIN,APALACHICOLA,0.036,0.009,0.045,01012023,0.0492,0.0252,0.1194,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+37,10725,2403998,FRANKLIN,CARRABELLE,0.0582,0.009,0.0672,01012023,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,0,0,GADSDEN,GADSDEN Unincorporated Area,0.0184,0.008,0.0264,01012009,0.0492,0.0252,0.1008,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,11800,2404034,GADSDEN,CHATTAHOOCHEE,0.0522,0.008,0.0602,01012009,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,27550,2406614,GADSDEN,GREENSBORO,0.0512,0.008,0.0592,01012009,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,27650,2403762,GADSDEN,GRETNA,0.0402,0.008,0.0482,01012009,0.0492,0.0252,0.1226,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,29150,2405803,GADSDEN,HAVANA,0.0522,0.008,0.0602,01012009,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,45425,2404258,GADSDEN,MIDWAY,0.037,0.008,0.045,01012009,0.0492,0.0252,0.1194,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+39,59325,2404581,GADSDEN,QUINCY,0.0522,0.008,0.0602,01012009,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+41,0,0,GILCHRIST,GILCHRIST Unincorporated Area,0.0184,0.005,0.0234,10012002,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+41,4975,2405231,GILCHRIST,BELL,0.045,0.005,0.05,10012002,0.0492,0.0252,0.1244,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+41,21850,2403596,GILCHRIST,FANNING SPRINGS,0.0562,0.005,0.0612,10012002,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+41,72350,2405604,GILCHRIST,TRENTON,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+43,0,0,GLADES,GLADES Unincorporated Area,0.0184,0.006,0.0244,01012005,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+43,46550,2404296,GLADES,MOORE HAVEN,0.012,0.006,0.018,10012002,0.0492,0.0252,0.0924,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+45,0,0,GULF,GULF Unincorporated Area,0.0184,0.005,0.0234,01012010,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+45,58675,2404557,GULF,PORT ST JOE,0.0522,0.005,0.0572,01012006,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+45,77100,2405724,GULF,WEWAHITCHKA,0.0522,0.005,0.0572,01012006,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+47,0,0,HAMILTON,HAMILTON Unincorporated Area,0.003,0.006,0.009,01012005,0.0492,0.0252,0.0834,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+47,35375,2404793,HAMILTON,JASPER,0.048,0.006,0.054,01012005,0.0492,0.0252,0.1284,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+47,35525,2405914,HAMILTON,JENNINGS,0.051,0.006,0.057,01012005,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+47,77400,2406880,HAMILTON,WHITE SPRINGS,0.05,0.006,0.056,01012005,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+49,0,0,HARDEE,HARDEE Unincorporated Area,0.0134,0.005,0.0184,01012005,0.0492,0.0252,0.0928,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+49,7775,2403904,HARDEE,BOWLING GREEN,0.051,0.005,0.056,01012014,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+49,75375,2405690,HARDEE,WAUCHULA,0.051,0.005,0.056,01012005,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+49,79250,2406930,HARDEE,ZOLFO SPRINGS,0.0232,0.005,0.0282,01012005,0.0492,0.0252,0.1026,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+51,0,0,HENDRY,HENDRY Unincorporated Area,0.0184,0.009,0.0274,01012023,0.0492,0.0252,0.1018,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+51,13000,2404073,HENDRY,CLEWISTON,0.0522,0.009,0.0612,01012023,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+51,37225,2404850,HENDRY,LABELLE,0.0422,0.009,0.0512,01012023,0.0492,0.0252,0.1256,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+53,0,0,HERNANDO,HERNANDO Unincorporated Area,0.0184,0.003,0.0214,01012016,0.0492,0.0252,0.0958,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+53,8800,2403936,HERNANDO,BROOKSVILLE,0.0522,0.003,0.0552,01012016,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+55,0,0,HIGHLANDS,HIGHLANDS Unincorporated Area,0.0184,0.009,0.0274,1012017,0.0492,0.0252,0.1018,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+55,2750,2403143,HIGHLANDS,AVON PARK,0.0522,0.009,0.0612,1012017,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+55,38625,2405975,HIGHLANDS,LAKE PLACID,0.0522,0.009,0.0612,1012017,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+55,64875,2405440,HIGHLANDS,SEBRING,0.0522,0.009,0.0612,1012017,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+57,0,0,HILLSBOROUGH,HILLSBOROUGH Unincorporated Area,0.04,0.008,0.048,03162021,0.0492,0.0252,0.1224,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+57,57550,2404534,HILLSBOROUGH,PLANT CITY,0.0572,0.008,0.0652,03162021,0.0492,0.0252,0.1396,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+57,71000,2405568,HILLSBOROUGH,TAMPA,0.0522,0.008,0.0602,03162021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+57,71400,2405577,HILLSBOROUGH,TEMPLE TERRACE,0.054,0.008,0.062,03162021,0.0492,0.0252,0.1364,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,0,0,HOLMES,HOLMES Unincorporated Area,0.0184,0.008,0.0264,01012021,0.0492,0.0252,0.1008,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,7450,2403892,HOLMES,BONIFAY,0.0582,0.008,0.0662,01012021,0.0492,0.0252,0.1406,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,21250,2406463,HOLMES,ESTO,0.008,0.008,0.016,01012021,0.0492,0.0252,0.0904,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,48900,2406996,HOLMES,NOMA,0.001,0.008,0.009,01012021,0.0492,0.0252,0.0834,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,58175,2407146,HOLMES,PONCE DE LEON,0.027,0.008,0.035,01012021,0.0492,0.0252,0.1094,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+59,76975,2406872,HOLMES,WESTVILLE,0.009,0.008,0.017,01012021,0.0492,0.0252,0.0914,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,0,0,INDIAN RIVER,INDIAN RIVER Unincorporated Area,0.0184,0.006,0.0244,10012002,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,22100,2403605,INDIAN RIVER,FELLSMERE,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,33600,2405885,INDIAN RIVER,INDIAN RIVER SHORES,0.0522,0.006,0.0582,01012011,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,52175,2407052,INDIAN RIVER,ORCHID,0.021,0.006,0.027,10012002,0.0492,0.0252,0.1014,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,64825,2405438,INDIAN RIVER,SEBASTIAN,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+61,74150,2405643,INDIAN RIVER,VERO BEACH,0.0512,0.006,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,0,0,JACKSON,JACKSON Unincorporated Area,0.0184,0.007,0.0254,07012016,0.0492,0.0252,0.0998,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,625,2405131,JACKSON,ALFORD,0.015,0.007,0.022,07012016,0.0492,0.0252,0.0964,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,3725,2405210,JACKSON,BASCOM,0.0132,0.007,0.0202,07012016,0.0492,0.0252,0.0946,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,9900,2405371,JACKSON,CAMPBELLTON,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,14850,2406319,JACKSON,COTTONDALE,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,27000,2403719,JACKSON,GRACEVILLE,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,27175,2406600,JACKSON,GRAND RIDGE,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,27600,2406618,JACKSON,GREENWOOD,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,35200,2404786,JACKSON,JACOB CITY,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,42650,2406083,JACKSON,MALONE,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,43175,2405018,JACKSON,MARIANNA,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+63,66725,2407359,JACKSON,SNEADS,0.0522,0.007,0.0592,07012016,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+65,0,0,JEFFERSON,JEFFERSON Unincorporated Area,0.0114,0.005,0.0164,10012002,0.0492,0.0252,0.0908,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+65,46500,2404293,JEFFERSON,MONTICELLO,0.045,0.005,0.05,10012002,0.0492,0.0252,0.1244,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+67,0,0,LAFAYETTE,LAFAYETTE Unincorporated Area,0.0184,0.005,0.0234,10012002,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+67,43575,2406115,LAFAYETTE,MAYO,0.02,0.005,0.025,10012002,0.0492,0.0252,0.0994,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,0,0,LAKE,LAKE Unincorporated Area,0.0194,0.006,0.0254,10012002,0.0492,0.0252,0.0998,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,2250,2405177,LAKE,ASTATULA,0.0522,0.006,0.0582,05012022,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,12925,2404069,LAKE,CLERMONT,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,21350,2403580,LAKE,EUSTIS,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,24975,2403668,LAKE,FRUITLAND PARK,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,27800,2403764,LAKE,GROVELAND,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,32775,2405870,LAKE,HOWEY-IN-THE-HILLS,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,37375,2405965,LAKE,LADY LAKE,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,39875,2404907,LAKE,LEESBURG,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,43425,2405037,LAKE,MASCOTTE,0.0522,0.006,0.0582,01012007,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,45900,2404273,LAKE,MINNEOLA,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,46525,2406185,LAKE,MONTVERDE,0.051,0.006,0.057,01012009,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,47050,2404318,LAKE,MOUNT DORA,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,71225,2405571,LAKE,TAVARES,0.0532,0.006,0.0592,10012002,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+69,73025,2405622,LAKE,UMATILLA,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,0,0,LEE,LEE Unincorporated Area,0.0361,0.003,0.0391,01012019,0.0492,0.0252,0.1135,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,7525,2403893,LEE,BONITA SPRINGS,0.0361,0.003,0.0391,01012019,0.0492,0.0252,0.1135,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,10275,2403990,LEE,CAPE CORAL,0.0522,0.003,0.0552,01012019,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,0,282257,LEE,ESTERO,0.0361,0.003,0.0391,01012019,0.0492,0.0252,0.1135,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,24125,2403643,LEE,FORT MYERS,0.0522,0.003,0.0552,01012019,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,24150,2406510,LEE,FORT MYERS BEACH,0.0522,0.003,0.0552,01012019,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+71,63700,2405420,LEE,SANIBEL,0.0522,0.003,0.0552,01012019,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+73,0,0,LEON,LEON Unincorporated Area,0.0522,0.008,0.0602,01012004,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+73,70600,2405563,LEON,TALLAHASSEE,0.061,0.008,0.069,01012009,0.0492,0.0252,0.1434,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,0,0,LEVY,LEVY Unincorporated Area,0.0184,0.005,0.0234,01012004,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,8700,2405325,LEVY,BRONSON,0.025,0.005,0.03,10012002,0.0492,0.0252,0.1044,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,11225,2404014,LEVY,CEDAR KEY,0.021,0.005,0.026,10012002,0.0492,0.0252,0.1004,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,11925,2404047,LEVY,CHIEFLAND,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,21850,2403596,LEVY,FANNING SPRINGS,0.0562,0.005,0.0612,10012002,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,33800,2405888,LEVY,INGLIS,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,53500,2407059,LEVY,OTTER CREEK,0.007,0.005,0.012,10012002,0.0492,0.0252,0.0864,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,77825,2405752,LEVY,WILLISTON,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+75,78925,2406923,LEVY,YANKEETOWN,0.0572,0.005,0.0622,10012002,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+77,0,0,LIBERTY,LIBERTY Unincorporated Area,0.006,0.008,0.014,1012021,0.0492,0.0252,0.0884,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+77,8600,2403928,LIBERTY,BRISTOL,0.0522,0.008,0.0602,1012021,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+79,0,0,MADISON,MADISON Unincorporated Area,0.0184,0.008,0.0264,01012007,0.0492,0.0252,0.1008,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+79,27575,2406616,MADISON,GREENVILLE,0.0462,0.008,0.0542,01012007,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+79,39850,2405998,MADISON,LEE,0.0522,0.008,0.0602,01012007,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+79,42425,2404993,MADISON,MADISON,0.0522,0.008,0.0602,01012007,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,0,0,MANATEE,MANATEE Unincorporated Area,0.0184,0.006,0.0244,1012017,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,1475,2403100,MANATEE,ANNA MARIA,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,7975,2403908,MANATEE,BRADENTON BEACH,0.0572,0.006,0.0632,1012017,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,7950,2403907,MANATEE,BRADENTON,0.0572,0.006,0.0632,1012017,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,32150,2404720,MANATEE,HOLMES BEACH,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,41150,2406041,MANATEE,LONGBOAT KEY,0.0522,0.006,0.0582,1012017,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+81,54250,2404467,MANATEE,PALMETTO,0.0542,0.006,0.0602,1012017,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,0,0,MARION,MARION Unincorporated Area,0.01735,0.005,0.02235,1012017,0.0492,0.0252,0.09675,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,5375,2403844,MARION,BELLEVIEW,0.0512,0.005,0.0562,1012017,0.0492,0.0252,0.1306,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,18675,2403519,MARION,DUNNELLON,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,42150,2406132,MARION,MCINTOSH,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,50750,2404415,MARION,OCALA,0.0522,0.005,0.0572,1012017,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+83,59675,2407188,MARION,REDDICK,0.013,0.005,0.018,1012017,0.0492,0.0252,0.0924,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+85,0,0,MARTIN,MARTIN Unincorporated Area,0.0184,0,0.0184,01012026,0.0492,0.0252,0.0928,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+0,0,0,MARTIN,INDIANTOWN,0.0522,0,0.0522,01012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+85,35925,2405929,MARTIN,JUPITER ISLAND,0.0522,0,0.0522,01012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+85,50900,2407031,MARTIN,OCEAN BREEZE,0.022,0,0.022,01012026,0.0492,0.0252,0.0964,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+85,65225,2407316,MARTIN,SEWALLS POINT,0.0312,0,0.0312,01012026,0.0492,0.0252,0.1056,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+85,68875,2405535,MARTIN,STUART,0.0522,0,0.0522,01012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,0,0,MIAMI-DADE,MIAMI-DADE Unincorporated Area,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,2681,2403141,MIAMI-DADE,AVENTURA,0.052,0.005,0.057,01012003,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,3275,2407413,MIAMI-DADE,BAL HARBOUR VILLAGE,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,3975,2405217,MIAMI-DADE,BAY HARBOR ISLANDS,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,6600,2407420,MIAMI-DADE,BISCAYNE PARK,0.0522,0.005,0.0572,01012009,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,14250,2404126,MIAMI-DADE,CORAL GABLES,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,15968,2406348,MIAMI-DADE,CUTLER BAY,0.0522,0.005,0.0572,01012007,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,17935,2404236,MIAMI-DADE,DORAL,0.0522,0.005,0.0572,01012004,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,20650,2407449,MIAMI-DADE,EL PORTAL,0.056,0.005,0.061,01012003,0.0492,0.0252,0.1354,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,22975,2403622,MIAMI-DADE,FLORIDA CITY,0.0542,0.005,0.0592,01012003,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,26250,2406583,MIAMI-DADE,GOLDEN BEACH,0.0212,0.005,0.0262,01012003,0.0492,0.0252,0.1006,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,30000,2404689,MIAMI-DADE,HIALEAH,0.0587,0.005,0.0637,01012009,0.0492,0.0252,0.1381,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,30025,2404690,MIAMI-DADE,HIALEAH GARDENS,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,32275,2404723,MIAMI-DADE,HOMESTEAD,0.0542,0.005,0.0592,01012003,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,33425,2407480,MIAMI-DADE,INDIAN CREEK VILLAGE,0.007,0.005,0.012,01012003,0.0492,0.0252,0.0864,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,36300,2407484,MIAMI-DADE,KEY BISCAYNE,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,43900,2406140,MIAMI-DADE,MEDLEY,0.0622,0.005,0.0672,01012003,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45000,2404247,MIAMI-DADE,MIAMI,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45025,2404248,MIAMI-DADE,MIAMI BEACH,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45060,2404249,MIAMI-DADE,MIAMI GARDENS,0.0522,0.005,0.0572,01012004,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45100,2406152,MIAMI-DADE,MIAMI LAKES,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45175,2407502,MIAMI-DADE,MIAMI SHORES VILLAGE,0.0572,0.005,0.0622,01012003,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,45200,2404250,MIAMI-DADE,MIAMI SPRINGS,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,49225,2404390,MIAMI-DADE,NORTH BAY VILLAGE,0.049,0.005,0.054,01012003,0.0492,0.0252,0.1284,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,49450,2404394,MIAMI-DADE,NORTH MIAMI,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,49475,2404395,MIAMI-DADE,NORTH MIAMI BEACH,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,51650,2404434,MIAMI-DADE,OPA-LOCKA,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,54275,2407519,MIAMI-DADE,PALMETTO BAY,0.0522,0.005,0.0572,01012004,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,56625,2407522,MIAMI-DADE,PINECREST,0.0552,0.005,0.0602,01012003,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,67550,2405491,MIAMI-DADE,SOUTH MIAMI,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,69555,2405548,MIAMI-DADE,SUNNY ISLES BEACH,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,70075,2406695,MIAMI-DADE,SURFSIDE,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,70345,2405554,MIAMI-DADE,SWEETWATER,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,74575,2407565,MIAMI-DADE,VIRGINIA GARDENS,0.0522,0.005,0.0572,01012003,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+86,76525,2405711,MIAMI-DADE,WEST MIAMI,0.0522,0.005,0.0572,01012012,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,0,0,MONROE,MONROE Unincorporated Area,0.0164,0.009,0.0254,01012005,0.0492,0.0252,0.0998,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,34132,2407481,MONROE,ISLAMORADA,0.0522,0.009,0.0612,01012005,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,36325,2404825,MONROE,KEY COLONY BEACH,0.051,0.009,0.06,01012005,0.0492,0.0252,0.1344,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,36550,2404826,MONROE,KEY WEST,0.0522,0.009,0.0612,01012009,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,39725,2404899,MONROE,LAYTON,0,0.009,0.009,01012005,0.0492,0.0252,0.0834,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+87,43000,2405014,MONROE,MARATHON,0.0522,0.009,0.0612,01012005,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+89,0,0,NASSAU,NASSAU Unincorporated Area,0.0184,0.006,0.0244,10012002,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+89,9700,2405365,NASSAU,CALLAHAN,0.045,0.006,0.051,10012002,0.0492,0.0252,0.1254,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+89,22175,2403607,NASSAU,FERNANDINA BEACH,0.0512,0.006,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+89,30750,2405837,NASSAU,HILLIARD,0.0522,0.006,0.0582,01012006,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,0,0,OKALOOSA,OKALOOSA Unincorporated Area,0.023,0.006,0.029,01012021,0.0492,0.0252,0.1034,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,12325,2406270,OKALOOSA,CINCO BAYOU,0.0512,0.006,0.0572,01012021,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,15475,2404153,OKALOOSA,CRESTVIEW,0.0522,0.006,0.0582,01012021,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,17325,2404223,OKALOOSA,DESTIN,0.0522,0.006,0.0582,01012021,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,24475,2403650,OKALOOSA,FORT WALTON BEACH,0.0562,0.006,0.0622,01012021,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,39650,2404890,OKALOOSA,LAUREL HILL,0.028,0.006,0.034,01012021,0.0492,0.0252,0.1084,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,43375,2405034,OKALOOSA,MARY ESTHER,0.0502,0.006,0.0562,01012021,0.0492,0.0252,0.1306,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,48750,2404378,OKALOOSA,NICEVILLE,0.055,0.006,0.061,01012021,0.0492,0.0252,0.1354,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,65425,2407318,OKALOOSA,SHALIMAR,0.05,0.006,0.056,01012021,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+91,73675,2405636,OKALOOSA,VALPARAISO,0.0522,0.006,0.0582,01012021,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+93,0,0,OKEECHOBEE,OKEECHOBEE Unincorporated Area,0.008,0.006,0.014,10012002,0.0492,0.0252,0.0884,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+93,51200,2404424,OKEECHOBEE,OKEECHOBEE,0.051,0.006,0.057,10012002,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,0,0,ORANGE,ORANGE Unincorporated Area,0.0498,0.003,0.0528,01012003,0.0492,0.0252,0.1272,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,1700,2403103,ORANGE,APOPKA,0.0612,0.003,0.0642,01012003,0.0492,0.0252,0.1386,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,4150,2403824,ORANGE,BAY LAKE,0,0.003,0.003,01012003,0.0492,0.0252,0.0774,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,5300,2403838,ORANGE,BELLE ISLE,0.0522,0.003,0.0552,01012004,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,19650,2406418,ORANGE,EATONVILLE,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,19900,2403543,ORANGE,EDGEWOOD,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,37625,2404857,ORANGE,LAKE BUENA VISTA,0,0.003,0.003,01012003,0.0492,0.0252,0.0774,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,42575,2405000,ORANGE,MAITLAND,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,50525,2404412,ORANGE,OAKLAND,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,51075,2404418,ORANGE,OCOEE,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,53000,2404443,ORANGE,ORLANDO,0.0522,0.003,0.0552,01012005,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,78050,2406897,ORANGE,WINDERMERE,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,78250,2405772,ORANGE,WINTER GARDEN,0.0522,0.003,0.0552,01012003,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+95,78300,2405774,ORANGE,WINTER PARK,0.0572,0.003,0.0602,01012003,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+97,0,0,OSCEOLA,OSCEOLA Unincorporated Area,0.0522,0.008,0.0602,1012017,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+97,36950,2404839,OSCEOLA,KISSIMMEE,0.0522,0.008,0.0602,1012017,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+97,62625,2405392,OSCEOLA,ST CLOUD,0.051,0.008,0.059,1012017,0.0492,0.0252,0.1334,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,0,0,PALM BEACH,PALM BEACH Unincorporated Area,0.0572,0,0.0572,1012026,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,2500,2403128,PALM BEACH,ATLANTIS,0.051,0,0.051,1012026,0.0492,0.0252,0.1254,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,5200,2403837,PALM BEACH,BELLE GLADE,0.0512,0,0.0512,1012026,0.0492,0.0252,0.1256,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,7300,2403887,PALM BEACH,BOCA RATON,0.0542,0,0.0542,1012026,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,7875,2403906,PALM BEACH,BOYNTON BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,8575,2405323,PALM BEACH,BRINY BREEZES,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,13050,2406282,PALM BEACH,CLOUD LAKE,0.0232,0,0.0232,1012026,0.0492,0.0252,0.0976,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,17100,2404212,PALM BEACH,DELRAY BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,26050,2406576,PALM BEACH,GLEN RIDGE,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,26550,2407467,PALM BEACH,GOLF,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,27322,2403738,PALM BEACH,GREENACRES,0.0644,0,0.0644,1012026,0.0492,0.0252,0.1388,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,28275,2406627,PALM BEACH,GULF STREAM,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,29200,2405804,PALM BEACH,HAVERHILL,0.026,0,0.026,1012026,0.0492,0.0252,0.1004,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,30200,2405831,PALM BEACH,HIGHLAND BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,33150,2405878,PALM BEACH,HYPOLUXO,0.0592,0,0.0592,1012026,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,35850,2405926,PALM BEACH,JUNO BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,35875,2405927,PALM BEACH,JUPITER,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,35900,2405928,PALM BEACH,JUPITER INLET COLONY,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,37800,2405971,PALM BEACH,LAKE CLARKE SHORES,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,38600,2405974,PALM BEACH,LAKE PARK,0.0532,0,0.0532,1012026,0.0492,0.0252,0.1276,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,39075,2404870,PALM BEACH,LAKE WORTH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,39375,2405987,PALM BEACH,LANTANA,0.0542,0,0.0542,1012026,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,41577,2406054,PALM BEACH,LOXAHATCHEE GROVES,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,42700,2406086,PALM BEACH,MANALAPAN,0.016,0,0.016,1012026,0.0492,0.0252,0.0904,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,42900,2406088,PALM BEACH,MANGONIA PARK,0.0562,0,0.0562,1012026,0.0492,0.0252,0.1306,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,49600,2407513,PALM BEACH,NORTH PALM BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,50950,2407033,PALM BEACH,OCEAN RIDGE,0.02,0,0.02,1012026,0.0492,0.0252,0.0944,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,53800,2404459,PALM BEACH,PAHOKEE,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,54025,2407067,PALM BEACH,PALM BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,54075,2404464,PALM BEACH,PALM BEACH GARDENS,0.035,0,0.035,1012026,0.0492,0.0252,0.1094,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,54150,2407068,PALM BEACH,PALM BEACH SHORES,0.0552,0,0.0552,1012026,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,54450,2407517,PALM BEACH,PALM SPRINGS,0.0532,0,0.0532,1012026,0.0492,0.0252,0.1276,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,60975,2404626,PALM BEACH,RIVIERA BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,62100,2407540,PALM BEACH,ROYAL PALM BEACH,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,67175,2405487,PALM BEACH,SOUTH BAY,0.051,0,0.051,1012026,0.0492,0.0252,0.1254,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,67650,2407372,PALM BEACH,SOUTH PALM BEACH,0.056,0,0.056,1012026,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,71525,2407560,PALM BEACH,TEQUESTA,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,75812,2407568,PALM BEACH,WELLINGTON,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,76600,2405713,PALM BEACH,WEST PALM BEACH,0.0542,0,0.0542,1012026,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+99,0,0,PALM BEACH,WESTLAKE,0.0522,0,0.0522,1012026,0.0492,0.0252,0.1266,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,0,0,PASCO,PASCO Unincorporated Area,0.0184,0.006,0.0244,01012005,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,16125,2404174,PASCO,DADE CITY,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,48500,2404365,PASCO,NEW PORT RICHEY,0.0562,0.006,0.0622,01012005,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,58600,2404556,PASCO,PORT RICHEY,0.051,0.006,0.057,01012005,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,63375,2405413,PASCO,SAN ANTONIO,0.008,0.006,0.014,01012005,0.0492,0.0252,0.0884,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,62775,2407271,PASCO,ST LEO,0.0522,0.006,0.0582,01012007,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+101,79225,2405076,PASCO,ZEPHYRHILLS,0.0552,0.006,0.0612,01012005,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,0,0,PINELLAS,PINELLAS Unincorporated Area,0.0522,0.006,0.0582,01012003,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,5075,2405234,PINELLAS,BELLEAIR,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,5100,2403840,PINELLAS,BELLEAIR BEACH,0.06,0.006,0.066,10012002,0.0492,0.0252,0.1404,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,5125,2403841,PINELLAS,BELLEAIR BLUFFS,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,5150,2405235,PINELLAS,BELLEAIR SHORE,0.024,0.006,0.03,10012002,0.0492,0.0252,0.1044,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,12875,2404067,PINELLAS,CLEARWATER,0.0512,0.006,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,18575,2403516,PINELLAS,DUNEDIN,0.0532,0.006,0.0592,10012002,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,28175,2403772,PINELLAS,GULFPORT,0.0612,0.006,0.0672,10012002,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,33625,2404758,PINELLAS,INDIAN ROCKS BEACH,0.023,0.006,0.029,10012002,0.0492,0.0252,0.1034,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,33675,2405886,PINELLAS,INDIAN SHORES,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,36175,2405937,PINELLAS,KENNETH CITY,0.051,0.006,0.057,01012003,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,39425,2404885,PINELLAS,LARGO,0.0562,0.006,0.0622,10012002,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,42400,2404988,PINELLAS,MADEIRA BEACH,0.0572,0.006,0.0632,10012002,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,49725,2407007,PINELLAS,NORTH REDINGTON BEACH,0.0512,0.006,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,51350,2404428,PINELLAS,OLDSMAR,0.0582,0.006,0.0642,10012002,0.0492,0.0252,0.1386,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,56975,2404523,PINELLAS,PINELLAS PARK,0.054,0.006,0.06,10012002,0.0492,0.0252,0.1344,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,59725,2407189,PINELLAS,REDINGTON BEACH,0.054,0.006,0.06,10012002,0.0492,0.0252,0.1344,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,59750,2407190,PINELLAS,REDINGTON SHORES,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,62425,2405388,PINELLAS,SAFETY HARBOR,0.0652,0.006,0.0712,10012002,0.0492,0.0252,0.1456,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,64975,2405442,PINELLAS,SEMINOLE,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,67675,2405493,PINELLAS,SOUTH PASADENA,0.0572,0.006,0.0632,10012002,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,63000,2405401,PINELLAS,ST PETERSBURG,0.0562,0.006,0.0622,10012002,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,62885,2405400,PINELLAS,ST PETE BEACH,0.057,0.006,0.063,10012002,0.0492,0.0252,0.1374,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,71150,2405569,PINELLAS,TARPON SPRINGS,0.0572,0.006,0.0632,10012002,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+103,72325,2405600,PINELLAS,TREASURE ISLAND,0.0522,0.006,0.0582,01012009,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,0,0,POLK,POLK Unincorporated Area,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,2550,2403135,POLK,AUBURNDALE,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,3675,2403163,POLK,BARTOW,0.0612,0.006,0.0672,01012005,0.0492,0.0252,0.1416,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,16450,2404190,POLK,DAVENPORT,0.0352,0.006,0.0412,01012005,0.0492,0.0252,0.1156,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,18550,2406406,POLK,DUNDEE,0.0572,0.006,0.0632,01012005,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,18875,2403526,POLK,EAGLE LAKE,0.0542,0.006,0.0602,01012005,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,24100,2403641,POLK,FORT MEADE,0.0532,0.006,0.0592,01012005,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,24900,2403667,POLK,FROSTPROOF,0.0532,0.006,0.0592,01012005,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,28400,2403781,POLK,HAINES CITY,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,30325,2407476,POLK,HIGHLAND PARK,0,0.006,0.006,01012005,0.0492,0.0252,0.0804,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,30700,2405836,POLK,HILLCREST HEIGHTS,0.011,0.006,0.017,01012005,0.0492,0.0252,0.0914,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,37525,2404856,POLK,LAKE ALFRED,0.0522,0.006,0.0582,01012011,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,37975,2405972,POLK,LAKE HAMILTON,0.0372,0.006,0.0432,01012005,0.0492,0.0252,0.1176,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,38950,2404869,POLK,LAKE WALES,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,38250,2404873,POLK,LAKELAND,0.0643,0.006,0.0703,01012005,0.0492,0.0252,0.1447,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,47200,2404336,POLK,MULBERRY,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,57950,2407139,POLK,POLK CITY,0.0522,0.006,0.0582,01012005,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+105,78275,2405773,POLK,WINTER HAVEN,0.0632,0.006,0.0692,01012005,0.0492,0.0252,0.1436,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,0,0,PUTNAM,PUTNAM Unincorporated Area,0.0184,0.006,0.0244,01012003,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,15375,2404150,PUTNAM,CRESCENT CITY,0.051,0.006,0.057,01012003,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,33900,2405889,PUTNAM,INTERLACHEN,0.0522,0.006,0.0582,01012003,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,53875,2404461,PUTNAM,PALATKA,0.0522,0.006,0.0582,01012003,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,58025,2407145,PUTNAM,POMONA PARK,0.0522,0.006,0.0582,01012003,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+107,75750,2406853,PUTNAM,WELAKA,0.0522,0.006,0.0582,01012004,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+109,0,0,ST JOHNS,ST JOHNS Unincorporated Area,0.0184,0.003,0.0214,01012016,0.0492,0.0252,0.0958,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+109,43250,2406098,ST JOHNS,MARINELAND,0.004,0.003,0.007,01012016,0.0492,0.0252,0.0814,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+109,62500,2405389,ST JOHNS,ST AUGUSTINE,0.0522,0.003,0.0552,01012016,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+109,62525,2405390,ST JOHNS,ST AUGUSTINE BEACH,0.0522,0.003,0.0552,01012016,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+111,0,0,ST LUCIE,ST LUCIE Unincorporated Area,0.0184,0.006,0.0244,01012019,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+111,24300,2403646,ST LUCIE,FORT PIERCE,0.0522,0.006,0.0582,01012019,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+111,58715,2404558,ST LUCIE,PORT ST LUCIE,0.0522,0.006,0.0582,01012019,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+111,62800,2015547,ST LUCIE,ST LUCIE VILLAGE,0.016,0.006,0.022,01012019,0.0492,0.0252,0.0964,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+113,0,0,SANTA ROSA,SANTA ROSA Unincorporated Area,0.0158,0.006,0.0218,1012017,0.0492,0.0252,0.0962,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+113,28000,2403769,SANTA ROSA,GULF BREEZE,0.0522,0.006,0.0582,1012020,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+113,35425,2405907,SANTA ROSA,JAY,0.051,0.006,0.057,1012022,0.0492,0.0252,0.1314,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+113,45750,2404270,SANTA ROSA,MILTON,0.0582,0.006,0.0642,1012017,0.0492,0.0252,0.1386,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+115,0,0,SARASOTA,SARASOTA Unincorporated Area,0.0482,0.006,0.0542,10012002,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+115,41150,2406041,SARASOTA,LONGBOAT KEY,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+115,49675,2404398,SARASOTA,NORTH PORT,0.0572,0.006,0.0632,10012002,0.0492,0.0252,0.1376,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+115,64175,2405423,SARASOTA,SARASOTA,0.0532,0.006,0.0592,10012002,0.0492,0.0252,0.1336,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+115,73900,2405640,SARASOTA,VENICE,0.0522,0.006,0.0582,10012002,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,0,0,SEMINOLE,SEMINOLE Unincorporated Area,0.0512,0.006,0.0572,01012015,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,950,2403089,SEMINOLE,ALTAMONTE SPRINGS,0.0594,0.006,0.0654,01012015,0.0492,0.0252,0.1398,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,11050,2404005,SEMINOLE,CASSELBERRY,0.0542,0.006,0.0602,01012015,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,38425,2404865,SEMINOLE,LAKE MARY,0.0522,0.006,0.0582,01012015,0.0492,0.0252,0.1326,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,41250,2404953,SEMINOLE,LONGWOOD,0.0552,0.006,0.0612,01012015,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,53575,2404447,SEMINOLE,OVIEDO,0.0556,0.006,0.0616,01012015,0.0492,0.0252,0.136,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,63650,2405418,SEMINOLE,SANFORD,0.07,0.006,0.076,01012015,0.0492,0.0252,0.1504,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+117,78325,2405775,SEMINOLE,WINTER SPRINGS,0.0592,0.006,0.0652,01012015,0.0492,0.0252,0.1396,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,0,0,SUMTER,SUMTER Unincorporated Area,0.0184,0.005,0.0234,10012002,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,9625,2403958,SUMTER,BUSHNELL,0.0512,0.005,0.0562,10012002,0.0492,0.0252,0.1306,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,11325,2404019,SUMTER,CENTER HILL,0.0522,0.005,0.0572,01012004,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,13400,2404096,SUMTER,COLEMAN,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,75600,2405700,SUMTER,WEBSTER,0.0522,0.005,0.0572,01012009,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+119,77675,2405745,SUMTER,WILDWOOD,0.0522,0.005,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+121,0,0,SUWANNEE,SUWANNEE Unincorporated Area,0.0184,0.006,0.0244,01012007,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+121,8175,2405314,SUWANNEE,BRANFORD,0.046,0.006,0.052,10012002,0.0492,0.0252,0.1264,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+121,40875,2404940,SUWANNEE,LIVE OAK,0.056,0.006,0.062,10012002,0.0492,0.0252,0.1364,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+123,0,0,TAYLOR,TAYLOR Unincorporated Area,0.0184,0.006,0.0244,10012002,0.0492,0.0252,0.0988,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+123,56150,2404505,TAYLOR,PERRY,0.0562,0.006,0.0622,10012002,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+125,0,0,UNION,UNION Unincorporated Area,0.0184,0.005,0.0234,01012008,0.0492,0.0252,0.0978,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+125,37650,2404858,UNION,LAKE BUTLER,0.051,0.005,0.056,01012005,0.0492,0.0252,0.1304,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+125,59400,2407170,UNION,RAIFORD,0.0522,0.005,0.0572,01012013,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+125,78775,2406919,UNION,WORTHINGTON SPRINGS,0.05,0.005,0.055,01012005,0.0492,0.0252,0.1294,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,0,0,VOLUSIA,VOLUSIA Unincorporated Area,0,0.003,0.003,01012024,0.0492,0.0252,0.0774,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,16525,2404197,VOLUSIA,DAYTONA BEACH,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,16550,2404198,VOLUSIA,DAYTONA BEACH SHORES,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,16675,2404199,VOLUSIA,DEBARY,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,16875,2404201,VOLUSIA,DELAND,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,17200,2404213,VOLUSIA,DELTONA,0.0622,0.003,0.0652,10012002,0.0492,0.0252,0.1396,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,19825,2403541,VOLUSIA,EDGEWATER,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,22550,2403613,VOLUSIA,FLAGLER BEACH,0.051,0.003,0.054,10012002,0.0492,0.0252,0.1284,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,31350,2404715,VOLUSIA,HOLLY HILL,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,38025,2404864,VOLUSIA,LAKE HELEN,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,48625,2404367,VOLUSIA,NEW SMYRNA BEACH,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,50450,2404408,VOLUSIA,OAK HILL,0.0522,0.003,0.0552,01012010,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,51825,2404440,VOLUSIA,ORANGE CITY,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,53150,2404445,VOLUSIA,ORMOND BEACH,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,56425,2407108,VOLUSIA,PIERSON,0.051,0.003,0.054,10012002,0.0492,0.0252,0.1284,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,58200,2407147,VOLUSIA,PONCE INLET,0.0542,0.003,0.0572,10012002,0.0492,0.0252,0.1316,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,58575,2404555,VOLUSIA,PORT ORANGE,0.0522,0.003,0.0552,10012002,0.0492,0.0252,0.1296,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+127,67325,2405489,VOLUSIA,SOUTH DAYTONA,0.0572,0.003,0.0602,10012002,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+129,0,0,WAKULLA,WAKULLA Unincorporated Area,0.0522,0.009,0.0612,01012023,0.0492,0.0252,0.1356,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+129,66925,2405485,WAKULLA,SOPCHOPPY,0.012,0.009,0.021,01012023,0.0492,0.0252,0.0954,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+129,62825,2405396,WAKULLA,ST MARKS,0.051,0.009,0.06,01012023,0.0492,0.0252,0.1344,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+131,0,0,WALTON,WALTON Unincorporated Area,0.007,0.006,0.013,01012016,0.0492,0.0252,0.0874,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+131,16800,2404200,WALTON,DEFUNIAK SPRINGS,0.0482,0.006,0.0542,01012016,0.0492,0.0252,0.1286,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+131,24825,2403663,WALTON,FREEPORT,0.013,0.006,0.019,01012016,0.0492,0.0252,0.0934,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+131,55475,2407083,WALTON,PAXTON,0.026,0.006,0.032,01012016,0.0492,0.0252,0.1064,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,0,0,WASHINGTON,WASHINGTON Unincorporated Area,0.0184,0.008,0.0264,01012019,0.0492,0.0252,0.1008,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,10975,2406231,WASHINGTON,CARYVILLE,0.0522,0.008,0.0602,01012019,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,11975,2404049,WASHINGTON,CHIPLEY,0.0542,0.008,0.0622,01012019,0.0492,0.0252,0.1366,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,19725,2406419,WASHINGTON,EBRO,0.006,0.008,0.014,01012019,0.0492,0.0252,0.0884,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,74125,2405642,WASHINGTON,VERNON,0.054,0.008,0.062,01012019,0.0492,0.0252,0.1364,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx
+133,75450,2406841,WASHINGTON,WAUSAU,0.0522,0.008,0.0602,01012019,0.0492,0.0252,0.1346,https://floridarevenue.com/taxes/Documents/cst_rate_table.xlsx

@@ -21,7 +21,14 @@ export interface SyncStatus {
   lastSuccessAt: string | null;
   years: { taxYear: number; version: string; updatedAt: string }[];
   /** Cost-of-living data in store: the month its prices are from, and when it was stored. */
-  costOfLiving: { priceMonth: string; version: string; updatedAt: string } | null;
+  costOfLiving: {
+    priceMonth: string;
+    version: string;
+    updatedAt: string;
+    /** Full hashes, used to version the ZIP map's downloads. */
+    zipsSha: string;
+    shapesSha: string | null;
+  } | null;
 }
 
 /**
@@ -84,6 +91,20 @@ async function pullCostOfLiving(entry: Manifest["costOfLiving"]): Promise<ColDow
   };
 }
 
+/** Downloads the ZIP map outlines when their hash differs from what is stored. */
+async function pullShapes(entry: Manifest["costOfLiving"]): Promise<{ sha: string; data: string } | null> {
+  if (!entry?.shapesFile || !entry.shapesSha256) return null;
+  const stored = db().prepare("SELECT sha256 FROM map_shapes WHERE id = 1").get() as { sha256: string } | undefined;
+  if (stored?.sha256 === entry.shapesSha256) return null;
+  const text = await readSource(entry.shapesFile);
+  if (sha256(text) !== entry.shapesSha256) throw new Error(`${entry.shapesFile} does not match the hash in the manifest`);
+  const parsed = JSON.parse(text) as { type?: string; objects?: Record<string, unknown> };
+  if (parsed.type !== "Topology" || !parsed.objects?.zips || !parsed.objects?.states) {
+    throw new Error(`${entry.shapesFile} is not the expected TopoJSON`);
+  }
+  return { sha: entry.shapesSha256, data: text };
+}
+
 async function pull(): Promise<{ years: number[]; costOfLiving: boolean }> {
   const manifest = Manifest.parse(JSON.parse(await readSource("manifest.json")));
   const stored = new Map(
@@ -114,17 +135,26 @@ async function pull(): Promise<{ years: number[]; costOfLiving: boolean }> {
     });
   }
 
-  // A problem with the cost-of-living files must not hold back tax data, so it
-  // is reported after the tax years are stored.
+  // A problem with the cost-of-living files or the map outlines must not hold
+  // back tax data or each other, so each is tried on its own and reported after
+  // whatever did download is stored.
+  const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
   let col: ColDownload | null = null;
+  let shapes: { sha: string; data: string } | null = null;
   let colError: string | null = null;
+  let shapesError: string | null = null;
   try {
     col = await pullCostOfLiving(manifest.costOfLiving);
   } catch (e) {
-    colError = e instanceof Error ? e.message : String(e);
+    colError = message(e);
+  }
+  try {
+    shapes = await pullShapes(manifest.costOfLiving);
+  } catch (e) {
+    shapesError = message(e);
   }
 
-  if (changed.length > 0 || col) {
+  if (changed.length > 0 || col || shapes) {
     const database = db();
     const upsert = database.prepare(
       `INSERT INTO tax_bundle (tax_year, schema_version, sha256, data, source, updated_at)
@@ -153,17 +183,32 @@ async function pull(): Promise<{ years: number[]; costOfLiving: boolean }> {
         const insert = database.prepare("INSERT INTO col_zip (zip, data) VALUES (?, ?)");
         for (const [zip, row] of col.zips) insert.run(zip, row);
       }
+      if (shapes) {
+        database
+          .prepare(
+            `INSERT INTO map_shapes (id, sha256, data, updated_at) VALUES (1, ?, ?, ?)
+             ON CONFLICT (id) DO UPDATE SET sha256 = excluded.sha256, data = excluded.data, updated_at = excluded.updated_at`,
+          )
+          .run(shapes.sha, shapes.data, now);
+      }
       database.exec("COMMIT");
     } catch (error) {
       database.exec("ROLLBACK");
       throw error;
     }
   }
-  if (colError) {
-    const stored = changed.length > 0 ? ` (tax data for ${changed.map((c) => c.taxYear).join(", ")} was updated)` : "";
-    throw new Error(`Cost-of-living data did not sync${stored}: ${colError}`);
+  if (colError || shapesError) {
+    const done: string[] = [];
+    if (changed.length > 0) done.push(`tax data for ${changed.map((c) => c.taxYear).join(", ")}`);
+    if (col) done.push("cost-of-living data");
+    if (shapes) done.push("ZIP map outlines");
+    const failed: string[] = [];
+    if (colError) failed.push(`Cost-of-living data did not sync: ${colError}`);
+    if (shapesError) failed.push(`ZIP map outlines did not sync: ${shapesError}`);
+    const stored = done.length > 0 ? ` (${done.join(" and ")} ${done.length > 1 ? "were" : "was"} updated)` : "";
+    throw new Error(`${failed.join(". ")}${stored}`);
   }
-  return { years: changed.map((c) => c.taxYear), costOfLiving: col !== null };
+  return { years: changed.map((c) => c.taxYear), costOfLiving: col !== null || shapes !== null };
 }
 
 async function runSync(trigger: "startup" | "manual"): Promise<SyncStatus> {
@@ -229,11 +274,15 @@ export function getSyncStatus(): SyncStatus {
     .prepare("SELECT tax_year, sha256, updated_at FROM tax_bundle ORDER BY tax_year DESC")
     .all() as { tax_year: number; sha256: string; updated_at: string }[];
   const colRow = database
-    .prepare("SELECT sha256, updated_at, data FROM col_bundle WHERE id = 1")
-    .get() as { sha256: string; updated_at: string; data: string } | undefined;
+    .prepare("SELECT sha256, zips_sha256, updated_at, data FROM col_bundle WHERE id = 1")
+    .get() as { sha256: string; zips_sha256: string; updated_at: string; data: string } | undefined;
+  const shapesRow = database.prepare("SELECT sha256 FROM map_shapes WHERE id = 1").get() as
+    | { sha256: string }
+    | undefined;
   const col = colRow
     ? {
         sha256: colRow.sha256,
+        zipsSha: colRow.zips_sha256,
         updated_at: colRow.updated_at,
         priceMonth: (JSON.parse(colRow.data) as { priceMonth?: string }).priceMonth ?? "",
       }
@@ -258,7 +307,13 @@ export function getSyncStatus(): SyncStatus {
       updatedAt: y.updated_at,
     })),
     costOfLiving: col
-      ? { priceMonth: col.priceMonth, version: col.sha256.slice(0, 8), updatedAt: col.updated_at }
+      ? {
+          priceMonth: col.priceMonth,
+          version: col.sha256.slice(0, 8),
+          updatedAt: col.updated_at,
+          zipsSha: col.zipsSha,
+          shapesSha: shapesRow?.sha256 ?? null,
+        }
       : null,
   };
 }
@@ -299,4 +354,61 @@ export function getBundle(taxYear?: number): Bundle | null {
   // Treat it as missing so the page asks for a sync rather than failing.
   const parsed = Bundle.safeParse(JSON.parse(row.data));
   return parsed.success ? parsed.data : null;
+}
+
+/** The ZIP map outlines as stored (TopoJSON text) with their hash, or null before the first sync. */
+export function getMapShapes(): { sha256: string; data: string } | null {
+  const row = db().prepare("SELECT sha256, data FROM map_shapes WHERE id = 1").get() as
+    | { sha256: string; data: string }
+    | undefined;
+  return row ?? null;
+}
+
+const mapZipsHolder = globalThis as unknown as { mapZips?: { sha: string; body: string } };
+
+/**
+ * Every ZIP code with an outline on the map, as columns the browser can price in one pass:
+ * { sha, zips, state, name, priceArea, rents (5 per ZIP), general, grocery, localTaxes, population }.
+ * Built from the stored ZIP table once per version of it.
+ */
+export function getMapZips(): { sha: string; body: string } | null {
+  const bundle = db().prepare("SELECT zips_sha256 FROM col_bundle WHERE id = 1").get() as
+    | { zips_sha256: string }
+    | undefined;
+  if (!bundle) return null;
+  if (mapZipsHolder.mapZips?.sha === bundle.zips_sha256) return mapZipsHolder.mapZips;
+  const rows = db().prepare("SELECT zip, data FROM col_zip ORDER BY zip").all() as { zip: string; data: string }[];
+  const columns = {
+    zips: [] as string[],
+    state: [] as string[],
+    name: [] as string[],
+    priceArea: [] as string[],
+    rents: [] as number[],
+    general: [] as number[],
+    grocery: [] as number[],
+    localTaxes: [] as string[][],
+    population: [] as number[],
+    propertyTaxRate: [] as number[],
+    homeValue: [] as number[],
+    homeValueCapped: [] as number[],
+  };
+  for (const { zip, data } of rows) {
+    const parsed = ZipRow.safeParse(JSON.parse(data));
+    if (!parsed.success) continue;
+    const p = zipPlace(zip, parsed.data);
+    columns.zips.push(zip);
+    columns.state.push(p.state);
+    columns.name.push(p.name);
+    columns.priceArea.push(p.priceArea);
+    columns.rents.push(...p.rents);
+    columns.general.push(p.sales.general);
+    columns.grocery.push(p.sales.grocery);
+    columns.localTaxes.push(p.localTaxes);
+    columns.population.push(p.population);
+    columns.propertyTaxRate.push(p.property.ratePct);
+    columns.homeValue.push(p.property.homeValue);
+    columns.homeValueCapped.push(p.property.capped ? 1 : 0);
+  }
+  mapZipsHolder.mapZips = { sha: bundle.zips_sha256, body: JSON.stringify({ sha: bundle.zips_sha256, ...columns }) };
+  return mapZipsHolder.mapZips;
 }

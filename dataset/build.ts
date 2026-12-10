@@ -9,8 +9,8 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { Bundle, Federal, Manifest, SCHEMA_VERSION, State } from "./schema.ts";
-import { CostOfLiving, ZipTable } from "./col/schema.ts";
+import { Bundle, Federal, LocalTax, Manifest, SCHEMA_VERSION, State } from "./schema.ts";
+import { CostOfLiving, ZipRow, ZipTable } from "./col/schema.ts";
 import type { Confidence } from "./schema.ts";
 
 const root = import.meta.dirname;
@@ -173,16 +173,57 @@ function loadCostOfLiving(taxStates: Set<string>) {
     "rent.values": data.rent.values,
     "rpp.values": data.rpp.values,
     "autoInsurance.values": data.autoInsurance.values,
+    "propertyTax.states": data.propertyTax.states,
   };
   for (const [path, record] of Object.entries(covered)) {
     const missing = [...taxStates].filter((s) => !(s in record));
     if (missing.length > 0) fail(colFile, `${path} is missing ${missing.join(", ")}`);
+  }
+  const width = ZipRow.def.items.length;
+  if (zips.columns.length !== width) {
+    fail(zipsFile, `columns lists ${zips.columns.length} names for ${width}-column rows`);
+  }
+  for (const st of [...Object.keys(data.propertyTax.resetOnSale), ...Object.keys(data.propertyTax.notes)]) {
+    if (!(st in data.states)) fail(colFile, `propertyTax names unknown state ${st}`);
   }
   const strays = Object.entries(zips.zips).filter(([, row]) => !(row[0] in data.states));
   if (strays.length > 0) {
     fail(zipsFile, `${strays.length} ZIP codes are in states with no data, e.g. ${strays[0][0]}`);
   }
   return { data, zips, groups };
+}
+
+/**
+ * Local income taxes from col/generated/localtax.json (built by col/localtax/build_localtax.py),
+ * checked against the ZIP table: every key a ZIP lists must exist, and every tax must cite a source.
+ */
+function loadLocalTaxes(zips: ZipTable | undefined): Bundle["localTaxes"] {
+  const file = join(root, "col", "generated", "localtax.json");
+  if (!existsSync(file)) return undefined;
+  const raw = JSON.parse(readFileSync(file, "utf8")) as {
+    effective: string;
+    sources: Record<string, { name: string; url: string }>;
+    notes: Record<string, string[]>;
+    jurisdictions: Record<string, unknown>;
+  };
+  const parsed = z
+    .record(z.string(), LocalTax)
+    .safeParse(raw.jurisdictions);
+  if (!parsed.success) {
+    fail(file, z.prettifyError(parsed.error));
+    return undefined;
+  }
+  for (const [key, tax] of Object.entries(parsed.data)) {
+    if (!(tax.source in raw.sources)) fail(file, `${key} cites unknown source "${tax.source}"`);
+  }
+  if (zips) {
+    const unknown = new Set<string>();
+    for (const row of Object.values(zips.zips)) {
+      for (const key of row[12]) if (!(key in parsed.data)) unknown.add(key);
+    }
+    if (unknown.size > 0) fail(file, `ZIP codes list unknown local taxes: ${[...unknown].slice(0, 5).join(", ")}`);
+  }
+  return { effective: raw.effective, sources: raw.sources, notes: raw.notes, values: parsed.data };
 }
 
 function buildAll() {
@@ -219,6 +260,11 @@ function buildAll() {
     }
   }
   const col = loadCostOfLiving(new Set(built.flatMap((b) => Object.keys(b.bundle.states))));
+  const local = loadLocalTaxes(col?.zips);
+  // Local income tax rates are for the latest tax year.
+  const latest = built.at(-1);
+  if (local && latest) latest.bundle.localTaxes = local;
+  const shapesFile = join(root, "col", "generated", "zip-shapes.json");
   exitIfErrors();
 
   mkdirSync(distDir, { recursive: true });
@@ -248,6 +294,12 @@ function buildAll() {
       zipsSha256: createHash("sha256").update(zipsContent).digest("hex"),
       priceMonth: col.data.priceMonth,
     };
+    if (existsSync(shapesFile)) {
+      const shapes = readFileSync(shapesFile, "utf8");
+      writeFileSync(join(distDir, "zip-shapes.json"), shapes);
+      manifest.costOfLiving.shapesFile = "zip-shapes.json";
+      manifest.costOfLiving.shapesSha256 = createHash("sha256").update(shapes).digest("hex");
+    }
     printGroups(
       `\nCost of living: ${Object.keys(col.data.states).length} states, ` +
         `${Object.keys(col.zips.zips).length} ZIP codes, prices as of ${col.data.priceMonth}`,
