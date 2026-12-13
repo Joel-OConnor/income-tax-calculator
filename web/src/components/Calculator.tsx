@@ -5,12 +5,14 @@ import {
   applyChange,
   calculate,
   estimateBudget,
+  household,
   livingByState,
   marginalRate,
   prepaidFrom,
   RENTING,
+  suggestedPremium,
 } from "@engine";
-import type { BudgetSettings, Bundle, CostOfLiving as Col, ZipPlace } from "@engine";
+import type { BudgetSettings, Bundle, CostOfLiving as Col, Profile, ZipPlace } from "@engine";
 import type { SavedState } from "@/lib/profile";
 import type { SyncStatus as Status } from "@/server/sync";
 import { CostOfLiving } from "./CostOfLiving";
@@ -26,7 +28,7 @@ import { TaxBreakdown } from "./TaxBreakdown";
 import { TaxCurve } from "./TaxCurve";
 import { ZipLiving } from "./ZipLiving";
 
-type PageState = SavedState & { budget: BudgetSettings };
+type PageState = SavedState & { budget: BudgetSettings; workZip: string | null };
 
 interface Props {
   initialBundle: Bundle;
@@ -38,27 +40,20 @@ interface Props {
 const LEVEL_LABEL = { basic: "Basic", moderate: "Moderate", comfortable: "Comfortable" } as const;
 const NO_LOCAL: string[] = [];
 
-export function Calculator({ initialBundle, initialStatus, initialState, initialCostOfLiving }: Props) {
-  const [bundle, setBundle] = useState(initialBundle);
-  const [status, setStatus] = useState(initialStatus);
-  const [col, setCol] = useState(initialCostOfLiving);
-  const [state, setState] = useState(initialState);
-  const { profile, change, pinnedStates, budget: budgetSettings } = state;
-
-  // Rent, prices, sales tax and local taxes for a ZIP code are looked up on the server, one ZIP at a time.
-  const zip = budgetSettings.zip;
+/** A ZIP code's rent, prices and local taxes, looked up on the server. */
+function useZipPlace(zip: string | null): [ZipPlace | null, ZipStatus] {
   const [place, setPlace] = useState<ZipPlace | null>(null);
-  const [zipStatus, setZipStatus] = useState<ZipStatus>(zip ? "loading" : "none");
+  const [status, setStatus] = useState<ZipStatus>(zip ? "loading" : "none");
   useEffect(() => {
     if (!zip) {
       setPlace(null);
-      setZipStatus("none");
+      setStatus("none");
       return;
     }
     let cancelled = false;
-    // The old ZIP's rent is not used while the new one loads.
+    // The old ZIP's figures are not used while the new one loads.
     setPlace(null);
-    setZipStatus("loading");
+    setStatus("loading");
     fetch(`/api/zip/${zip}`)
       .then(async (r): Promise<[ZipPlace | null, ZipStatus]> => {
         if (r.ok) return [(await r.json()) as ZipPlace, "found"];
@@ -68,17 +63,52 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
       .then(([found, next]) => {
         if (cancelled) return;
         setPlace(found);
-        setZipStatus(next);
+        setStatus(next);
       });
     return () => {
       cancelled = true;
     };
   }, [zip]);
+  return [place, status];
+}
+
+/**
+ * The premium input follows the household's tier of coverage while it still holds the
+ * suggested amount, so marrying or adding a child moves it from single to family coverage.
+ */
+function followPremium(previous: Profile, next: Profile, col: Col | null): Profile {
+  const premium = next.contributions.healthPremiums;
+  if (!col || premium.kind !== "dollars") return next;
+  const before = suggestedPremium(previous, col);
+  const after = suggestedPremium(next, col);
+  if (before.annual === after.annual || premium.value !== before.annual) return next;
+  return { ...next, contributions: { ...next.contributions, healthPremiums: { kind: "dollars", value: after.annual } } };
+}
+
+export function Calculator({ initialBundle, initialStatus, initialState, initialCostOfLiving }: Props) {
+  const [bundle, setBundle] = useState(initialBundle);
+  const [status, setStatus] = useState(initialStatus);
+  const [col, setCol] = useState(initialCostOfLiving);
+  const [state, setState] = useState(initialState);
+  const { profile: saved, change, pinnedStates, budget: budgetSettings } = state;
+
+  // Rent, prices, sales tax and local taxes for a ZIP code are looked up on the server, one ZIP at a time.
+  const zip = budgetSettings.zip;
+  const [place, zipStatus] = useZipPlace(zip);
+  const workZip = state.workZip && state.workZip !== zip ? state.workZip : null;
+  const [workPlace, workStatus] = useZipPlace(workZip);
 
   // A ZIP code in the state taxes are figured for brings its local income taxes along.
   const localKeys = useMemo(
-    () => (place && place.state === profile.state ? place.localTaxes : NO_LOCAL),
-    [place, profile.state],
+    () => (place && place.state === saved.state ? place.localTaxes : NO_LOCAL),
+    [place, saved.state],
+  );
+  // A work ZIP in the same state adds the taxes levied where you work. One in another
+  // state is left out: the engine doesn't handle working across a state line.
+  const workKeys = workPlace && workPlace.state === saved.state ? workPlace.localTaxes : undefined;
+  const profile = useMemo(
+    (): Profile => (workKeys ? { ...saved, workLocalTaxes: workKeys } : saved),
+    [saved, workKeys],
   );
 
   // Everything is computed in the browser from the synced data, so results
@@ -98,14 +128,22 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
   );
   // Every state's taxes and costs. Overrides and the ZIP code do not affect it,
   // so typing in the budget table does not rerun 51 tax calculations.
-  const { level, bedrooms, custom } = budgetSettings;
+  const { level, bedrooms, custom, coverage, childcareNeeded } = budgetSettings;
   const living = useMemo(
     () =>
       col
-        ? livingByState(profile, { level, bedrooms, custom, zip: null, overrides: {}, home: RENTING }, bundle, col)
+        ? livingByState(
+            profile,
+            { level, bedrooms, custom, coverage, childcareNeeded, zip: null, overrides: {}, home: RENTING },
+            bundle,
+            col,
+            localKeys,
+          )
         : null,
-    [profile, level, bedrooms, custom, bundle, col],
+    [profile, level, bedrooms, custom, coverage, childcareNeeded, bundle, col, localKeys],
   );
+  const premium = useMemo(() => (col ? suggestedPremium(saved, col) : null), [saved, col]);
+  const placeName = place && place.state === saved.state ? `${place.name ? `${place.name}, ` : ""}${place.state}` : null;
   const switchState = (code: string) =>
     setState((s) => ({ ...s, profile: { ...s.profile, state: code } }));
 
@@ -143,15 +181,39 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
 
       <div className="layout">
         <InputsPanel
-          profile={profile}
+          profile={saved}
           change={change}
           bundle={bundle}
-          onProfile={(next) => setState((s) => ({ ...s, profile: next }))}
+          onProfile={(next) => setState((s) => ({ ...s, profile: followPremium(s.profile, next, col) }))}
           onChange={(next) => setState((s) => ({ ...s, change: next }))}
+          premium={premium}
+          householdSize={household(saved).size}
+          zip={{
+            value: zip,
+            status: zipStatus,
+            place,
+            onChange: (next) => setState((s) => ({ ...s, budget: { ...s.budget, zip: next } })),
+            onUseState: switchState,
+          }}
+          work={{
+            value: state.workZip,
+            sameAsHome: state.workZip !== null && state.workZip === zip,
+            status: workStatus,
+            place: workPlace,
+            onChange: (next) => setState((s) => ({ ...s, workZip: next })),
+          }}
+          localTax={base.local}
         />
 
         <main className="results">
-          <Summary base={base} scenario={scenario} baseMarginal={baseMarginal} hasChange={hasChange} />
+          <Summary
+            base={base}
+            scenario={scenario}
+            baseMarginal={baseMarginal}
+            hasChange={hasChange}
+            where={placeName ?? base.state.name}
+            hasZip={placeName !== null}
+          />
           <PayTable
             base={base}
             scenario={scenario}
@@ -170,6 +232,7 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
               zipStatus={zipStatus}
               col={col}
               onUseState={switchState}
+              premium={premium}
             />
           ) : (
             <section className="card">
@@ -192,6 +255,8 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
           <StateCompare
             profile={profile}
             bundle={bundle}
+            local={localKeys}
+            placeName={placeName}
             pinned={pinnedStates}
             onPinned={(codes) => setState((s) => ({ ...s, pinnedStates: codes }))}
           />
@@ -202,6 +267,8 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
               levelLabel={LEVEL_LABEL[level]}
               hasCustom={custom.some((c) => c.monthly > 0)}
               owns={budgetSettings.home.own}
+              placeName={placeName}
+              hasWork={workKeys !== undefined}
               onUseState={switchState}
             />
           )}
@@ -228,13 +295,15 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
             state={bundle.states[profile.state]}
             taxYear={bundle.taxYear}
             local={base.local.items}
+            hasZip={zip !== null}
             localNotes={bundle.localTaxes?.notes[profile.state] ?? []}
             zipState={place ? { code: place.state, name: bundle.states[place.state]?.name ?? place.state } : null}
           />
           <p className="foot">
-            An estimate for {bundle.taxYear}, not tax advice. It covers wage income taken with the
-            standard deduction, plus the local income taxes of the ZIP code you enter, and leaves out
-            itemized deductions, investment income and self-employment.
+            An estimate for {bundle.taxYear}, not tax advice. It covers wages and tips with the
+            standard deduction (or itemized state and local tax when that is bigger), local income
+            taxes for the ZIP codes you enter and state payroll programs. It leaves out other itemized
+            deductions, investment income, self-employment and working in another state.
           </p>
         </main>
       </div>

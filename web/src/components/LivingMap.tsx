@@ -12,6 +12,10 @@ interface Props {
   hasCustom: boolean;
   /** You own where you live now; other states are still priced as renting. */
   owns: boolean;
+  /** Your ZIP's place when one is in use, whose local tax your own state counts. */
+  placeName: string | null;
+  /** A work ZIP adds its local tax to your own state. */
+  hasWork: boolean;
   onUseState: (code: string) => void;
 }
 
@@ -42,16 +46,31 @@ interface Scale {
   legend: { label: string; background: string }[];
 }
 
-/** Four steps over magnitudes, split at the quartiles and rounded to readable figures. */
-function quartiles(magnitudes: number[]) {
+/**
+ * Up to four steps over magnitudes, split at quantiles and rounded to readable figures.
+ * Bounds that round to the same figure, or leave a step empty, are dropped, so a short
+ * list (one to three states) gets fewer steps rather than repeated ones.
+ */
+function quantileSteps(magnitudes: number[]) {
   const sorted = [...magnitudes].sort((a, b) => a - b);
-  const q = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
-  const bounds = [q(0.25), q(0.5), q(0.75)].map(nearest);
-  const step = (m: number) => (m < bounds[0] ? 0 : m < bounds[1] ? 1 : m < bounds[2] ? 2 : 3);
-  const labels = (under: (n: number) => string, over: (n: number) => string) =>
-    [0, 1, 2, 3].map((i) => (i === 0 ? under(bounds[0]) : over(bounds[i - 1])));
-  return { step, labels };
+  const n = sorted.length;
+  const k = Math.min(4, n);
+  const bounds: number[] = [];
+  for (let i = 1; i < k; i++) {
+    const b = nearest(sorted[Math.min(n - 1, Math.floor((i / k) * n))]);
+    // Each bound must leave at least one value below it and one at or above it.
+    if (b > sorted[0] && b <= sorted[n - 1] && (bounds.length === 0 || b > bounds[bounds.length - 1])) bounds.push(b);
+  }
+  const step = (m: number) => {
+    let i = 0;
+    while (i < bounds.length && m >= bounds[i]) i++;
+    return i;
+  };
+  return { bounds, step, min: n ? sorted[0] : 0, max: n ? sorted[n - 1] : 0 };
 }
+
+/** Which of the four ramp colors to use for 1 to 4 steps, lightest first. */
+const RAMP_PICK: Record<number, number[]> = { 1: [2], 2: [1, 3], 3: [0, 2, 3], 4: [0, 1, 2, 3] };
 
 /** Steps for one arm of the ramp, from least to most, with legend labels for the first step and the rest. */
 function arm(
@@ -59,14 +78,26 @@ function arm(
   magnitudes: number[],
   under: (n: number) => string,
   over: (n: number) => string,
+  only: (lo: number, hi: number) => string,
 ) {
-  const { step, labels } = quartiles(magnitudes);
-  const text = labels(under, over);
+  const { bounds, step, min, max } = quantileSteps(magnitudes);
+  const pick = RAMP_PICK[bounds.length + 1];
+  const labels =
+    bounds.length === 0
+      ? [only(min, max)]
+      : [under(bounds[0]), ...bounds.map((b) => over(b))];
   return {
-    color: (m: number) => ({ background: ramp[step(m)], color: STEP_INK[step(m)] }),
-    legend: ramp.map((background, i) => ({ background, label: text[i] })),
+    color: (m: number) => {
+      const r = pick[step(m)];
+      return { background: ramp[r], color: STEP_INK[r] };
+    },
+    legend: pick.map((r, i) => ({ background: ramp[r], label: labels[i] })),
   };
 }
+
+/** "$300" or "$300 to $1,200", for a step that covers every value. */
+const span = (prefix: string, lo: number, hi: number) =>
+  nearest(lo) === nearest(hi) ? `${prefix}${compactUsd(nearest(lo))}` : `${prefix}${compactUsd(nearest(lo))} to ${compactUsd(nearest(hi))}`;
 
 /**
  * Blue for money left, red for a shortfall, each arm stepped by its own quartiles.
@@ -78,12 +109,14 @@ function leftOverScale(values: number[]): Scale {
     values.filter((v) => v >= 0),
     (n) => `Under +${compactUsd(n)}`,
     (n) => `+${compactUsd(n)}+`,
+    (lo, hi) => span("+", lo, hi),
   );
   const short = arm(
     RED,
     values.filter((v) => v < 0).map((v) => -v),
     (n) => `Short under ${compactUsd(n)}`,
     (n) => `Short ${compactUsd(n)}+`,
+    (lo, hi) => span("Short ", lo, hi),
   );
   const hasLeft = values.some((v) => v >= 0);
   const hasShort = values.some((v) => v < 0);
@@ -95,7 +128,7 @@ function leftOverScale(values: number[]): Scale {
 }
 
 function costScale(values: number[]): Scale {
-  return arm(BLUE, values, (n) => `Under ${compactUsd(n)}`, (n) => `${compactUsd(n)}+`);
+  return arm(BLUE, values, (n) => `Under ${compactUsd(n)}`, (n) => `${compactUsd(n)}+`, (lo, hi) => span("", lo, hi));
 }
 
 /** Rounds to $100 under $10,000 and $1,000 above, so legend labels read cleanly. */
@@ -104,7 +137,7 @@ function nearest(n: number): number {
   return Math.round(n / step) * step;
 }
 
-export function LivingMap({ rows, home, levelLabel, hasCustom, owns, onUseState }: Props) {
+export function LivingMap({ rows, home, levelLabel, hasCustom, owns, placeName, hasWork, onUseState }: Props) {
   const [measure, setMeasure] = useState<Measure>("leftOver");
   const [hover, setHover] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: SortKey; descending: boolean }>({ key: "leftOver", descending: true });
@@ -148,8 +181,12 @@ export function LivingMap({ rows, home, levelLabel, hasCustom, owns, onUseState 
     <section className="card">
       <h2>Where your pay goes furthest</h2>
       <p className="sub">
-        Your pay through each state&apos;s income tax, minus {levelLabel.toLowerCase()} living costs at
+        Your take-home after federal tax, Social Security and Medicare, and each state&apos;s income tax
+        and payroll programs (disability and paid leave), minus {levelLabel.toLowerCase()} living costs at
         that state&apos;s average rent and prices.{" "}
+        {placeName || hasWork
+          ? `${rows.find((r) => r.code === home)?.name ?? home} also counts the local income tax for ${placeName ?? "your ZIP code"}${hasWork ? " and where you work" : ""}; other states leave local income tax out. `
+          : "Local income taxes are left out everywhere. Enter a ZIP code to count yours. "}
         {hasCustom ? "Your own expenses are included everywhere. " : ""}
         {owns ? "Every state is priced as renting, since your home stays where it is. " : ""}
         Changes you made to the estimates are not carried to other states, since they describe
@@ -267,7 +304,7 @@ export function LivingMap({ rows, home, levelLabel, hasCustom, owns, onUseState 
       </div>
       <p className="hint" style={{ marginTop: 8 }}>
         All figures are monthly. State averages hide a lot: a city can cost far more than the rest of
-        its state. Use a ZIP code above for a closer look at one place.
+        its state. The ZIP map below has a closer look at any one place.
       </p>
     </section>
   );

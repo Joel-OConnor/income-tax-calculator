@@ -1,5 +1,6 @@
 import { Calculator } from "@/components/Calculator";
 import { EmptyState } from "@/components/EmptyState";
+import { suggestedPremium } from "@engine";
 import { defaultBudget, defaultState } from "@/lib/profile";
 import { loadSavedState } from "@/server/profile";
 import { firstSync, getBundle, getCostOfLiving, getSyncStatus } from "@/server/sync";
@@ -14,13 +15,25 @@ export default async function Page() {
   if (!bundle) return <EmptyState status={status} />;
 
   const saved = loadSavedState();
-  const state = saved && bundle.states[saved.profile.state] ? saved : defaultState;
+  const col = getCostOfLiving();
+  let state = saved && bundle.states[saved.profile.state] ? saved : defaultState;
+  // A first visit starts from the typical worker's premium for the household's tier of coverage.
+  if (state === defaultState && col) {
+    const premium = suggestedPremium(state.profile, col);
+    state = {
+      ...state,
+      profile: {
+        ...state.profile,
+        contributions: { ...state.profile.contributions, healthPremiums: { kind: "dollars", value: premium.annual } },
+      },
+    };
+  }
   return (
     <Calculator
       initialBundle={bundle}
       initialStatus={status}
-      initialState={{ ...state, budget: state.budget ?? defaultBudget }}
-      initialCostOfLiving={getCostOfLiving()}
+      initialState={{ ...state, budget: state.budget ?? defaultBudget, workZip: state.workZip ?? null }}
+      initialCostOfLiving={col}
     />
   );
 }

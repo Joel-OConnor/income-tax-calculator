@@ -380,8 +380,8 @@
     "hasStatePayrollTax": true,
     "notes": [
       "Oregon lets filers subtract their federal income tax, up to $8,750. The limit shrinks above $125,000 of income single or $250,000 joint and head of household. This is included.",
-      "Employees pay the statewide transit tax of 0.1% of wages, 0.6% of wages up to $184,500 for Paid Leave Oregon, and 0.9 cents an hour for the Workers' Benefit Fund. Not included.",
-      "The Portland area has two local income taxes on higher incomes: Metro's 1% of taxable income over $128,000 single or $205,000 joint, and Multnomah County's 1.5% over $125,000 for an individual, with a higher rate above $250,000. Not included.",
+      "Employees pay the statewide transit tax of 0.1% of wages and 0.6% of wages up to $184,500 for Paid Leave Oregon. These are included. The Workers' Benefit Fund assessment (0.9 cents an hour) is left out.",
+      "The Portland area has two local income taxes on higher incomes: Metro's 1% of taxable income over $128,000 single or $205,000 joint, and Multnomah County's 1.5% over $125,000 for an individual, with 3% above $250,000. Both are included, and so is Portland's arts tax. Metro and Multnomah County also tax people who work there but live elsewhere, which is counted from your work ZIP code.",
       "Not modeled: the kicker refund in years when one is declared.",
       "The Oregon Kids Credit ($1,050 for each child under 6, for incomes up to about $31,550) is included with the 2025 figures, because the 2026 ones are not published yet."
     ],

@@ -63,7 +63,9 @@ function crossing(low: number, high: number, reached: (basePay: number) => boole
 
 function buildCurve(profile: Profile, bundle: Bundle, maxGross: number, local: string[]) {
   const at = (basePay: number) => calculate(withBasePay(profile, basePay), bundle, local);
-  const maxBase = Math.max(0, maxGross - profile.bonus);
+  // Bonus, tips and a spouse's pay stay fixed, so base pay covers the rest of the axis.
+  const fixed = profile.bonus + (profile.tips ?? 0) + (profile.filingStatus === "mfj" ? (profile.spouse?.wages ?? 0) : 0);
+  const maxBase = Math.max(0, maxGross - fixed);
   const samples = Array.from({ length: SAMPLES + 1 }, (_, i) => {
     const basePay = (maxBase * i) / SAMPLES;
     return { basePay, b: at(basePay) };

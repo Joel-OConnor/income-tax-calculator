@@ -25,6 +25,10 @@ A local income tax ("jurisdiction") is a dict with these keys (see dataset/col/s
   minBase  {single, mfj, hoh}  owed only when the base reaches this
   source   str    a key of SOURCES
   note     str    optional
+  situs    str    residence (default) | work (owed where you work) | both (residents, and non-residents working there)
+  nonresidentRate float  rate for non-residents who work there (work or both taxes)
+  creditGroup str  a resident's home tax is credited with what the work place's tax in the same group took
+  creditLimit str  homeTax (default) | homeNonresidentRate (credit at most the home tax at its non-resident rate)
 
 Run: oracle/.venv/bin/python dataset/col/localtax/build_localtax.py [ST ...]
 With states named, only those are built and checked, and nothing is written.
@@ -48,8 +52,10 @@ STATES = sorted(STATE_FIPS.values())
 EFFECTIVE = "2026-10-01"
 JURISDICTION_KEYS = {
     "name", "state", "level", "base", "rate", "brackets", "wholeIncome", "threshold", "exemption",
-    "wageCap", "flat", "minBase", "source", "note",
+    "wageCap", "flat", "minBase", "source", "note", "situs", "nonresidentRate", "creditGroup", "creditLimit",
 }
+SITUS = {"residence", "work", "both"}
+CREDIT_LIMITS = {"homeTax", "homeNonresidentRate"}
 LEVELS = {"county", "city", "municipal", "school", "district", "metro"}
 BASES = {"wages", "federalWages", "stateTaxableIncome", "stateAgi", "stateTax"}
 STATUSES = ("single", "mfj", "hoh")
@@ -94,6 +100,12 @@ def check_jurisdiction(st: str, jid: str, j: dict, sources: dict) -> list[str]:
         errs.append(f"{jid}: needs exactly one of rate, brackets, flat (has {ways})")
     if "rate" in j and not (0 <= j["rate"] <= 0.05 or (j["base"] == "stateTax" and j["rate"] <= 0.25)):
         errs.append(f"{jid}: rate {j['rate']} out of range (decimals, not percents)")
+    if j.get("situs", "residence") not in SITUS:
+        errs.append(f"{jid}: situs {j.get('situs')!r}")
+    if "nonresidentRate" in j and not (0 <= j["nonresidentRate"] <= 0.05 and j.get("situs") in ("work", "both")):
+        errs.append(f"{jid}: nonresidentRate needs 0 to 0.05 and situs work or both")
+    if j.get("creditLimit", "homeTax") not in CREDIT_LIMITS or ("creditLimit" in j and "creditGroup" not in j):
+        errs.append(f"{jid}: creditLimit {j.get('creditLimit')!r} (needs creditGroup)")
     for k in ("brackets", "threshold", "flat", "minBase"):
         if k in j and set(j[k]) != set(STATUSES):
             errs.append(f"{jid}: {k} needs single, mfj and hoh")

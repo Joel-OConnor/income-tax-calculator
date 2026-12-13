@@ -46,6 +46,14 @@
     "co-payroll-1": {
       "name": "FAMLI (Paid Family and Medical Leave Insurance) premium, employee share, 2026 (official agency page)",
       "url": "https://famli.colorado.gov/employers"
+    },
+    "co-hb25-1296": {
+      "name": "Colorado General Assembly, HB25-1296 (2025), bill summary: addition for overtime compensation deducted federally",
+      "url": "https://leg.colorado.gov/bills/hb25-1296"
+    },
+    "co-dor-2026-01": {
+      "name": "Colorado Department of Revenue, January 2026 Tax Policy Updates (Overtime Compensation Deduction Addback for tax year 2026)",
+      "url": "https://tax.colorado.gov/january-2026-tax-policy-updates"
     }
   },
   "incomeTax": {
@@ -244,7 +252,9 @@
       "tf-2026",
       "co-sb25-144",
       "denver-opt",
-      "pe-us-model"
+      "pe-us-model",
+      "co-hb25-1296",
+      "co-dor-2026-01"
     ],
     "confidence": "secondary",
     "note": "Starting point is from Tax Foundation footnote (o). Paid leave premium of 0.88% of wages for 2026 read in SB25-144. The even split with the employer and the Social Security wage cap were seen only in a search summary of famli.colorado.gov, which blocks automated reading. Local flag set to true for Denver's occupational privilege tax, $5.75 a month from each employee, read on the city's page. Aurora repealed its tax from 2025. Glendale, Greenwood Village and Sheridan were not checked. Contribution flags checked on 2026-11-12 against PolicyEngine US 2.118.6 (oracle/flags.py), which moves this state's tax by the same amount as this engine for 401k, HSA, IRA and health premium contributions. FSA and commuter benefits are not PolicyEngine inputs and rest on the state starting from federal income. Not read in the state's own instructions.",
@@ -258,17 +268,21 @@
     "hasStatePayrollTax": true,
     "notes": [
       "Colorado starts from federal taxable income, so the federal standard deduction is already applied. No separate state standard deduction.",
-      "Employees pay 0.44% of wages, up to $184,500, toward the state paid family and medical leave premium. Not included.",
+      "Employees pay 0.44% of wages, up to $184,500, toward the state paid family and medical leave premium. This is included at the most an employer may take.",
       "Filers with federal AGI of $300,000 or more must add back most of their federal standard deduction. This is included.",
-      "Denver takes a flat $5.75 a month from people who work there. Not included.",
+      "Denver takes a flat $5.75 a month from people who work there. This is included when your work ZIP code is in Denver, or your home ZIP when no work ZIP is given.",
       "Colorado's child tax credit for children under 6 uses the 2025 income limits, because the 2026 limits are not published yet. It ends at federal AGI of $77,000, or $87,000 for joint filers.",
-      "Colorado's Family Affordability Tax Credit is not available for 2026."
+      "Colorado's Family Affordability Tax Credit is not available for 2026.",
+      "From 2026 Colorado adds back the federal deduction for overtime pay, so overtime is taxed in full. Tips deducted on the federal return stay deducted. This is included."
     ],
     "maintainerNotes": [
-      "Check whether Colorado requires adding back the federal overtime deduction.",
+      "Replaced on 2026-12-13 when the rule was modeled: Check whether Colorado requires adding back the federal overtime deduction.",
       "From the PolicyEngine comparison run on 2026-11-12 (oracle/compare.py): our Colorado tax was $1,329 lower for a joint filer at $300,000, equal to 4.4% of about $30,200. Lower incomes matched. The add-back rule itself was not read in a Colorado publication.",
       "Replaced on 2026-11-12 when the rule was modeled: Not modeled: filers with federal AGI of $300,000 or more must add back most of their federal deductions, which raises Colorado tax by roughly $1,300 for a joint filer.",
-      "Family Affordability Tax Credit (C.R.S. 39-22-130): the revenue trigger was not met, so no credit for 2026 (co-fatc-2026-11). A replacement credit under HB26-1223 may start in 2027."
-    ]
+      "Family Affordability Tax Credit (C.R.S. 39-22-130): the revenue trigger was not met, so no credit for 2026 (co-fatc-2026-11). A replacement credit under HB26-1223 may start in 2027.",
+      "Overtime add-back for tax years from 2026: HB25-1296 section 6 and the DOR January 2026 policy update (read 2026-12-13). Neither mentions tips, and NCSL's tips and overtime tracker says Colorado has no tips add-back, so tips stay deducted. A 2026 bill to repeal the add-back from 2027 was seen in a search summary, not checked. Recheck for 2027."
+    ],
+    "allowsFederalOvertimeDeduction": false,
+    "allowsFederalTipsDeduction": true
   }
 }

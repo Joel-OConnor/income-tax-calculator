@@ -262,10 +262,75 @@ describe("other rules cross-checked with PolicyEngine", () => {
 
   it("New York recaptures the benefit of its lower brackets", () => {
     expect(stateOf(100_000, "NY").adjustments).toBe(0);
-    // $567, plus 69.2% of the next $2,047 for being $34,600 into a $50,000 phase-in.
-    expect(Math.round(stateOf(250_000, "NY").adjustments)).toBe(1_984);
-    expect(Math.round(stateOf(250_000, "NY").tax)).toBe(15_946);
+    // $568.25, plus 69.2% of the next $2,046.30 for being $34,600 into a $50,000 phase-in.
+    expect(stateOf(250_000, "NY").adjustments).toBeCloseTo(568.25 + 0.692 * 2_046.3, 2);
+    expect(Math.round(stateOf(250_000, "NY").tax)).toBe(15_947);
+    // Fully phased in, everything is taxed at 5.9%: $162,000 of taxable income owes exactly $9,558.
+    expect(stateOf(170_000, "NY").tax).toBe(9_558);
     expect(Math.round(stateOf(300_000, "NY", { filingStatus: "mfj" }).tax)).toBe(16_753);
+  });
+
+  it("Pennsylvania forgives tax at low incomes, $9,500 more per dependent", () => {
+    const family = { filingStatus: "mfj" as const, dependents: { children: 2 } };
+    // A family of four on $30,000 is under the $32,000 limit, so no tax before the refundable credit.
+    const four = stateOf(30_000, "PA", family);
+    expect(four.bracketTax).toBeCloseTo(0.0307 * 30_000, 2);
+    expect(four.taxBeforeRefundable).toBe(0);
+    expect(four.tax).toBeLessThanOrEqual(0);
+    // $33,000 is $1,000 over: four $250 steps, 60% forgiven.
+    expect(stateOf(33_000, "PA", family).taxBeforeRefundable).toBeCloseTo(0.4 * 0.0307 * 33_000, 2);
+    // Single: $6,500 is fully forgiven, $7,000 is two steps over (80% forgiven), $8,751 gets nothing.
+    expect(stateOf(6_500, "PA").taxBeforeRefundable).toBe(0);
+    expect(stateOf(7_000, "PA").taxBeforeRefundable).toBeCloseTo(0.2 * 0.0307 * 7_000, 2);
+    expect(stateOf(8_751, "PA").taxBeforeRefundable).toBeCloseTo(0.0307 * 8_751, 2);
+  });
+
+  it("Kentucky's family size credit takes a share of tax by income against the poverty line", () => {
+    const share = (annual: number, overrides: Parameters<typeof profile>[1] = {}) => {
+      const s = stateOf(annual, "KY", overrides);
+      return s.taxBeforeRefundable / s.bracketTax;
+    };
+    expect(share(15_900)).toBe(0); // at or under $15,960 for one
+    expect(share(16_500)).toBeCloseTo(0.1, 6); // 103% of the line: 90% credit
+    const four = { filingStatus: "mfj" as const, dependents: { children: 2 } };
+    expect(share(33_000, four)).toBe(0); // family of four, $33,000 line
+    expect(share(35_000, four)).toBeCloseTo(0.2, 6); // 106%: 80% credit
+    expect(share(44_000, four)).toBe(1); // over 133%
+    // Four or more is the largest family size.
+    expect(share(35_000, { filingStatus: "mfj", dependents: { children: 4 } })).toBeCloseTo(0.2, 6);
+  });
+
+  it("follows each state's treatment of the federal overtime and tips deductions", () => {
+    const hourly = (state: string) =>
+      calculate(
+        profile(0, {
+          state,
+          income: { kind: "hourly", rate: 30, hoursPerWeek: 40, weeksPerYear: 52, overtimeHoursPerWeek: 8 },
+          tips: 5_000,
+        }),
+        data,
+      );
+    const co = hourly("CO");
+    expect(co.federal.overtimeDeduction).toBeGreaterThan(0);
+    expect(co.federal.tipsDeduction).toBeGreaterThan(0);
+    // Colorado adds overtime back from 2026 but keeps the tips deduction.
+    expect(co.state.taxableIncome).toBeCloseTo(co.federal.taxableIncome + co.federal.overtimeDeduction, 2);
+    // Michigan and Idaho start from AGI and deduct both.
+    const mi = hourly("MI");
+    expect(mi.state.taxableIncome).toBeCloseTo(
+      mi.state.agi - mi.state.exemptionDeduction - mi.federal.overtimeDeduction - mi.federal.tipsDeduction,
+      2,
+    );
+    const id = hourly("ID");
+    expect(id.state.taxableIncome).toBeCloseTo(
+      id.state.agi - id.state.standardDeduction - id.federal.overtimeDeduction - id.federal.tipsDeduction,
+      2,
+    );
+    // Other AGI states leave both in; other taxable-income states keep both out.
+    const oh = hourly("OH");
+    expect(oh.state.agi).toBeCloseTo(oh.federal.agi, 2);
+    const nd = hourly("ND");
+    expect(nd.state.taxableIncome).toBeCloseTo(nd.federal.taxableIncome, 2);
   });
 
   it("Colorado adds back the federal deduction from $300,000", () => {

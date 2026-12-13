@@ -237,14 +237,15 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": true,
     "notes": [
-      "Wilmington taxes the wages of people who live or work there at 1.25%. Not included.",
-      "Employers may take up to 0.4% of wages from employees for Delaware Paid Leave. Not included.",
+      "Wilmington taxes the wages of people who live or work there at 1.25%. This is included.",
+      "Employers may take up to 0.4% of wages from employees for Delaware Paid Leave. This is included at the most an employer may take.",
       "Not modeled: married couples can file separately on a combined return, which usually costs a two-earner couple less than the joint schedule used here."
     ],
     "maintainerNotes": [
-      "Wilmington levies a city wage tax on people who live or work there. Not modeled. The city name is from general knowledge.",
-      "Employees can be charged a share of the Delaware Paid Leave contribution, which began in 2025. From general knowledge, needs checking.",
-      "Not modeled: married couples can file separately on a combined return, so each spouse uses the brackets on their own income. A two-earner couple usually pays less this way than the joint schedule gives. From general knowledge."
+      "Replaced on 2026-12-13 when the rule was modeled: Wilmington levies a city wage tax on people who live or work there. Not modeled. The city name is from general knowledge.",
+      "Replaced on 2026-12-13 when the rule was modeled: Employees can be charged a share of the Delaware Paid Leave contribution, which began in 2025. From general knowledge, needs checking.",
+      "Not modeled: married couples can file separately on a combined return, so each spouse uses the brackets on their own income. A two-earner couple usually pays less this way than the joint schedule gives. From general knowledge.",
+      "Wilmington 1.25% for residents and for non-residents on pay earned in the city: 22 Del. C. ch. 9 caps both at 1.25% (read in a search summary of delcode.delaware.gov, not the page itself)."
     ]
   }
 }

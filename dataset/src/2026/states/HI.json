@@ -286,7 +286,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employers may withhold half the temporary disability insurance premium from wages, no more than 0.5% of weekly pay or $7.50 a week. Not included.",
+      "Employers may withhold half the temporary disability insurance premium from wages, no more than 0.5% of weekly pay or $7.50 a week. This is included at the most an employer may take.",
       "Not modeled: additional $1,144 exemption for a filer or spouse aged 65 or older, and the larger disability exemption taken in place of the regular ones.",
       "Not modeled: the alternative tax on capital gains, the food/excise tax credit and the low-income household renters credit."
     ],

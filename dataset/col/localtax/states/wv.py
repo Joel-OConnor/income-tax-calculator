@@ -144,6 +144,7 @@ def income(ctx):
             "flat": {"single": yearly, "mfj": yearly, "hoh": yearly},
             "source": source,
             "note": note,
+            "situs": "work",
         }
         by_place[geoid] = jid
     assign = {}

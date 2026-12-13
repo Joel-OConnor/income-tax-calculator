@@ -63,15 +63,17 @@ export function AmountField(props: {
   value: Amount;
   onChange: (value: Amount) => void;
   hint?: string;
+  /** What a percent is of, after the % sign. Defaults to "of pay". */
+  percentOf?: string;
 }) {
-  const { label, value, onChange, hint } = props;
+  const { label, value, onChange, hint, percentOf = "of pay" } = props;
   return (
     <NumberField
       label={label}
       value={value.value}
       onChange={(n) => onChange({ ...value, value: n })}
       before={value.kind === "dollars" ? "$" : undefined}
-      after={value.kind === "percent" ? "% of pay" : "a year"}
+      after={value.kind === "percent" ? `% ${percentOf}` : "a year"}
       hint={hint}
     >
       <span className="unit">
@@ -80,7 +82,7 @@ export function AmountField(props: {
             key={kind}
             type="button"
             aria-pressed={value.kind === kind}
-            aria-label={kind === "dollars" ? `${label} in dollars` : `${label} as a percent of pay`}
+            aria-label={kind === "dollars" ? `${label} in dollars` : `${label} as a percent ${percentOf}`}
             onClick={() => onChange({ kind, value: value.kind === kind ? value.value : 0 })}
           >
             {kind === "dollars" ? "$" : "%"}

@@ -211,7 +211,7 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Ohio municipalities levy their own income taxes on wages and many school districts levy an income tax on residents. Not modeled.",
+      "Ohio cities and villages tax wages earned there and their residents' wages, and many school districts tax residents' income. Both are included. When you work in another city, its tax is charged and your home city is assumed to credit all of it up to the home city's own rate. Many cities give a smaller credit or none, so you may owe more.",
       "Not modeled: the joint filing credit for married couples, 5% to 20% of tax depending on income, capped at $650.",
       "Ohio has no standard deduction. Business income is taxed separately at a flat 3% and is not covered here."
     ],

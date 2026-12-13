@@ -46,6 +46,10 @@
     "mcl-206-272": {
       "name": "MCL 206.272, Michigan earned income tax credit",
       "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-272"
+    },
+    "mi-pa-24-2025": {
+      "name": "Michigan Public Act 24 of 2025 (HB 4961), Income Tax Act section 30(1)(ee)",
+      "url": "https://www.legislature.mi.gov/documents/2025-2026/publicact/pdf/2025-PA-0024.pdf"
     }
   },
   "incomeTax": {
@@ -118,7 +122,8 @@
       "pe-mi-tips-overtime",
       "tf-local-2023",
       "pe-us-model",
-      "dol-ui-financing-2023"
+      "dol-ui-financing-2023",
+      "mi-pa-24-2025"
     ],
     "confidence": "secondary",
     "note": "The tips and overtime deduction is from PolicyEngine. Detroit's 2.4% is from Tax Foundation's table. Contribution flags checked on 2026-11-12 against PolicyEngine US 2.118.6 (oracle/flags.py), which moves this state's tax by the same amount as this engine for 401k, HSA, IRA and health premium contributions. FSA and commuter benefits are not PolicyEngine inputs and rest on the state starting from federal income. Not read in the state's own instructions. No employee payroll contribution: the US Department of Labor's comparison lists worker unemployment contributions only in Alaska, New Jersey and Pennsylvania and disability insurance only in California, Hawaii, New Jersey, New York and Rhode Island, and no paid leave or similar program with an employee contribution was found for this state on 2026-11-12.",
@@ -131,10 +136,14 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Detroit and a number of other Michigan cities levy their own income taxes on residents and on nonresidents who work there. Not modeled.",
-      "Not modeled: for tax years 2026 through 2028 Michigan allows a deduction for federally qualified tips and qualified overtime pay.",
+      "Detroit and 23 other Michigan cities tax residents' income, and the pay of non-residents who work there at half the resident rate (Detroit 2.4% and 1.2%). These are included. A resident who works in another taxing city gets a credit for that city's tax, up to what the home city charges non-residents.",
+      "For 2026 through 2028 Michigan lets you deduct the qualified tips and overtime pay deducted on your federal return. This is included in state tax.",
       "There is no standard deduction for filers below retirement age."
     ],
-    "maintainerNotes": []
+    "maintainerNotes": [
+      "Tips and overtime: 2025 PA 24 adds MCL 206.30(1)(ee), a deduction for tax years after 2025 and before 2029 equal to the federal section 224 and 225 deductions, to the extent not already in AGI (read 2026-12-13). City income taxes are left on state AGI before this deduction; whether the City Income Tax Act follows it was not checked."
+    ],
+    "allowsFederalOvertimeDeduction": true,
+    "allowsFederalTipsDeduction": true
   }
 }

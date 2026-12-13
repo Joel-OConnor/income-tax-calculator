@@ -45,6 +45,26 @@
     "usc-26-32": {
       "name": "26 U.S.C. 32, Earned income",
       "url": "https://www.law.cornell.edu/uscode/text/26/32"
+    },
+    "f1040s8-2026": {
+      "name": "IRS Schedule 8812 (Form 1040) 2026, Credits for Qualifying Children and Other Dependents",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf"
+    },
+    "i1040s8-2025": {
+      "name": "IRS Instructions for Schedule 8812 (2025), Earned Income Worksheet",
+      "url": "https://www.irs.gov/instructions/i1040s8"
+    },
+    "f1040s1a-2026": {
+      "name": "IRS Schedule 1-A (Form 1040) 2026, Additional Deductions",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf"
+    },
+    "obbb-deductions": {
+      "name": "IRS, One Big Beautiful Bill Act: tax deductions for working Americans and seniors",
+      "url": "https://www.irs.gov/newsroom/one-big-beautiful-bill-act-tax-deductions-for-working-americans-and-seniors"
+    },
+    "n-2025-67": {
+      "name": "IRS Notice 2025-67 (2026 retirement plan limits)",
+      "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
     }
   },
   "incomeTax": {
@@ -177,19 +197,24 @@
     },
     "refundableChildTaxCredit": {
       "cites": [
+        "f1040s8-2026",
+        "i1040s8-2025",
         "ctc"
       ],
-      "confidence": "unverified",
-      "note": "Statutory, not indexed (IRC 24(d)(1)(B)): 15% of earned income above $2,500. From general knowledge. Confirm against the 2026 Schedule 8812 instructions when published.",
+      "section": "Schedule 8812 lines 16b to 20; Earned Income Worksheet line 1a",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 8812: 15% of earned income over $2,500, up to $1,700 per child (line 16b). Earned income starts from Form 1040 line 1z, which is W-2 box 1 wages, so 401k deferrals and cafeteria-plan amounts are already out of it. The engine uses the same wages as the earned income credit. The Part II-B rule for three or more children (refund up to payroll tax paid) is not modeled.",
       "earnedIncomeOver": 2500,
       "rate": 0.15
     },
     "otherDependentCredit": {
       "cites": [
+        "f1040s8-2026",
         "odc"
       ],
-      "confidence": "secondary",
-      "note": "Statutory amount, not indexed. Taken from a search summary of the IRS page, not read directly.",
+      "section": "Schedule 8812 line 7",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 8812: number of other dependents times $500. Not indexed.",
       "perDependent": 500
     },
     "earnedIncomeCredit": {
@@ -247,11 +272,13 @@
     },
     "dependentCreditPhaseOut": {
       "cites": [
+        "f1040s8-2026",
         "ctc",
         "odc"
       ],
-      "confidence": "secondary",
-      "note": "Statutory thresholds, not indexed. Taken from a search summary of IRS pages. Confirm against the 2026 Schedule 8812 instructions when published.",
+      "section": "Schedule 8812 lines 9 to 11",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 8812: $400,000 joint, $200,000 for everyone else. The excess is rounded up to the next $1,000 and multiplied by 5%, which is $50 for each $1,000 or part of $1,000. Not indexed.",
       "start": {
         "single": 200000,
         "mfj": 400000,
@@ -263,10 +290,13 @@
   "deductions": {
     "overtime": {
       "cites": [
+        "f1040s1a-2026",
+        "obbb-deductions",
         "overtime-qa"
       ],
-      "confidence": "secondary",
-      "note": "Caps, thresholds and the 2025-2028 window come from a search summary of IRS pages. The $100 per $1,000 reduction rate is from general knowledge and is unverified. Only the premium part of FLSA-required overtime qualifies. Married filers must file jointly to claim it.",
+      "section": "Schedule 1-A Part III, lines 21 to 27",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 1-A: up to $12,500 ($25,000 joint), less $100 for each full $1,000 of MAGI over $150,000 ($300,000 joint), with the count rounded down. The IRS page says 2025 through 2028. Only the premium part of FLSA-required overtime qualifies. Married filers must file jointly to claim it.",
       "max": {
         "single": 12500,
         "mfj": 25000,
@@ -278,6 +308,43 @@
         "hoh": 150000
       },
       "reductionPer1000": 100,
+      "firstTaxYear": 2025,
+      "lastTaxYear": 2028
+    },
+    "tips": {
+      "cites": [
+        "f1040s1a-2026",
+        "obbb-deductions"
+      ],
+      "section": "Schedule 1-A Part II, lines 9 to 15",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 1-A: up to $25,000 per return for every filing status, less $100 for each full $1,000 of MAGI over $150,000 ($300,000 joint), with the count rounded down. The IRS page says 2025 through 2028. Tips must be in an occupation on the IRS list. Married filers must file jointly to claim it. Separate from the overtime deduction, and both can be taken.",
+      "max": 25000,
+      "phaseOutStart": {
+        "single": 150000,
+        "mfj": 300000,
+        "hoh": 150000
+      },
+      "reductionPer1000": 100,
+      "firstTaxYear": 2025,
+      "lastTaxYear": 2028
+    },
+    "senior": {
+      "cites": [
+        "f1040s1a-2026",
+        "obbb-deductions"
+      ],
+      "section": "Schedule 1-A Part V, lines 37 to 43",
+      "confidence": "primary",
+      "note": "Read on the final 2026 Schedule 1-A: $6,000 less 6% of MAGI over $75,000 ($150,000 joint), for each filer or spouse born before January 2, 1962 (65 by the end of 2026). The same reduced amount is given to each person who qualifies. Taken on top of the standard or itemized deduction. The IRS page says 2025 through 2028. Married filers must file jointly to claim it.",
+      "perPerson": 6000,
+      "minAge": 65,
+      "phaseOutStart": {
+        "single": 75000,
+        "mfj": 150000,
+        "hoh": 75000
+      },
+      "phaseOutRate": 0.06,
       "firstTaxYear": 2025,
       "lastTaxYear": 2028
     }
@@ -324,8 +391,9 @@
         "tc751",
         "i8959"
       ],
-      "confidence": "secondary",
-      "note": "Rate read from Topic 751. Filing-status thresholds are statutory and not indexed, taken from a search summary of the Form 8959 instructions.",
+      "section": "Form 8959 instructions, threshold table",
+      "confidence": "primary",
+      "note": "Rate read from Topic 751. Thresholds read in the 2026 Form 8959 instructions: $250,000 joint, $200,000 single and head of household. A joint return compares both spouses' Medicare wages combined against $250,000. Not indexed.",
       "rate": 0.009,
       "threshold": {
         "single": 200000,
@@ -337,12 +405,15 @@
   "contributionLimits": {
     "k401": {
       "cites": [
-        "ir-2025-111"
+        "ir-2025-111",
+        "n-2025-67"
       ],
       "confidence": "primary",
+      "note": "Limits from IR-2025-111. The Roth catch-up wage threshold is from Notice 2025-67: catch-up contributions for 2026 must be Roth when 2025 Social Security wages from the employer were over $150,000 (section 414(v)(7)(A)).",
       "employeeDeferral": 24500,
       "catchUp50": 8000,
-      "catchUp60to63": 11250
+      "catchUp60to63": 11250,
+      "rothCatchUpWageThreshold": 150000
     },
     "ira": {
       "cites": [

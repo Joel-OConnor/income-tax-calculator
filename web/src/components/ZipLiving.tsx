@@ -41,6 +41,8 @@ interface MapZips {
   homeValue: number[];
   /** 1 where the median is only known to be $2,000,000 or more. */
   homeValueCapped: number[];
+  /** Share of people in urban areas and the size class of the area, or null where unknown. Missing from older servers. */
+  urban?: ({ share: number; size: number } | null)[];
 }
 
 type Measure = "leftOver" | "effective" | "expenses" | "stateLocalTax" | "propertyTax";
@@ -49,7 +51,7 @@ const MEASURES: { key: Measure; label: string }[] = [
   { key: "leftOver", label: "Left over" },
   { key: "effective", label: "Effective cost" },
   { key: "expenses", label: "Living costs" },
-  { key: "stateLocalTax", label: "State and local income tax" },
+  { key: "stateLocalTax", label: "State and local tax with SDI and paid leave" },
   { key: "propertyTax", label: "Property tax rate" },
 ];
 
@@ -268,6 +270,7 @@ export function ZipLiving({
         rents: data.rents.slice(i * 5, i * 5 + 5) as ZipPrices["rents"],
         sales: { general: data.general[i], grocery: data.grocery[i] },
         localTaxes: data.localTaxes[i],
+        ...(data.urban?.[i] ? { urban: data.urban[i]! } : {}),
       });
     }
     return out;
@@ -275,14 +278,24 @@ export function ZipLiving({
   const row = useMemo(() => new Map(data?.zips.map((z, i) => [z, i]) ?? []), [data]);
 
   // Pricing every ZIP takes a moment, so typing elsewhere on the page isn't held up by it.
-  const deferredProfile = useDeferredValue(profile);
-  const { level, bedrooms, custom } = settings;
-  const deferredSettings = useDeferredValue(useMemo(() => ({ level, bedrooms, custom, zip: null, overrides: {}, home: RENTING }), [level, bedrooms, custom]));
+  // Every ZIP is taken to be where you live and work, so a work ZIP elsewhere doesn't follow you.
+  const portableProfile = useMemo(() => {
+    const { workLocalTaxes: _work, ...rest } = profile;
+    return rest;
+  }, [profile]);
+  const deferredProfile = useDeferredValue(portableProfile);
+  const { level, bedrooms, custom, coverage, childcareNeeded } = settings;
+  const deferredSettings = useDeferredValue(
+    useMemo(
+      () => ({ level, bedrooms, custom, coverage, childcareNeeded, zip: null, overrides: {}, home: RENTING }),
+      [level, bedrooms, custom, coverage, childcareNeeded],
+    ),
+  );
   const table = useMemo((): ZipLivingTable | null => {
     if (!prices) return null;
     return livingByZip(deferredProfile, deferredSettings, bundle, col, prices);
   }, [prices, deferredProfile, deferredSettings, bundle, col]);
-  const stale = deferredProfile !== profile;
+  const stale = deferredProfile !== portableProfile;
 
   const population = useMemo(
     () => (table ? table.zips.map((z) => data!.population[row.get(z)!] ?? 0) : []),
@@ -404,6 +417,22 @@ export function ZipLiving({
     };
   };
 
+  // The tooltip leads with the measure coloring the map, then what's left over.
+  const tipLine = (m: Measure, i: number): string => {
+    if (!table) return "";
+    const left = `${usd(table.leftOver[i])} left of ${usd(table.takeHome[i])}`;
+    if (m === "leftOver") return left;
+    const lead =
+      m === "propertyTax"
+        ? `${propertyRates ? percent(propertyRates[i]) : ""} property tax`
+        : m === "effective"
+          ? `${usd(effective ? effective[i] : NaN)} effective cost`
+          : m === "expenses"
+            ? `${usd(table.expenses[i])} living costs`
+            : `${usd(table.stateLocalTax[i])} state and local tax`;
+    return `${lead} · ${left}`;
+  };
+
   const states = useMemo(
     () => Object.entries(col.states).sort((a, b) => a[1].localeCompare(b[1])),
     [col.states],
@@ -436,7 +465,7 @@ export function ZipLiving({
     <section className="card" ref={section}>
       <h2>Every ZIP code: what your pay is worth there</h2>
       <p className="sub">
-        Your pay after federal, state and local income tax there, minus {levelLabel.toLowerCase()} living
+        Your pay after federal, state and local income tax and state payroll programs there, minus {levelLabel.toLowerCase()} living
         costs at that ZIP&apos;s rent, its metro area&apos;s prices and its own sales tax rate. Your own
         expenses come along everywhere, and every ZIP is priced as renting, since a home you own stays
         where it is.
@@ -500,8 +529,8 @@ export function ZipLiving({
       {measure === "effective" && (
         <p className="hint">
           Effective cost is living costs (sales tax included) plus state and local income tax and state
-          payroll programs, a month: what it costs to live there before federal tax, which is the same
-          everywhere. The typical ZIP, weighted by people, comes to {usd(typicalEffective)}.
+          payroll programs, a month: what it costs to live there before federal tax, which is mostly the
+          same everywhere (it differs a little for people who itemize state and local tax). The typical ZIP, weighted by people, comes to {usd(typicalEffective)}.
         </p>
       )}
       {scale && (
@@ -513,7 +542,7 @@ export function ZipLiving({
             </span>
           ))}
           <span className="step">
-            <i style={{ background: "var(--axis)" }} />
+            <i className="nodata-swatch" />
             No ZIP (unpopulated land)
           </span>
         </div>
@@ -530,7 +559,8 @@ export function ZipLiving({
           <ZipCanvas
             shapes={shapes}
             colors={colors}
-            noData="var(--axis)"
+            noData="var(--nodata)"
+            noDataStripe="var(--nodata-stripe)"
             selected={selected ?? homeZip}
             focus={focus}
             label={`Map of ZIP codes colored by ${MEASURES.find((m) => m.key === measure)!.label.toLowerCase()}. Use the ZIP search or the lists below to read values.`}
@@ -543,11 +573,7 @@ export function ZipLiving({
             <strong>
               {hover.zip} {placeOf(hover.zip)?.name}, {placeOf(hover.zip)?.state}
             </strong>
-            <span>
-              {measure === "propertyTax" && propertyRates
-                ? `${percent(propertyRates[hoverDetail])} property tax`
-                : `${usd(table.leftOver[hoverDetail])} left of ${usd(table.takeHome[hoverDetail])}`}
-            </span>
+            <span>{tipLine(measure, hoverDetail)}</span>
           </div>
         )}
       </div>
@@ -691,7 +717,7 @@ function ZipDetail({
           <dd>
             {usd(table.salesTax[i])} at {place.general}%{place.grocery !== place.general ? ` (${place.grocery}% on groceries)` : ""}
           </dd>
-          <dt>State and local income tax</dt>
+          <dt>State and local tax, with SDI and paid leave</dt>
           <dd>{usd(table.stateLocalTax[i])}</dd>
           <dt>Property tax if you own</dt>
           <dd>

@@ -115,6 +115,11 @@ Some states change the computed tax by an amount looked up from income: Connecti
 - `effect: "add"`: each point's `value` is dollars added to tax.
 - `effect: "creditFraction"`: each point's `value` is the share of tax removed (0.75 means the filer pays a quarter).
 
+Two optional fields change how the income is looked up:
+
+- `dependentIncomeOffset`: each dependent raises every point's income by this many dollars, for limits like "$6,500 plus $9,500 per dependent" (Pennsylvania's tax forgiveness).
+- `pointsByFamilySize`: a list of point lists by family size, entry 0 for one person and the last for that size and larger. Family size is the filer, a spouse on a joint return and every dependent. `points` is then unused, but fill it with the sizes a filer with no dependents would have (Kentucky's family size credit).
+
 The engine applies every add first, then every credit fraction.
 
 ### Credits for children
@@ -156,6 +161,8 @@ The percent applies to the credit the engine computes for the federal return. A 
 
 After changing one, run `oracle/.venv/bin/python oracle/eitc.py`, which compares the federal and state credit itself for 13 lower-income households in every state.
 
+`federal.json` also has the 2026 Schedule 1-A deductions in `deductions`: `overtime`, `tips` (`max` is per return) and `senior` (`perPerson` for each filer or spouse at `minAge`). All three were read on the final 2026 Schedule 1-A. `contributionLimits.k401.rothCatchUpWageThreshold` is the Social Security wage level above which catch-up money must be Roth, from the yearly retirement limits notice (Notice 2025-67 for 2026).
+
 ### Other state rules
 
 Optional fields on `incomeTax`, used by a handful of states:
@@ -163,7 +170,7 @@ Optional fields on `incomeTax`, used by a handful of states:
 - `federalTaxDeduction`: the state lets filers deduct federal income tax (Alabama, Missouri, Oregon). `share` is the fraction deductible and `cap` an optional dollar limit. Each is a lookup by income with one list of points per filing status. A single point is a constant.
 - `payrollTaxDeduction`: a deduction for Social Security and Medicare tax paid. `mode` is `insteadOfStandardDeduction` for an itemized deduction used when it beats the standard deduction (Alabama), or `additional` for one taken on top of it (Massachusetts). `capPerEarner` limits it.
 - `medicalExpenseDeduction`: health premiums the state taxed count as medical expenses, deductible above `incomeFloor` as a share of income (New Jersey, 2%). Only premiums are counted.
-- `benefitRecapture`: New York's take-back of the lower brackets from higher earners. The `base` and `increment` amounts follow from the bracket rates and thresholds, so redo them whenever those change.
+- `benefitRecapture`: New York's take-back of the lower brackets from higher earners. The `base` and `increment` amounts follow from the bracket rates and thresholds, so redo them whenever those change. Work them out from the brackets in cents: a level's `base` is the full recapture at the start of the previous recapture bracket (top rate times that income, less the bracket tax there) and its `increment` is the next one less the base. The note in `NY.json` describes it.
 
 `federal.json` has `itemized.stateAndLocalTax`, the cap on deducting state tax. The engine itemizes state income tax on the federal return when that beats the standard deduction, and nothing else.
 
@@ -174,8 +181,9 @@ Once a phase-out is encoded, remove the matching "Not modeled:" line from `rules
 **`rules`** holds the flags the engine needs and free-text notes:
 - `taxes401kContributions`, `taxesHsaContributions`, `taxesIraContributions`, `taxesHealthPremiums`, `taxesFsaContributions`, `taxesCommuterBenefits`: true only where the state taxes money that is pre-tax or deductible federally. Most states follow the federal treatment. The exceptions for 2026 are California (HSA), Massachusetts (IRA), New Jersey (everything but a 401k) and Pennsylvania (401k, IRA, commuter). After changing one, run `oracle/.venv/bin/python oracle/flags.py`, which compares how each kind of contribution moves state tax here and in PolicyEngine for every state.
 - `hasLocalIncomeTaxes`: cities, counties or school districts levy income or wage taxes.
-- `hasStatePayrollTax`: employees pay a state disability, paid leave, unemployment or similar contribution. The amounts are not computed yet, so put the rate and wage cap in `notes`. Rates change every January.
-- `notes`: shown in the app to the person using it. Plain statements of fact about the state, with no sourcing, hedging or to-dos. Start with "Not modeled:" for anything that changes tax owed but is left out, such as a deduction for federal income tax paid, recapture rules, or low-income credits.
+- `hasStatePayrollTax`: employees pay a state disability, paid leave, unemployment or similar contribution. The programs go in `payrollTaxes` and are computed. Rates change every January.
+- `allowsFederalOvertimeDeduction`, `allowsFederalTipsDeduction`: optional. Left out, a state that starts from federal taxable income keeps the federal deductions and any other state doesn't get them. Set `false` on a taxable-income state that adds one back (Colorado's overtime from 2026), `true` on another state that allows it (Michigan, Idaho).
+- `notes`: shown in the app to the person using it. Payroll programs and local taxes are computed, so don't say they are "not included" (`npm run build` fails on such a note in a state with `payrollTaxes` or with local taxes in `col/generated/localtax.json`). Plain statements of fact about the state, with no sourcing, hedging or to-dos. Start with "Not modeled:" for anything that changes tax owed but is left out, such as a deduction for federal income tax paid, recapture rules, or low-income credits.
 - `maintainerNotes`: never shown in the app. Where a note came from, what is unverified, and what to recheck and when ("Recheck for 2027", "From PolicyEngine, not read in the state's own instructions").
 
 ## Sanity check

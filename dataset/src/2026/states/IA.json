@@ -137,14 +137,14 @@
     "hasStatePayrollTax": false,
     "notes": [
       "Iowa starts from federal taxable income, so the federal standard deduction is already applied and there is no separate state standard deduction.",
-      "Many Iowa school districts add a surtax of up to 20% of your Iowa tax, and a few counties add 1% for emergency medical services. Not included.",
+      "Many Iowa school districts add a surtax of up to 20% of your Iowa tax, and a few counties add 1% for emergency medical services. These are included for your home ZIP code, at the 2025 rates.",
       "Not modeled: an alternate tax calculation, open to every filing status except single, that applies when it gives a lower tax.",
       "Not modeled: filers with low incomes can be exempt from Iowa tax entirely.",
       "Not modeled: additional $20 credit for a filer or spouse who is 65 or older or blind."
     ],
     "maintainerNotes": [
       "Iowa starts from federal taxable income (IA 1040 line 2 is federal Form 1040 line 15), so the federal standard deduction is already applied. No separate state standard deduction. Tax Foundation shows the 2026 federal amounts ($16,100 single, $32,200 joint) in its Iowa row.",
-      "Tax Foundation footnote (a) puts Iowa's average local income tax at 0.08% of AGI. From general knowledge these are school district surtaxes charged as a percentage of Iowa tax. Not modeled.",
+      "Replaced on 2026-12-13 when the rule was modeled: Tax Foundation footnote (a) puts Iowa's average local income tax at 0.08% of AGI. From general knowledge these are school district surtaxes charged as a percentage of Iowa tax. Not modeled.",
       "Not modeled: the alternate tax calculation open to every filing status except single. In the 2025 instructions it is 4.3% of income above $13,500 ($32,000 if the filer or spouse is 65 or older), used when it is lower than the regular tax. Single filers may instead qualify for a separate income tax reduction worksheet.",
       "Not modeled: exemption from tax for low incomes. PolicyEngine lists net income limits of $9,000 for single filers and $13,500 for others, sourced from 2021 and 2022 instructions and not rechecked for 2026."
     ]

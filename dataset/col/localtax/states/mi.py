@@ -40,6 +40,7 @@ SOURCES = {
 
 NOTES = [
     "24 cities tax residents' income: Detroit 2.4%, Highland Park 2%, Grand Rapids and Saginaw 1.5%, the rest 1%.",
+    "Non-residents who work in a taxing city pay half its resident rate (Detroit 1.2%). A resident who works in another taxing city gets a credit for that city's tax, up to what the home city charges non-residents (MCL 141.665).",
     "Each city lets you subtract a set amount per exemption, usually $600; city taxes also exempt Social Security and pensions, which this estimate doesn't separate out.",
     "A ZIP gets a city's tax when most of its residents live in that city (estimated from Census population), so small taxing cities that share a ZIP with a bigger area (Highland Park, Muskegon Heights, Benton Harbor, Big Rapids and others) don't show up on any ZIP.",
 ]
@@ -91,6 +92,12 @@ def income(ctx):
             "rate": rate,
             "exemption": exemption,
             "source": SOURCE_OF.get(city, "mi-gr-cities"),
+            "situs": "both",
+            # Non-residents pay half the resident rate (City of Grand Rapids table, all 24 cities).
+            "nonresidentRate": round(rate / 2, 6),
+            # MCL 141.665: credit for tax paid to the work city, at most the home city's non-resident tax.
+            "creditGroup": "MI-city",
+            "creditLimit": "homeNonresidentRate",
         }
         by_place[hits[0]] = jid
     if missed:

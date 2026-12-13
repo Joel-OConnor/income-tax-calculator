@@ -3,6 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { calculate } from "../src/index.ts";
+import type { Profile } from "../src/index.ts";
 import { data, pct, profile, usd } from "./helpers.ts";
 
 describe("federal income tax", () => {
@@ -147,9 +148,10 @@ describe("paycheck contributions", () => {
     const at35 = calculate(profile(200_000, over), data);
     expect(at35.contributions.traditional401k).toBe(24_500);
     expect(at35.warnings.join(" ")).toMatch(/401k/);
-    expect(calculate(profile(200_000, { ...over, age: 50 }), data).contributions.traditional401k).toBe(32_500);
-    expect(calculate(profile(200_000, { ...over, age: 61 }), data).contributions.traditional401k).toBe(35_750);
-    expect(calculate(profile(200_000, { ...over, age: 64 }), data).contributions.traditional401k).toBe(32_500);
+    // Under $150,000 of Social Security wages, so catch-ups can stay traditional.
+    expect(calculate(profile(140_000, { ...over, age: 50 }), data).contributions.traditional401k).toBe(32_500);
+    expect(calculate(profile(140_000, { ...over, age: 61 }), data).contributions.traditional401k).toBe(35_750);
+    expect(calculate(profile(140_000, { ...over, age: 64 }), data).contributions.traditional401k).toBe(32_500);
   });
 
   it("shares the 401k limit between traditional and Roth", () => {
@@ -400,5 +402,206 @@ describe("earned income credit", () => {
     const b = calculate(profile(30_000, head(1)), data);
     expect(b.federal.tax).toBe(585 - 2_200 - b.federal.earnedIncomeCredit);
     expect(b.totals.takeHome).toBeGreaterThan(30_000 - b.fica.total);
+  });
+});
+
+// Spouse inputs. Without a spouse the entered pay is the household's, as before.
+describe("a spouse on a joint return", () => {
+  const joint = (annual: number, spouse: Profile["spouse"], overrides: Parameters<typeof profile>[1] = {}) =>
+    calculate(profile(annual, { filingStatus: "mfj", spouse, ...overrides }), data);
+
+  it("applies the Social Security wage base to each spouse", () => {
+    const b = joint(150_000, { age: 35, wages: 150_000 });
+    expect(b.gross.spouse).toBe(150_000);
+    expect(b.gross.total).toBe(300_000);
+    expect(b.fica.socialSecurity).toBe(18_600); // 6.2% of $150,000, twice
+    expect(b.fica.medicare).toBe(4_350);
+    // The additional Medicare threshold is for the couple: 0.9% of $50,000.
+    expect(b.fica.additionalMedicare).toBe(450);
+    // Entered as one earner, the household hits the wage base once.
+    expect(calculate(profile(300_000, { filingStatus: "mfj" }), data).fica.socialSecurity).toBe(11_439);
+  });
+
+  it("caps each spouse at the wage base separately", () => {
+    const b = joint(200_000, { age: 35, wages: 100_000 });
+    expect(b.fica.socialSecurity).toBe(11_439 + 6_200);
+    expect(b.fica.additionalMedicare).toBe(450);
+  });
+
+  it("ignores the spouse unless the return is joint", () => {
+    const b = calculate(profile(100_000, { spouse: { age: 40, wages: 50_000 } }), data);
+    expect(b.gross.spouse).toBe(0);
+    expect(b.gross.total).toBe(100_000);
+    expect(b.contributions.spouse).toBeUndefined();
+  });
+
+  it("gives each spouse their own 401k limit and catch-up", () => {
+    const b = joint(
+      200_000,
+      { age: 52, wages: 100_000, traditional401k: usd(40_000) },
+      {
+        contributions: { traditional401k: usd(24_500) },
+        employer: { match: [{ rate: 1, upToPercent: 4 }] },
+      },
+    );
+    expect(b.contributions.spouse?.traditional401k).toBe(32_500);
+    expect(b.contributions.traditional401k).toBe(57_000);
+    expect(b.federal.wages).toBe(300_000 - 57_000);
+    expect(b.fica.wages).toBe(300_000);
+    // The match is on the filer's own pay and contributions: 4% of $200,000.
+    expect(b.contributions.employerMatch).toBe(8_000);
+  });
+
+  it("resolves the spouse's percent contributions against the spouse's wages", () => {
+    const b = joint(100_000, { age: 40, wages: 50_000, roth401k: pct(10) });
+    expect(b.contributions.spouse?.roth401k).toBe(5_000);
+  });
+
+  it("gives each spouse an IRA limit, on the couple's pay", () => {
+    const b = joint(
+      100_000,
+      { age: 40, wages: 0, rothIra: usd(7_500) },
+      { contributions: { rothIra: usd(7_500) } },
+    );
+    expect(b.contributions.rothIra).toBe(15_000);
+    expect(b.contributions.spouse?.rothIra).toBe(7_500);
+  });
+
+  it("limits a traditional IRA deduction when only the spouse has a workplace plan", () => {
+    // Joint MAGI of $245,000 is 30% into the $242,000 to $252,000 range.
+    const b = joint(
+      145_000,
+      { age: 40, wages: 100_000, traditional401k: usd(0), coveredByWorkplacePlan: true },
+      { coveredByWorkplacePlan: false, contributions: { traditionalIra: usd(7_500) } },
+    );
+    expect(b.federal.iraDeduction).toBe(5_250);
+  });
+
+  it("adds the spouse's extra standard deduction and senior deduction at 65", () => {
+    const b = joint(100_000, { age: 66, wages: 0 }, { age: 70 });
+    expect(b.federal.standardDeduction).toBe(32_200 + 2 * 1_650);
+    expect(b.federal.seniorDeduction).toBe(12_000);
+    expect(b.federal.taxableIncome).toBe(100_000 - 35_500 - 12_000);
+    expect(b.federal.tax).toBe(5_804); // $2,480 plus 12% of $27,700
+  });
+});
+
+// Figures read on the 2026 Schedule 1-A, Part V.
+describe("senior deduction", () => {
+  const senior = (annual: number, overrides: Parameters<typeof profile>[1] = {}) =>
+    calculate(profile(annual, { age: 65, ...overrides }), data).federal.seniorDeduction;
+
+  it("gives $6,000 at 65 and nothing younger", () => {
+    expect(senior(60_000)).toBe(6_000);
+    expect(senior(60_000, { age: 64 })).toBe(0);
+  });
+
+  it("shrinks by 6% of income over $75,000 ($150,000 joint)", () => {
+    expect(senior(100_000)).toBe(4_500);
+    expect(senior(180_000)).toBe(0);
+    // Joint, both 65: each loses 6% of $50,000.
+    expect(senior(200_000, { filingStatus: "mfj", spouse: { age: 65 } })).toBe(6_000);
+  });
+
+  it("is taken on top of the standard deduction", () => {
+    const b = calculate(profile(60_000, { age: 65 }), data);
+    expect(b.federal.taxableIncome).toBe(60_000 - 18_150 - 6_000);
+  });
+});
+
+// Figures read on the 2026 Schedule 1-A, Part II.
+describe("tips deduction", () => {
+  const withTips = (annual: number, tips: number, overrides: Parameters<typeof profile>[1] = {}) =>
+    calculate(profile(annual, { tips, ...overrides }), data);
+
+  it("counts tips as pay for every tax and deducts them from income tax", () => {
+    const b = withTips(60_000, 10_000);
+    expect(b.gross.tips).toBe(10_000);
+    expect(b.gross.total).toBe(70_000);
+    expect(b.fica.wages).toBe(70_000);
+    expect(b.federal.tipsDeduction).toBe(10_000);
+    expect(b.federal.taxableIncome).toBe(70_000 - 16_100 - 10_000);
+  });
+
+  it("caps the deduction at $25,000 per return", () => {
+    expect(withTips(50_000, 30_000).federal.tipsDeduction).toBe(25_000);
+    expect(withTips(50_000, 30_000, { filingStatus: "mfj" }).federal.tipsDeduction).toBe(25_000);
+  });
+
+  it("loses $100 per full $1,000 over $150,000 ($300,000 joint)", () => {
+    expect(withTips(160_000, 10_000).federal.tipsDeduction).toBe(8_000);
+    expect(withTips(160_500, 10_000).federal.tipsDeduction).toBe(8_000); // $20,500 over counts as 20
+    expect(withTips(290_000, 20_000, { filingStatus: "mfj" }).federal.tipsDeduction).toBe(19_000);
+  });
+
+  it("stacks with the overtime deduction", () => {
+    const b = calculate(
+      profile(0, {
+        tips: 5_000,
+        income: { kind: "hourly", rate: 30, hoursPerWeek: 40, weeksPerYear: 52, overtimeHoursPerWeek: 5 },
+      }),
+      data,
+    );
+    expect(b.federal.overtimeDeduction).toBe(3_900);
+    expect(b.federal.tipsDeduction).toBe(5_000);
+    expect(b.federal.taxableIncome).toBe(79_100 - 16_100 - 3_900 - 5_000);
+  });
+});
+
+describe("refundable child tax credit", () => {
+  it("is figured on wages after a 401k and cafeteria-plan money", () => {
+    // W-2 wages are $20,000 less $2,000 and $3,000, so 15% of $12,500 over $2,500.
+    const b = calculate(
+      profile(20_000, {
+        filingStatus: "hoh",
+        dependents: { children: 2 },
+        contributions: { traditional401k: usd(2_000), healthPremiums: usd(3_000) },
+      }),
+      data,
+    );
+    expect(b.federal.refundableCredit).toBe(1_875);
+  });
+});
+
+// From 2026 catch-up money must be Roth above $150,000 of Social Security wages (Notice 2025-67).
+describe("Roth catch-up rule", () => {
+  const over = { contributions: { traditional401k: usd(40_000) } };
+
+  it("moves catch-up money to Roth above $150,000 of Social Security wages", () => {
+    const b = calculate(profile(200_000, { ...over, age: 50 }), data);
+    expect(b.contributions.traditional401k).toBe(24_500);
+    expect(b.contributions.roth401k).toBe(8_000);
+    expect(b.federal.wages).toBe(175_500);
+    expect(b.warnings.join(" ")).toMatch(/Roth/);
+  });
+
+  it("leaves Roth money already there to cover the catch-up", () => {
+    const b = calculate(
+      profile(200_000, { age: 50, contributions: { traditional401k: usd(20_000), roth401k: usd(12_500) } }),
+      data,
+    );
+    expect(b.contributions.traditional401k).toBe(20_000);
+    expect(b.contributions.roth401k).toBe(12_500);
+  });
+
+  it("measures wages after cafeteria-plan money", () => {
+    // $155,000 less $6,000 of premiums is $149,000 of Social Security wages.
+    const b = calculate(
+      profile(155_000, { age: 50, contributions: { traditional401k: usd(32_500), healthPremiums: usd(6_000) } }),
+      data,
+    );
+    expect(b.contributions.traditional401k).toBe(32_500);
+  });
+
+  it("applies to the spouse on their own wages", () => {
+    const b = calculate(
+      profile(50_000, {
+        filingStatus: "mfj",
+        spouse: { age: 55, wages: 160_000, traditional401k: usd(32_500) },
+      }),
+      data,
+    );
+    expect(b.contributions.spouse?.traditional401k).toBe(24_500);
+    expect(b.contributions.spouse?.roth401k).toBe(8_000);
   });
 });

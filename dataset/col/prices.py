@@ -11,6 +11,9 @@ part (PARPP 10998) as an area of its own.
 Sales tax: the combined state and local rate for every ZCTA comes from localtax/build_localtax.py
 (generated/localtax.json). Averages for states, price areas and the nation are weighted by each
 ZCTA's population (ACS 2020-2024, table B01003).
+
+Urban share: how much of each ZCTA's population lives in a 2020 Census urban area, and how big its
+main urban area is, for the survey's spending by population size of area (urban_shares).
 """
 
 import csv
@@ -207,3 +210,48 @@ def load_localtax():
     if not path.exists():
         raise SystemExit("generated/localtax.json is missing: run localtax/build_localtax.py first")
     return json.loads(path.read_text())
+
+
+# Upper bounds of the survey's urban size classes (Table 2400): under 100,000, 100,000 to 249,999,
+# 250,000 to 999,999, 1,000,000 to 2,499,999, 2,500,000 to 4,999,999, and 5,000,000 or more.
+URBAN_SIZES = [100_000, 250_000, 1_000_000, 2_500_000, 5_000_000]
+
+
+def urban_shares(pop):
+    """{zcta: (percent of people in an urban area, size class 0-5 of its main urban area)}.
+
+    The Census 2020 urban area to ZCTA file gives only land, so people are estimated the way places
+    are elsewhere here: each urban area's 2020 population spread evenly over its land, capped at the
+    ZCTA's population. A dense core holds more people than its area's average, so the share is never
+    below the share of the ZCTA's land that is urban. The main urban area is the one holding most of
+    those people. A ZCTA with no urban land is 0% urban.
+    """
+    sheet = openpyxl.load_workbook(RAW / "2020_Census_ua_list_all.xlsx", read_only=True, data_only=True).worksheets[0]
+    areas = {}
+    for r in list(sheet.iter_rows(values_only=True))[1:]:
+        if r[0] and r[4]:
+            areas[str(r[0]).zfill(5)] = (int(r[2]), int(r[4]))
+    people = defaultdict(lambda: defaultdict(float))
+    land, urban_land = {}, defaultdict(int)
+    with open(RAW / "tab20_ua20_zcta520_natl.txt", encoding="utf-8-sig") as f:
+        head = f.readline().rstrip("\n").split("|")
+        idx = {h: i for i, h in enumerate(head)}
+        for line in f:
+            p = line.rstrip("\n").split("|")
+            ua, z = p[idx["GEOID_UA_20"]], p[idx["GEOID_ZCTA5_20"]]
+            if not ua or not z or ua not in areas:
+                continue
+            ua_pop, ua_land = areas[ua]
+            part = int(p[idx["AREALAND_PART"]] or 0)
+            people[z][ua] += ua_pop * part / ua_land
+            land[z] = int(p[idx["AREALAND_ZCTA5_20"]] or 0)
+            urban_land[z] += part
+    out = {}
+    for z, parts in people.items():
+        main = max(parts, key=parts.get)
+        size = sum(1 for bound in URBAN_SIZES if areas[main][0] >= bound)
+        total = pop.get(z, 0)
+        land_share = urban_land[z] / land[z] if land.get(z) else 1.0
+        share = min(1.0, max(land_share, sum(parts.values()) / total)) if total else 1.0
+        out[z] = (round(100 * share), size)
+    return out

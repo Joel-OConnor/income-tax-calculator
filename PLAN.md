@@ -53,7 +53,7 @@ There is no official API for tax brackets. The IRS publishes federal figures in 
 
 ### Current state of the 2026 data
 
-All 50 states and DC are in. Of 244 groups of values, 153 are primary, 90 secondary and 1 unverified (the refundable child tax credit rule in the federal file).
+All 50 states and DC are in. Of 262 groups of values, 176 are primary, 86 secondary and none unverified (build of 2026-12-13).
 
 - **Brackets:** read from the state's own publication for 38 of the 43 jurisdictions that tax wages. Still secondary: CO, IL, NJ, NY, PA (from the first spike) and ME (maine.gov blocks both the fetch tool and the browser pane).
 - **Using 2025 values because 2026 is not published yet:** AR, DC, MD and VT standard deductions, AR, IA, NM, UT and VT exemptions, ID bracket threshold, the child credits in CA, CO, ME, NM and OR, California's earned income credit, and the income limit in DC's credit for filers without children. `npm run build` lists these as stale. Recheck when the 2026 return booklets come out (December to January).
@@ -73,9 +73,9 @@ Before this pass the engine treated premiums, flexible spending and commuter mon
 
 For every other state the flags rest on `oracle/flags.py`, which runs each kind of contribution through PolicyEngine in all 51 jurisdictions and compares how far state tax moves. 241 of 255 cases agree. The 14 that differ are explained: Arkansas's unmodeled high-income table and two deductions PolicyEngine leaves out, a one-dollar boundary in Missouri where the statute backs ours, PolicyEngine's reversed 401k treatment in New Jersey and Pennsylvania, Pennsylvania's HSA deduction, and $5 in Utah from a later year's threshold. Alabama, Arkansas, Mississippi and Massachusetts were also read in their own instructions. The rest are marked `secondary` because nobody read the state's own form.
 
-**Employee payroll contributions** exist in 16 states, each confirmed on the state agency's page with its 2026 rate: AK, CA, CO, CT, DE, HI, MA, ME, MN, NJ, NY, OR, PA, RI, VT, WA. Alaska was missing before. The rates and wage caps are in each state's notes and are not computed yet. Maryland's start in 2027.
+**Employee payroll contributions** exist in 16 states, each confirmed on the state agency's page with its 2026 rate: AK, CA, CO, CT, DE, HI, MA, ME, MN, NJ, NY, OR, PA, RI, VT, WA. Alaska was missing before. The rates and wage caps are in each state's `payrollTaxes` and are computed (see the ZIP map section). Maryland's start in 2027.
 
-**Local taxes on wages** exist in 14 states: AL, CO, DE, IA, IN, KY, MD, MI, MO, NY, OH, OR, PA, WV. Colorado (Denver's $5.75 a month) and West Virginia (Charleston's $3 a week) were added. Several city rates come from Tax Foundation's 2023 table because the city sites block automated reading.
+**Local taxes on wages** exist in 14 states: AL, CO, DE, IA, IN, KY, MD, MI, MO, NY, OH, OR, PA, WV. Colorado (Denver's $5.75 a month) and West Virginia (Charleston's $3 a week) were added. Several city rates come from Tax Foundation's 2023 table because the city sites block automated reading. All of them are now computed from `dataset/col/generated/localtax.json` (see the ZIP map section and the work location section below).
 
 Not checked: Colorado's even split of the paid leave premium and its wage cap (the program's site blocks reading), and whether New Jersey counts expenses repaid from a taxed flexible spending account toward the medical deduction.
 
@@ -226,18 +226,21 @@ A pure TypeScript library. `calculate(profile, data)` takes a profile and a year
 - `src/federal.ts`, `src/state.ts`, `src/contributions.ts`, `src/income.ts`, `src/brackets.ts`: the pieces.
 - `src/derive.ts`: `perPeriod`, `applyChange` (raise or cut), `marginalRate`, `compareStates`, `taxCurve`.
 - `src/types.ts`: `Profile` (inputs) and `Breakdown` (outputs). The UI builds against these.
-- `npm test` runs 204 tests. Federal cases are worked by hand from the IRS figures. State cases include the cumulative amounts printed in California's schedules and 11 figures from Connecticut's printed tax tables. Every state is swept across incomes and filing statuses for sane output.
+- `npm test` runs 276 tests. Federal cases are worked by hand from the IRS figures. State cases include the cumulative amounts printed in California's schedules and 11 figures from Connecticut's printed tax tables. Every state is swept across incomes and filing statuses for sane output.
 
 Simplifications in the engine, beyond the data limits listed above:
 
 - The earned income credit counts the children entered as under 17, uses the filer's own age for the 25 to 64 test, and takes earned income as wages after pre-tax deductions. Investment income limits are not checked. Where a state lets the filer choose a refundable or nonrefundable credit, the engine takes whichever leaves less tax.
 - State credits for children count only the children under 17 that the form asks about. Minnesota's also covers 17-year-olds, and Massachusetts's and Maryland's also cover some disabled or older dependents.
 - Oklahoma's 5% is taken on the federal child tax credit. Where the federal form limits the child credit and the credit for other dependents together, the limit is shared between them in proportion.
-- Income used for IRA limits is AGI before the IRA deduction. The joint-filer rule for a spouse covered by a workplace plan is not applied.
-- The extra standard deduction at 65 is applied for the filer only. The temporary $6,000 senior deduction is not included.
+- Income used for IRA limits is AGI before the IRA deduction. On a joint return each spouse gets their own IRA limit on the couple's combined pay, and a filer without a workplace plan whose spouse has one uses the $242,000 to $252,000 range.
+- On a joint return with a spouse entered, each spouse gets their own 401k limit, catch-up and Social Security wage base. The additional Medicare threshold is for the couple. Health premiums, FSA, HSA, commuter money and the employer match are all taken to be on the filer's job. Without a spouse entered, joint pay is treated as one earner's, as before.
+- The extra standard deduction at 65 counts the filer and an entered spouse. The 2025 to 2028 senior deduction ($6,000 each at 65, less 6% of income over $75,000 or $150,000 joint) is taken after the standard deduction.
+- Qualified tips are part of gross pay and taxed for Social Security and Medicare. The tips deduction (up to $25,000 per return) phases out like the overtime one, and both can be taken.
+- From 2026, catch-up 401k money is moved to Roth, with a warning, when that person's Social Security wages are over $150,000. The rule looks at last year's wages, and this year's stand in for them.
 - All overtime hours are assumed to qualify for the federal overtime deduction.
-- The refundable part of the child tax credit uses the 15% of earnings over $2,500 rule, which is in the dataset as unverified.
-- States that start from federal taxable income inherit the federal overtime deduction. Whether each one allows it is not checked.
+- The refundable part of the child tax credit is 15% of W-2 wages over $2,500 (after 401k and cafeteria-plan money), the same wages as the earned income credit. The rule for three or more children that refunds payroll tax paid is not modeled.
+- States that start from federal taxable income inherit the federal overtime and tips deductions, and other states don't get them, unless the state file says otherwise. Colorado adds overtime back from 2026 (HB25-1296) and keeps tips. Michigan (2025 PA 24, 2026 to 2028) and Idaho (HB 559) deduct both. The other states that start from federal taxable income (IA, MT, ND) were not checked.
 - The federal return takes the standard deduction, or state income tax itemized when that is larger. Other itemized deductions (property tax, mortgage interest, charity) are not asked for.
 - Federal and state tax are solved together, because itemizing makes federal tax depend on state tax and three states deduct federal tax.
 
@@ -245,6 +248,8 @@ Simplifications in the engine, beyond the data limits listed above:
 
 - Income: annual salary, or hourly rate with hours per week, weeks per year, and overtime hours
 - Bonus and other taxable compensation
+- Qualified tips
+- For married filing jointly, optionally the spouse: age, wages, and their own 401k and IRA contributions
 - State, filing status, age, number of dependents (children under 17 and other), and each child's age. A child with no age entered is taken to be 10.
 - Tax year
 - Contributions, each as a dollar amount or percent of pay:
@@ -285,12 +290,18 @@ Total compensation is shown separately: gross plus employer match, employer HSA,
 
 ### Inputs panel
 Everything in the inputs list, with dollar/percent toggles and inline limit warnings.
+- Home ZIP code sits under State, so local tax reaches the headline for anyone who enters one. The budget and maps use the same ZIP.
+- Optional work ZIP code. It is looked up through `/api/zip/<zip>` and its `localTaxes` become `profile.workLocalTaxes`. A work ZIP in another state is ignored, and the hint says so. The work ZIP is saved as `workZip` beside the profile; its keys are looked up again on each load.
+- Maryland and Indiana with no ZIP show a prompt that county tax is missing until a ZIP is entered.
+- Tips, and for married filing jointly a spouse section (age, pay, 401k and IRA with $/% of their pay, workplace plan). With no spouse pay a note says all pay is treated as one earner's.
+- Health premiums suggest the KFF average worker contribution for the household's tier (single or family) via `suggestedPremium`. A first visit starts from it, and while the input still holds the suggestion it follows the household from single to family.
 
 ### Pay breakdown
 Gross and net side by side for hourly, daily, weekly, biweekly, semi-monthly, monthly, quarterly, and yearly. Daily assumes 5 working days a week unless changed.
 
 ### Tax breakdown
-- Where each gross dollar goes: federal income tax, state income tax, Social Security, Medicare, retirement and benefit contributions, take-home. Shown as amounts and as percent of gross.
+- A headline sentence at the top of the results: total tax, split into federal income, state, local, Social Security and Medicare and state payroll programs, as a share of gross, with income tax alone. When refundable credits make tax negative it says how much credits pay you instead.
+- Where each gross dollar goes: federal income tax, state income tax, Social Security, Medicare, retirement and benefit contributions, take-home. Shown as amounts and as percent of gross. Percents are always of gross pay. When credits pay out more than the tax, a "Credits paid to you" block runs past gross and the Total tax tile shows the amount paid back.
 - Federal and state bracket tables showing how much income fell in each bracket and the tax from it.
 - Effective and marginal rates for federal, state, and combined.
 
@@ -301,7 +312,9 @@ Base and scenario side by side across every figure above, with deltas. Includes 
 - Runs the same profile through every state.
 - Sortable table and bar chart: state tax, total tax, net take-home, and difference from the home state.
 - Pin two or three states for a detailed side-by-side.
-- Labeled as income tax only. Sales tax, property tax, local income taxes, and cost of living are not part of it, so a no-income-tax state is not automatically cheaper overall.
+- Your own state uses your home and work ZIP local taxes (`compareStates(profile, data, local)`), so its row matches the headline. Other states leave local income tax out, labeled on each row and card. A population-weighted typical local tax per state was considered and left for later: it needs the ZIP table and one tax run per set of local keys in each state.
+- Tax as a share of gross divides by each row's `grossTotal`, which includes a spouse's pay.
+- Sales tax, property tax and cost of living are not part of it, so a no-income-tax state is not automatically cheaper overall.
 
 ### Tax curve chart
 Total tax against income as a stacked area (federal, state, FICA), with:
@@ -315,8 +328,10 @@ Last synced time, dataset version, tax year, sync button, error state.
 ## Known limits, shown in the UI
 
 - This computes annual tax liability spread evenly across pay periods. Actual paycheck withholding differs, especially on bonuses.
-- Local income taxes and state payroll taxes (SDI, paid leave programs) are not included in v1. Affected states show a note.
-- For married filing jointly, results assume the entered income is the whole household's unless spouse income is added.
+- State payroll programs and local income taxes are included. Local taxes follow the home ZIP, plus the work ZIP when one is given. Commuting across a state line is not modeled.
+- For married filing jointly, results treat the entered income as one earner's unless spouse wages are added. State payroll program wage bases and caps apply to each spouse.
+- With a work ZIP, only the filer's pay is taken as earned there. A spouse is taken to work where they live.
+- Other states in the state comparison and state map leave local income tax out.
 - Standard deduction, except that state income tax is itemized on the federal return when that is larger. No other itemizing in v1.
 - A few state rules are still not modeled (see the dataset section). Affected states show a note.
 - Estimate only, not tax advice.
@@ -344,22 +359,35 @@ A section after the pay table estimates monthly living costs for the household a
 - **Levels:** basic, moderate and comfortable follow the second, third and fourth income fifths, with the low-cost, moderate and liberal food plans and a smaller or larger home.
 - **Not double counted:** health insurance premiums and retirement saving, which take-home pay already excludes, and internet, which is split out of household expenses.
 - **Checked:** 17 engine tests, including groceries and childcare worked by hand. Totals for a single adult came within 8 to 21% of EPI's Family Budget Calculator in three places, mostly from transportation.
-- **Gaps:** transportation and gas are national, childcare is 2022 prices brought forward, rent is a renter's 40th-percentile figure, and state averages hide city differences. A next step would be a rural and urban split for car costs (the survey has a table by area type, and the ZIP table already marks metro ZIPs).
+- **Gaps:** childcare is 2022 prices brought forward, rent is a renter's 40th-percentile figure, and state averages hide city differences. Vehicle value taxes and registration fees don't vary by state yet.
+- **Fixed 2026-12-13:** groceries take off the 34% of food eaten out (ERS), so food is no longer counted twice (one adult in Austin: $444 a month with eating out, was $586). Car costs, car payment, transit, phone and alcohol follow the adults, so a single parent no longer gets a couple's two cars (one adult to one adult and a toddler: +17%, MIT has about 16%). Gas is scaled by state (EIA 2024 prices). A ZIP mixes the survey's rural and urban-by-size spending on getting around by the share of its people in a Census urban area. New lines: health insurance outside work (KFF benchmark, CMS age curve, the 2026 premium tax credit, Medicaid where expanded), renter's insurance (NAIC), alcohol. Homeowners insurance is scaled by the state's NAIC average. New settings: `coverage` and `childcareNeeded`. Cost-of-living schema 5.
 
 ## ZIP map, local taxes and state payroll programs (added 2026-12-01)
 
 A ZIP code map after the state map prices every ZIP on your pay: take-home after federal, state and local income tax, minus living costs at that ZIP's rent, its metro area's prices and its own combined sales tax. Method, sources and gaps are in `dataset/col/README.md`.
 
-- **Engine:** `calculate(profile, data, local)` takes the local tax keys of a ZIP and adds them (with their effect on federal itemizing), and every state's employee payroll programs (`payrollTaxes` in the state files: CA SDI, NY PFL and DBL, NJ, WA, OR and the rest). `estimateBudget` uses the ZIP's metro price level and swaps the area's typical sales tax for the ZIP's own. `livingByZip` prices every ZIP in about 100 ms by running the tax calculation once per state and set of local taxes.
+- **Engine:** `calculate(profile, data, local)` takes the local tax keys of a ZIP and adds them (with their effect on federal itemizing), and every state's employee payroll programs (`payrollTaxes` in the state files: CA SDI, NY PFL and DBL, NJ, WA, OR and the rest). `estimateBudget` uses the ZIP's metro price level and swaps the area's typical sales tax for the ZIP's own. `livingByZip` prices every ZIP in about 100 ms by running the tax calculation once per state and set of local taxes. The profile's optional `workLocalTaxes` (the work ZIP's keys) adds taxes owed where you work; see the next section.
 - **Data:** 2,288 local income taxes and a sales tax rate for all 33,642 ZCTAs, built from each state's official 2026-10-01 tables by `dataset/col/localtax/` (one module per state, each checked against the official file by a second pass). BEA 2024 price parities for 387 metro areas and each state's nonmetro part. ACS population per ZIP. Bundle schema 6, cost-of-living schema 3.
 - **App:** the ZIP entered in the budget now also brings its local income tax into take-home and the tax breakdown. Sync stores the outlines (`map_shapes`) and serves them and a column table of all ZIPs from `/api/map/shapes` and `/api/map/zips`, versioned by hash so the browser caches them.
 - **Map:** canvas, 33k outlines, drag and pinch or Ctrl-scroll to zoom, hover and click for details, "Use this ZIP for my budget", search, zoom to a state, best and worst ZIPs with 5,000+ people. Color by left over, effective cost (living costs plus state and local tax), living costs, or state and local tax, in steps weighted by population.
 - **Checked:** 236 engine tests, including NYC, Pittsburgh and Philadelphia worked through, CA SDI, NY caps, NJ wage bases, and the ZIP table matching the full calculation. Sales tax averages weighted by population match Tax Foundation's within half a point in 44 states; AL, CO, AK, AR, MO, NM and KS run 0.6 to 1.5 points low, where many ZIPs sit outside the city limits that set most of the rate.
 
+
+## Work location, low-income credits and state fixes (added 2026-12-13)
+
+- **Work location.** `profile.workLocalTaxes` holds the local tax keys of the work ZIP. Left out, work is home, so earlier results don't change. Each local tax now says who owes it (`situs`): residence (MD, IN, IA, NY, Ohio school districts, Portland arts tax), work (AL occupational taxes, Denver OPT, West Virginia city fees, Kentucky occupational taxes, Pennsylvania LST), or both (Ohio cities, Pennsylvania EIT and Philadelphia, Michigan cities, Wilmington, Kansas City and St. Louis, Metro and Multnomah County). A tax owed where you work uses its non-resident rate when you live elsewhere.
+- **Credits between home and work.** Ohio: the home city is assumed to credit the work city's tax up to its own rate. Each city sets its own credit and many give less, so this can understate tax. Pennsylvania: you pay the higher of the home resident rate and the work place's non-resident rate (Act 32), and Philadelphia's non-resident wage tax (3.43% to June 30, 2026, 3.425% after, read on phila.gov) is assumed to be credited the same way. Michigan: non-residents pay half the resident rate (Grand Rapids' table of all 24 cities, Detroit 1.2%), and the home city's credit is capped at its own non-resident tax (MCL 141.665). Louisville charges non-residents 1.45% and nothing on residents' pay earned outside the county (from search summaries of the Metro code, secondary).
+- **Not modeled:** work in another state, several jobs in different places, and a credit between Kansas City and St. Louis.
+- **Pennsylvania tax forgiveness** is in `taxAdjustments` with a new `dependentIncomeOffset` ($9,500 per dependent). A family of four on $30,000 owes no Pennsylvania tax. The Working Pennsylvanians Tax Credit (10% of the federal earned income credit, refundable, from 2025) was already in.
+- **Kentucky family size credit** is in `taxAdjustments` with a new `pointsByFamilySize`. The percentage steps were read in the 2023 Schedule ITC table, and the thresholds are the 2026 HHS poverty guidelines. Marked secondary until Kentucky prints its 2026 table.
+- **Overtime and tips.** New rule flags `allowsFederalOvertimeDeduction` and `allowsFederalTipsDeduction` (see the federal overtime line above).
+- **New York recapture** amounts were recomputed in cents from the 2026 brackets, so a fully phased-in filer pays exactly the flat rate (single $170,000 owes $9,558). The 2026 IT-201 instructions are not out yet.
+- **Notes.** State notes no longer say payroll programs or local taxes are left out, and `npm run build:data` fails if one does.
+
 ## Later
 
 - Itemized deductions
-- Spouse income as a separate input with its own contributions
+- The spouse's own health premiums, FSA, HSA and employer match (wages, 401k and IRA are in)
 - Saver's credit
 - Other low-income rules: state household, renter and sales tax credits, and the low-income exemptions and tax tables in states such as Arkansas, Iowa, Kentucky, Massachusetts and Virginia
 - Self-employment income

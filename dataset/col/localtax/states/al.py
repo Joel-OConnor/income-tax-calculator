@@ -257,6 +257,7 @@ def income(ctx):
             "rate": rate,
             "source": "al-opelika-2025" if city == "Opelika" else "al-alm-occupational",
             "note": "Owed on wages earned in the city, whatever your home.",
+            "situs": "work",
         }
         by_place[g] = jid
     jurisdictions["AL-macon"] = {
@@ -267,6 +268,7 @@ def income(ctx):
         "rate": 0.01,
         "source": "al-macon-act",
         "note": "Applies in Macon County outside Tuskegee and Shorter, which have their own.",
+        "situs": "work",
     }
     exempt = {by_place[places[norm("Tuskegee")]], by_place[places[norm("Shorter")]]}
     assign = {}

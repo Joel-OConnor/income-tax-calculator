@@ -380,7 +380,7 @@
     "hasStatePayrollTax": true,
     "notes": [
       "New Jersey taxes most money taken from pay before federal tax: health premiums, flexible spending and commuter accounts, HSA contributions, and retirement plans other than a 401(k), such as a 403(b) or 457. This is included, with the retirement contribution you enter treated as a 401(k), which New Jersey does not tax.",
-      "Employees pay unemployment, workforce, disability and family leave contributions: 0.425% of the first $44,800 of wages and 0.42% of the first $171,100, about $909 a year at most. Not included.",
+      "Employees pay unemployment, workforce, disability and family leave contributions: 0.425% of the first $44,800 of wages and 0.42% of the first $171,100, about $909 a year at most. This is included.",
       "Health premiums that New Jersey taxes count as medical expenses, which are deductible above 2% of income. This is included for premiums only.",
       "New Jersey gives no deduction for traditional IRA contributions. This is included."
     ],

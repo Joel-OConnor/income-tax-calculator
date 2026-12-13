@@ -8,6 +8,10 @@ import { pct, signedUsd, usd } from "@/lib/format";
 interface Props {
   profile: Profile;
   bundle: Bundle;
+  /** Home ZIP local tax keys, counted for your own state only. */
+  local: string[];
+  /** Your ZIP's place, when one is in use. */
+  placeName: string | null;
   pinned: string[];
   onPinned: (codes: string[]) => void;
 }
@@ -15,16 +19,15 @@ interface Props {
 type SortKey = "name" | "stateTax" | "totalTax" | "takeHome";
 const MAX_PINS = 3;
 
-export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
+export function StateCompare({ profile, bundle, local, placeName, pinned, onPinned }: Props) {
   const [sort, setSort] = useState<{ key: SortKey; descending: boolean }>({
     key: "takeHome",
     descending: true,
   });
-  const rows = useMemo(() => compareStates(profile, bundle), [profile, bundle]);
+  const rows = useMemo(() => compareStates(profile, bundle, local), [profile, bundle, local]);
   const byCode = useMemo(() => new Map(rows.map((r) => [r.code, r])), [rows]);
   const home = byCode.get(profile.state);
   const highestStateTax = Math.max(1, ...rows.map((r) => r.stateTax));
-  const gross = home ? home.takeHome + home.totalTax : 0;
 
   const sorted = useMemo(() => {
     const direction = sort.descending ? -1 : 1;
@@ -96,11 +99,18 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
           </>
         )}
         <dt>Tax as share of gross</dt>
-        <dd>{gross > 0 ? pct(row.totalTax / gross) : "0.0%"}</dd>
+        <dd>{row.grossTotal > 0 ? pct(row.totalTax / row.grossTotal) : "0.0%"}</dd>
       </dl>
       {payrollNote(row)}
-      {row.hasLocalIncomeTaxes && (
-        <p className="hint">Local income taxes vary by place and aren&apos;t included here. The ZIP map below has them.</p>
+      {row.includesLocal ? (
+        <p className="hint">
+          Includes {usd(row.localTax)} of local income tax for {placeName ?? "your ZIP code"}
+          {profile.workLocalTaxes ? " and where you work" : ""}.
+        </p>
+      ) : (
+        row.hasLocalIncomeTaxes && (
+          <p className="hint">Local income taxes vary by place and aren&apos;t included here. The ZIP map below has them.</p>
+        )
       )}
     </div>
   );
@@ -110,9 +120,11 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
       <h2>The same pay in every state</h2>
       <p className="sub">
         Your exact inputs, run through each state&apos;s income tax and its payroll programs, such as
-        disability insurance and paid leave, which count in Total tax and take-home. Living costs
-        aren&apos;t counted, so a state with no income tax is not automatically cheaper to live in.
-        Where your pay goes furthest, below, adds them.
+        disability insurance and paid leave, which count in Total tax and take-home. Your own state
+        {local.length > 0 || profile.workLocalTaxes ? " also counts your ZIP's local income tax, so it matches the top of the page" : " counts no local income tax until you enter a ZIP code"}
+        . Other states leave local income tax out, since it depends on where in the state you&apos;d
+        live. Living costs aren&apos;t counted, so a state with no income tax is not automatically
+        cheaper to live in. Where your pay goes furthest, below, adds them.
       </p>
 
       <div className="pins">
@@ -156,7 +168,11 @@ export function StateCompare({ profile, bundle, pinned, onPinned }: Props) {
                   </td>
                   <td className="key">
                     {row.name}
-                    {row.hasLocalIncomeTaxes && <span className="tag">local taxes</span>}
+                    {row.includesLocal ? (
+                      <span className="tag">with your local tax</span>
+                    ) : (
+                      row.hasLocalIncomeTaxes && <span className="tag">local taxes not included</span>
+                    )}
                   </td>
                   <td className="num">
                     {row.stateTax > 0 && (

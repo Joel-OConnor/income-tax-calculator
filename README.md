@@ -6,18 +6,19 @@ It's an estimate, not tax advice.
 
 ## What it does
 
-- Takes annual salary or an hourly rate, plus bonus, and shows gross and net by hour, day, week, month, quarter and year.
+- Takes annual salary or an hourly rate, plus bonus and tips, and shows gross and net by hour, day, week, month, quarter and year.
 - Compares your pay now against a raise or cut, in dollars or percent.
-- Splits tax into federal income tax, Social Security and Medicare, and state income tax, with the brackets each dollar fell in.
+- Sums up your tax in one sentence, then splits it into federal income tax, Social Security and Medicare, state income tax, local income tax and state payroll programs, with the brackets each dollar fell in.
 - Handles 401k, IRA, Roth, HSA, FSA, commuter and health premium contributions, as dollars or a percent of pay, with employer match.
-- Covers single, married filing jointly and head of household, with dependents and each child's age.
+- Covers single, married filing jointly and head of household, with dependents and each child's age. On a joint return a spouse's own pay, age, 401k and IRA can be entered, so Social Security, contribution limits and state payroll caps apply to each of you.
+- Includes the federal deductions for tips, overtime and people 65 or older.
 - Includes the child tax credit, the earned income credit, and the state versions of both.
 - Compares the same pay across all 50 states and DC.
 - Charts tax against income and marks where the rules change.
 - Estimates monthly living costs for your household by state or ZIP code (rent, groceries, childcare, car, health care and the rest), lets you change any line and add your own like a student loan or a mortgage, and shows what's left of take-home pay.
 - Maps what's left over in every state, after that state's taxes and living costs.
 - Maps every ZIP code in the country the same way, with that ZIP's rent, its metro area's prices, its own combined sales tax and its local income taxes. Pick a ZIP on the map to use it for your budget.
-- Includes local income taxes (city, county and school district, for the ZIP you enter) and state payroll programs such as California SDI and New York paid leave.
+- Includes local income taxes (city, county and school district) for the home ZIP you enter, plus the taxes where you work if you give a work ZIP in the same state, and state payroll programs such as California SDI and New York paid leave.
 
 ## Running it
 
@@ -54,7 +55,7 @@ npm test
 
 ## What it doesn't cover
 
-State payroll contributions (disability and paid leave), local income taxes, itemized deductions beyond state income tax, self-employment income, and a spouse's income as a separate input. Each state's page in the app lists the rules it leaves out.
+Working in a different state from the one you live in, more than one job in different places, self-employment and investment income, and itemized deductions beyond state and local tax. Local tax needs a ZIP code: without one none is counted, and other states in the comparison leave it out. The spouse's own health premiums, HSA, FSA and employer match aren't separate inputs. Each state's page in the app lists the rules it leaves out.
 
 Some 2026 figures weren't published when the data was built, so a few states use 2025 values. `npm run build:data` lists them.
 

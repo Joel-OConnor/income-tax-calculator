@@ -275,7 +275,7 @@
         "it-201-i"
       ],
       "confidence": "secondary",
-      "note": "The IT-201 tax computation worksheets, as encoded by PolicyEngine. The base and increment amounts are tied to the bracket rates and thresholds, so they must be redone whenever those change. PolicyEngine's amounts may predate the 2026 rate cut on the lower brackets. Regenerate from the 2026 IT-201 instructions when published. Checked against PolicyEngine US 2.118.6 with oracle/compare.py on 2026-11-12.",
+      "note": "Recomputed on 2026-12-13 from this file's 2026 brackets by the IT-201 tax computation worksheet method: each level's base is the full recapture at the start of the previous recapture bracket (top rate times that income, less the bracket tax there), and its increment is the next bracket's full recapture less the base. The first level recaptures to the bracket that holds the $107,650 AGI threshold. Kept in cents, so a fully phased-in filer pays exactly the flat rate (single $162,000 taxable at 5.9% is $9,558). The 2026 IT-201 instructions were not yet published (tax.ny.gov returned 404). The old PolicyEngine amounts were up to $1.25 off. Redo whenever the brackets change.",
       "minAgi": 107650,
       "phaseInLength": 50000,
       "levels": {
@@ -283,21 +283,21 @@
           {
             "over": 0,
             "base": 0,
-            "increment": 567
+            "increment": 568.25
           },
           {
             "over": 215400,
-            "base": 567,
-            "increment": 2047
+            "base": 568.25,
+            "increment": 2046.3
           },
           {
             "over": 1077550,
-            "base": 2614,
-            "increment": 30172
+            "base": 2614.55,
+            "increment": 30171.4
           },
           {
             "over": 5000000,
-            "base": 32786,
+            "base": 32785.95,
             "increment": 32500
           }
         ],
@@ -305,26 +305,26 @@
           {
             "over": 0,
             "base": 0,
-            "increment": 333
+            "increment": 332.5
           },
           {
             "over": 161550,
-            "base": 333,
-            "increment": 807
+            "base": 332.5,
+            "increment": 807.75
           },
           {
             "over": 323200,
-            "base": 1140,
-            "increment": 3071
+            "base": 1140.25,
+            "increment": 3070.4
           },
           {
             "over": 2155350,
-            "base": 4211,
-            "increment": 60350
+            "base": 4210.65,
+            "increment": 60349.8
           },
           {
             "over": 5000000,
-            "base": 64561,
+            "base": 64560.45,
             "increment": 32500
           }
         ],
@@ -332,21 +332,21 @@
           {
             "over": 0,
             "base": 0,
-            "increment": 787
+            "increment": 786.87
           },
           {
             "over": 269300,
-            "base": 787,
-            "increment": 2559
+            "base": 786.87,
+            "increment": 2558.35
           },
           {
             "over": 1616450,
-            "base": 3346,
-            "increment": 45260
+            "base": 3345.23,
+            "increment": 45260.6
           },
           {
             "over": 5000000,
-            "base": 48606,
+            "base": 48605.83,
             "increment": 32500
           }
         ]
@@ -398,15 +398,16 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": true,
     "notes": [
-      "New York City and Yonkers levy their own resident income taxes. Not modeled.",
+      "New York City and Yonkers resident income taxes are included for your home ZIP code. They are owed where you live, not where you work.",
       "New York takes back the benefit of its lower brackets from filers with AGI over $107,650. This is included.",
-      "Employees pay 0.432% of wages for paid family leave, up to $411.91 a year, and up to $0.60 a week for disability insurance. Not included.",
+      "Employees pay 0.432% of wages for paid family leave, up to $411.91 a year, and up to $0.60 a week for disability insurance. This is included at the most an employer may take.",
       "Not modeled: New York's household credit, up to about $100 for low incomes, and the matching reduction it makes to the earned income credit."
     ],
     "maintainerNotes": [
       "From the PolicyEngine comparison run on 2026-11-12 (oracle/compare.py): recapture gaps were -$140 (single $120,000), -$1,984 (single $250,000), -$282 (joint $150,000), -$1,140 (joint $300,000). The recapture depends on taxable income and AGI together, so it does not fit an AGI-only schedule.",
       "From the PolicyEngine comparison run on 2026-11-12 (oracle/compare.py): our New York tax was $1,000 higher for a joint filer with two children at $90,000 and $500 higher for a head of household with one child at $60,000.",
-      "Replaced on 2026-11-12 when the rule was modeled: Not modeled: New York's tax benefit recapture, which takes back the benefit of the lower brackets from higher earners. Tax here is understated above roughly $107,650 of AGI, by about $140 at $120,000 and about $2,000 at $250,000 for a single filer."
+      "Replaced on 2026-11-12 when the rule was modeled: Not modeled: New York's tax benefit recapture, which takes back the benefit of the lower brackets from higher earners. Tax here is understated above roughly $107,650 of AGI, by about $140 at $120,000 and about $2,000 at $250,000 for a single filer.",
+      "Benefit recapture amounts recomputed from the brackets on 2026-12-13. Check against the 2026 IT-201 worksheets when they come out."
     ]
   }
 }

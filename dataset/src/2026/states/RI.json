@@ -347,7 +347,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employees pay 1.1% of the first $100,000 of wages for Temporary Disability Insurance, up to $1,100 a year. Not included."
+      "Employees pay 1.1% of the first $100,000 of wages for Temporary Disability Insurance, up to $1,100 a year. This is included."
     ],
     "maintainerNotes": [
       "PolicyEngine records a new high-income surtax on taxable income over $1,000,000 starting in tax year 2027 (1%, rising in later years). It does not apply to 2026."

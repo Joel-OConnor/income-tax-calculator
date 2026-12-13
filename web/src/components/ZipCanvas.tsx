@@ -9,6 +9,8 @@ interface Props {
   /** Fill for each ZIP. ZIPs left out are drawn in the no-data color. */
   colors: Map<string, string>;
   noData: string;
+  /** Stripes drawn over the no-data fill, so empty land can't pass for a light step. */
+  noDataStripe?: string;
   selected: string | null;
   /**
    * An area to zoom to, in map units, with how much room to leave around it
@@ -37,7 +39,7 @@ function cssColor(el: Element, value: string): string {
   return m ? getComputedStyle(el).getPropertyValue(m[1]).trim() || value : value;
 }
 
-export function ZipCanvas({ shapes, colors, noData, selected, focus, label, onHover, onSelect }: Props) {
+export function ZipCanvas({ shapes, colors, noData, noDataStripe, selected, focus, label, onHover, onSelect }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(0);
@@ -90,6 +92,31 @@ export function ZipCanvas({ shapes, colors, noData, selected, focus, label, onHo
 
       ctx.fillStyle = resolve(noData);
       for (const s of shapes.states) ctx.fill(s.path, "evenodd");
+      // Diagonal stripes over land with no ZIP, a fixed size on screen whatever the zoom.
+      if (noDataStripe) {
+        const size = Math.round(6 * dpr);
+        const tile = document.createElement("canvas");
+        tile.width = tile.height = size;
+        const t = tile.getContext("2d");
+        if (t) {
+          t.strokeStyle = resolve(noDataStripe);
+          t.lineWidth = 1.2 * dpr;
+          t.beginPath();
+          t.moveTo(0, size);
+          t.lineTo(size, 0);
+          t.moveTo(-size / 2, size / 2);
+          t.lineTo(size / 2, -size / 2);
+          t.moveTo(size / 2, size * 1.5);
+          t.lineTo(size * 1.5, size / 2);
+          t.stroke();
+          const pattern = ctx.createPattern(tile, "repeat");
+          if (pattern) {
+            pattern.setTransform(new DOMMatrix().scale(1 / (dpr * scale)));
+            ctx.fillStyle = pattern;
+            for (const s of shapes.states) ctx.fill(s.path, "evenodd");
+          }
+        }
+      }
 
       const groups = new Map<string, Path2D[]>();
       for (const s of shapes.zips) {
@@ -125,7 +152,7 @@ export function ZipCanvas({ shapes, colors, noData, selected, focus, label, onHo
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [shapes, colors, noData, selected, view, width, height, base]);
+  }, [shapes, colors, noData, noDataStripe, selected, view, width, height, base]);
 
   const clampView = useCallback(
     (v: View): View => {

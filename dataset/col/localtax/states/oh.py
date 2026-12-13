@@ -76,7 +76,8 @@ NOTES = [
     "Sales tax is 6.5% to 8% by county and transit district; groceries are exempt.",
     "Cities and villages tax wages where you live and work, from 0.5% to 3% (Columbus and Cleveland 2.5%); townships have no municipal income tax. A ZIP gets the city or village tax when most of its residents live inside it (estimated from Census population).",
     "214 school districts add their own income tax for residents, on Ohio taxable income or on earned income only (wages less 401(k) deferrals) depending on the district, matched to ZIPs by the district at each ZIP's center, or by the district of the city most residents live in when the center sits in a neighbouring city's district.",
-    "Resident credits for tax paid to a different work city and the school district senior and joint filing credits are left out.",
+    "When you work in a different city, its tax is charged and your home city is assumed to credit all of it, up to the home city's own rate. Each city sets its own credit and many give less or none, so the home city tax may be higher than shown. School district taxes are owed where you live only.",
+    "The school district senior and joint filing credits are left out.",
 ]
 
 STATE_RATE = 5.75
@@ -198,6 +199,8 @@ def municipal(ctx):
             "base": "wages",
             "rate": rate,
             "source": "oh-odt-muni",
+            "situs": "both",
+            "creditGroup": "OH-muni",
         }
         by_place[g] = jid
     if missed:

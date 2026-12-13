@@ -153,7 +153,7 @@
     "hasStatePayrollTax": false,
     "notes": [
       "West Virginia has no standard deduction. Taxable income is federal AGI, with state modifications, less exemptions.",
-      "Some West Virginia cities charge people who work there a flat weekly service fee. Charleston's is $3 a week. Not included.",
+      "Some West Virginia cities charge people who work there a flat weekly service fee, such as Charleston's $3 a week. They are counted where your work ZIP code is, or your home ZIP code when no work ZIP is given.",
       "Not modeled: filers with federal AGI of $10,000 or less can exclude up to $10,000 of earned income.",
       "Not modeled: the low-income family tax credit.",
       "From tax year 2027 rates can fall further under the revenue trigger in West Virginia Code 11-21-4h, so check the rates each year."

@@ -500,7 +500,7 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Some Alabama cities and counties levy occupational taxes on wages. Birmingham's is 1%. Not included.",
+      "About 25 Alabama cities and Macon County tax wages earned there, from 0.5% to 2% (Birmingham 1%). They are counted where your work ZIP code is, or your home ZIP code when no work ZIP is given.",
       "Alabama lets filers deduct their federal income tax. This is included.",
       "Alabama builds its own adjusted gross income instead of starting from federal AGI. For ordinary wage earners the two match.",
       "State of Alabama employees' contributions to the state retirement systems are taxable for Alabama even though they are deferred federally. Not modeled.",

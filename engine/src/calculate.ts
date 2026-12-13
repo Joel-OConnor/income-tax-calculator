@@ -26,7 +26,8 @@ function roundMoney<T>(value: T, key = ""): T {
  * income tax, Social Security and Medicare, state income tax, state payroll
  * taxes, local income taxes, and take-home.
  * `local` lists the bundle's local tax keys for where the person lives (a ZIP
- * code's `localTaxes`); none are charged when it is empty.
+ * code's `localTaxes`); none are charged when it is empty. `profile.workLocalTaxes`
+ * holds the work ZIP's keys; left out, the person is taken to work where they live.
  * Pure: the same profile and data always give the same answer.
  */
 export function calculate(profile: Profile, data: Bundle, local: string[] = []): Breakdown {
@@ -35,7 +36,9 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
   const { federal, taxYear } = data;
 
   const gross = grossPay(profile);
-  const payroll = payrollContributions(profile, gross.total, federal);
+  // The filer's own pay. Percent contributions and the employer match are figured on it.
+  const filerGross = gross.total - gross.spouse;
+  const payroll = payrollContributions(profile, filerGross, federal);
   const employerHsa = profile.contributions.hsaCoverage === "none" ? 0 : profile.employer.hsa;
 
   const hsaPayroll = profile.contributions.hsaViaPayroll ? payroll.hsa : 0;
@@ -44,14 +47,15 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
   // Cafeteria-plan deductions come out before every tax. A traditional 401k
   // comes out before income tax only, so Social Security and Medicare still apply to it.
   const cafeteria = payroll.healthPremiums + payroll.fsa + payroll.commuter + hsaPayroll;
-  const ficaWages = Math.max(0, gross.total - cafeteria);
+  const filerFicaWages = Math.max(0, filerGross - cafeteria);
+  const ficaWages = filerFicaWages + gross.spouse;
   const federalWages = Math.max(0, ficaWages - payroll.traditional401k);
 
   const incomeBeforeIra = Math.max(0, federalWages - hsaDirect);
-  const ira = iraContributions(profile, gross.total, incomeBeforeIra, federal);
+  const ira = iraContributions(profile, filerGross, incomeBeforeIra, federal);
   const agi = Math.max(0, incomeBeforeIra - ira.deduction);
 
-  const fica = ficaTax(ficaWages, profile, federal.fica);
+  const fica = ficaTax(filerFicaWages, profile, federal.fica, gross.spouse);
   const eic = federal.credits.earnedIncomeCredit;
   const federalFor = (stateIncomeTax: number) =>
     federalTax({
@@ -62,7 +66,8 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
       agi,
       iraDeduction: ira.deduction,
       overtimePremium: gross.overtimePremium,
-      earnedIncome: gross.total,
+      tips: gross.tips,
+      earnedIncome: federalWages,
       stateIncomeTax,
     });
   // States that start from federal taxable income make itemizers add their
@@ -89,13 +94,28 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
       federalChildlessAges: { min: eic.childlessMinAge, max: eic.childlessMaxAge },
       federalChildlessMaximum: eic.byChildren[0].maxCredit,
       payrollTax: fica.total,
+      federalOvertimeDeduction: f.overtimeDeduction,
+      federalTipsDeduction: f.tipsDeduction,
     });
 
   // Local income taxes build on the state's figures and, like state tax, can be itemized.
-  const localFor = (s: Breakdown["state"]) => localTaxes(local, data, { profile, ficaWages, federalWages, state: s });
+  // Work-location taxes come from profile.workLocalTaxes; without it, work is home.
+  // The spouse is taken to work where they live, so only the filer's pay is earned at the work place.
+  const workShare = ficaWages > 0 ? filerFicaWages / ficaWages : 1;
+  const localFor = (s: Breakdown["state"]) =>
+    localTaxes(local, data, { profile, ficaWages, federalWages, state: s, workShare }, profile.workLocalTaxes ?? local);
 
-  // Weekly caps count only the weeks actually worked.
-  const statePayroll = statePayrollTaxes(state, { fica: ficaWages, federal: federalWages }, weeksPerYear(profile.income));
+  // Wage bases and caps apply to each spouse on their own pay. Weekly caps count only the
+  // weeks the filer actually worked; the spouse's yearly wages are taken as a full year.
+  const spouse401k = payroll.spouse?.traditional401k ?? 0;
+  const statePayroll = statePayrollTaxes(state, [
+    {
+      fica: filerFicaWages,
+      federal: Math.max(0, filerFicaWages - payroll.filer.traditional401k),
+      weeks: weeksPerYear(profile.income),
+    },
+    { fica: gross.spouse, federal: Math.max(0, gross.spouse - spouse401k), weeks: 52 },
+  ]);
 
   // Federal tax can depend on state tax (itemizing) and state tax on federal
   // tax (states that deduct it), so the two are solved together. A few passes
@@ -119,8 +139,8 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
 
   const match = employerMatch(
     profile.employer.match,
-    payroll.traditional401k + payroll.roth401k,
-    gross.total,
+    payroll.filer.traditional401k + payroll.filer.roth401k,
+    filerGross,
   );
   const employeeTotal =
     payroll.traditional401k +
@@ -149,6 +169,16 @@ export function calculate(profile: Profile, data: Bundle, local: string[] = []):
       employerMatch: match,
       employerHsa,
       employerOther: Math.max(0, profile.employer.other),
+      ...(payroll.spouse && ira.spouse
+        ? {
+            spouse: {
+              traditional401k: payroll.spouse.traditional401k,
+              roth401k: payroll.spouse.roth401k,
+              traditionalIra: ira.spouse.traditionalIra,
+              rothIra: ira.spouse.rothIra,
+            },
+          }
+        : {}),
     },
     federal: federalResult,
     fica,

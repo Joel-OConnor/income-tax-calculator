@@ -1622,7 +1622,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employees pay 0.5% of wages, up to the Social Security wage base, into the Connecticut Paid Leave program. Not included."
+      "Employees pay 0.5% of wages, up to the Social Security wage base, into the Connecticut Paid Leave program. This is included."
     ],
     "maintainerNotes": [
       "Employees pay 0.5% of wages, up to the Social Security wage base, into the Connecticut Paid Leave program. From general knowledge."

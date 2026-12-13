@@ -77,14 +77,16 @@ SOURCES = {
 NOTES = [
     "87 counties and many cities tax wages earned there, usually 0.5% to 2.5%; Louisville residents pay 2.2% and Lexington 2.25%.",
     "City taxes (often 1% to 2.5% more) are included for cities with an official 2026 rate (Bowling Green, Owensboro, Paducah, Frankfort, Richmond, Elizabethtown, Ashland, Florence and the Kenton County cities) on ZIPs where most residents live in the city, estimated from Census population; other cities such as Fort Thomas, Newport, Georgetown and Hopkinsville are left out.",
+    "These taxes are owed where you work, so they follow the work ZIP when one is given. Louisville Metro charges non-residents 1.45%, and its residents owe nothing on pay for work outside it.",
     "Where state law lets city tax be credited against county tax, only the city tax is counted; school board occupational taxes outside Louisville are left out, so treat Kentucky local tax as an estimate.",
 ]
 
 SS_WAGE_BASE = 184500  # 2026 OASDI wage base, the 'FICA cap' in the Kenton guide and NFC bulletins
 
 COUNTY_OVERRIDES = {
-    "Jefferson": {"rate": 0.022, "source": "ky-nfc-county-2026", "name": "Louisville Metro occupational tax (resident)",
-                  "note": "1.45% Metro and transit plus 0.75% school board, resident rate"},
+    "Jefferson": {"rate": 0.022, "nonresidentRate": 0.0145, "source": "ky-nfc-county-2026",
+                  "name": "Louisville Metro occupational tax",
+                  "note": "1.45% Metro and transit plus 0.75% school board for residents working in Louisville Metro, 1.45% for non-residents; residents owe nothing on pay for work outside it"},
     "Kenton": {"rate": 0.006997, "wageCap": SS_WAGE_BASE, "source": "ky-kenton-guide-2026"},
     "Boone": {"rate": 0.008, "wageCap": 79494, "source": "ky-nfc-county-2026"},
     "Fayette": {"name": "Lexington-Fayette Urban County occupational tax"},
@@ -164,6 +166,7 @@ def income(ctx):
             "base": "wages",
             "rate": rate,
             "source": "ky-kaco-2026",
+            "situs": "work",
         }
         j.update(COUNTY_OVERRIDES.get(county, {}))
         jurisdictions[jid] = j
@@ -171,7 +174,7 @@ def income(ctx):
         for (c, suffix), extra in EXTRA_COUNTY.items():
             if c == county:
                 xid = f"KY-{norm(county)}-{suffix}"
-                jurisdictions[xid] = {"state": STATE, "level": "county", "base": "wages", **extra}
+                jurisdictions[xid] = {"state": STATE, "level": "county", "base": "wages", "situs": "work", **extra}
                 county_ids[g].append(xid)
     if missed:
         raise ValueError(f"KY: counties not matched: {missed}")
@@ -193,6 +196,7 @@ def income(ctx):
             "rate": rate,
             **({"wageCap": cap} if cap else {}),
             "source": source,
+            "situs": "work",
         }
         city_ids[hits[0]] = jid
         if county in CREDIT_COUNTIES:

@@ -73,7 +73,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employees pay 0.58% of all wages for the WA Cares long-term care program and up to about 0.81% of wages, up to $184,500, for paid family and medical leave. Workers also pay part of workers' compensation premiums. Not included.",
+      "Employees pay 0.58% of all wages for the WA Cares long-term care program and up to about 0.81% of wages, up to $184,500, for paid family and medical leave. These are included. Workers' share of workers' compensation premiums, which depends on the job, is left out.",
       "Not included: Washington's Working Families Tax Credit, $335 to $1,330 for 2025 depending on the number of children. It goes to people who qualify for the federal earned income credit and is claimed by a separate application to the Department of Revenue."
     ],
     "maintainerNotes": [

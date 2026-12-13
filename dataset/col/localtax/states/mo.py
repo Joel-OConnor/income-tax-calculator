@@ -121,11 +121,11 @@ def income(ctx):
     jurisdictions = {
         "MO-kansas-city": {
             "name": "Kansas City earnings tax",
-            "state": STATE, "level": "city", "base": "wages", "rate": 0.01, "source": "mo-kc-etax",
+            "state": STATE, "level": "city", "base": "wages", "rate": 0.01, "source": "mo-kc-etax", "situs": "both",
         },
         "MO-st-louis": {
             "name": "St. Louis earnings tax",
-            "state": STATE, "level": "city", "base": "wages", "rate": 0.01, "source": "mo-stl-etax",
+            "state": STATE, "level": "city", "base": "wages", "rate": 0.01, "source": "mo-stl-etax", "situs": "both",
         },
     }
     assign = {}

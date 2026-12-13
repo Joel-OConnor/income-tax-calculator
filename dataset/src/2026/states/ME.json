@@ -341,7 +341,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employers may withhold up to 0.5% of wages, up to $184,500, for paid family and medical leave. Not included.",
+      "Employers may withhold up to 0.5% of wages, up to $184,500, for paid family and medical leave. This is included at the most an employer may take.",
       "Maine's credit for dependents uses the 2025 amounts ($305, or $610 for a child under 6) and income limits, because the 2026 figures are not published yet."
     ],
     "maintainerNotes": [

@@ -95,6 +95,9 @@ get cb_2020_us_zcta520_500k.zip https://www2.census.gov/geo/tiger/GENZ2020/shp/c
 get cb_2024_us_state_5m.zip https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_5m.zip
 get tab20_zcta520_county20_natl.txt https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt
 get tab20_zcta520_place20_natl.txt https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt
+get tab20_ua20_zcta520_natl.txt https://www2.census.gov/geo/docs/maps-data/data/rel2020/ua/tab20_ua20_zcta520_natl.txt
+get 2020_Census_ua_list_all.xlsx https://www2.census.gov/geo/docs/reference/ua/2020_Census_ua_list_all.xlsx
+get eia_seds_pr_all.csv https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv
 
 # HUD, BLS and DOL block scripted downloads; README.md lists the files to save into raw/ by hand.
 

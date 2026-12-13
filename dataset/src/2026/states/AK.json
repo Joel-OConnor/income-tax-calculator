@@ -56,7 +56,7 @@
     "hasStatePayrollTax": true,
     "notes": [
       "Alaska's Permanent Fund Dividend is taxable federal income. It is not included here, so federal tax is understated by the tax on your dividend.",
-      "Employees pay 0.5% of the first $54,200 of wages into state unemployment insurance, up to $271 a year. Not included."
+      "Employees pay 0.5% of the first $54,200 of wages into state unemployment insurance, up to $271 a year. This is included."
     ],
     "maintainerNotes": [
       "From the PolicyEngine comparison run on 2026-11-12 (oracle/compare.py): PolicyEngine adds about $1,000 of dividend income per adult for Alaska households, raising federal tax by $120 to $480 in the cases tested."

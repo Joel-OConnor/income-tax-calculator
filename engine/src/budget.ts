@@ -4,6 +4,7 @@ import type {
   FoodGroup,
   PropertySource,
   SpendingKey,
+  TransportKey,
   ZipPlace,
 } from "../../dataset/col/schema.ts";
 import { calculate } from "./calculate.ts";
@@ -18,12 +19,15 @@ export const BUDGET_LINES = [
   "utilities",
   "propertyTax",
   "homeUpkeep",
+  "rentersInsurance",
   "groceries",
   "dining",
+  "alcohol",
   "phoneInternet",
   "carCosts",
   "carPayment",
   "transit",
+  "healthInsurance",
   "health",
   "childcare",
   "household",
@@ -64,13 +68,28 @@ export interface Prepaid {
   health: number;
   /** Pre-tax commuter benefits. */
   transit: number;
+  /** Health insurance premiums taken from pay, monthly. Missing counts as none. */
+  premiums?: number;
+  /** Yearly household income for the premium tax credit (federal AGI). Missing means no credit is figured. */
+  income?: number;
 }
 
-/** What the pay calculation already set aside for health and commuting, monthly. */
+/** What the pay calculation already set aside for health and commuting, monthly, and the income the premium tax credit uses. */
 export function prepaidFrom(breakdown: Breakdown): Prepaid {
   const c = breakdown.contributions;
-  return { health: (c.hsa + c.fsa) / 12, transit: c.commuter / 12 };
+  return {
+    health: (c.hsa + c.fsa) / 12,
+    transit: c.commuter / 12,
+    premiums: c.healthPremiums / 12,
+    income: breakdown.federal.agi,
+  };
 }
+
+/**
+ * Where health insurance comes from. "auto" (the default) reads the premiums taken from pay:
+ * some means coverage through work, none means a plan bought on the marketplace.
+ */
+export type HealthCoverage = "auto" | "employer" | "marketplace" | "none";
 
 const NONE: Prepaid = { health: 0, transit: 0 };
 
@@ -84,6 +103,13 @@ export interface BudgetSettings {
   overrides: Partial<Record<BudgetLineKey, number>>;
   custom: CustomExpense[];
   home: HomeSettings;
+  /** Where health insurance comes from. Missing means "auto". */
+  coverage?: HealthCoverage;
+  /**
+   * Whether children under 13 need full-time paid care. Missing means yes, as if every adult in
+   * the home works. False when a parent or relative is at home with them.
+   */
+  childcareNeeded?: boolean;
 }
 
 export interface BudgetLine {
@@ -112,12 +138,15 @@ const TAXABLE: Record<BudgetLineKey, number> = {
   utilities: 0,
   propertyTax: 0,
   homeUpkeep: 0.1, // mostly insurance and labor; some materials
+  rentersInsurance: 0,
   groceries: 1,
   dining: 1,
+  alcohol: 1,
   phoneInternet: 0,
   carCosts: 0, // upkeep is handled on its own below
   carPayment: 0.9, // purchases are taxed; the finance charges in the line are not
   transit: 0,
+  healthInsurance: 0,
   health: 0,
   childcare: 0,
   household: 0.7,
@@ -147,6 +176,23 @@ export interface BudgetProperty {
   escrowed: boolean;
 }
 
+/** Health insurance in the budget: where it comes from and, for a marketplace plan, what it costs. */
+export interface BudgetCoverage {
+  kind: "employer" | "marketplace" | "none";
+  /** True when the kind was read from the premiums in pay rather than chosen. */
+  auto: boolean;
+  /** The household's benchmark silver plan before any credit, monthly. 0 unless marketplace. */
+  fullPremium: number;
+  /** Premium tax credit, monthly. */
+  credit: number;
+  /** What the household pays, monthly: the budget line's estimate. */
+  premium: number;
+  /** Household income as a percent of the poverty line, or null when the income isn't known. */
+  povertyPct: number | null;
+  /** Income low enough for Medicaid in a state that expanded it, so no premium. */
+  medicaid: boolean;
+}
+
 export interface Budget {
   /** The state whose prices were used. */
   state: string;
@@ -167,6 +213,7 @@ export interface Budget {
   /** Monthly mortgage payment: 0 when renting or paid off, null when you own and haven't given it. */
   mortgage: number | null;
   property: BudgetProperty;
+  coverage: BudgetCoverage;
   /** Everything, monthly. */
   total: number;
   /** Things about this estimate worth saying, such as a gap in the data. */
@@ -178,12 +225,15 @@ const LABELS: Record<BudgetLineKey, string> = {
   utilities: "Utilities",
   propertyTax: "Property tax",
   homeUpkeep: "Home insurance and upkeep",
+  rentersInsurance: "Renter's insurance",
   groceries: "Groceries",
   dining: "Eating out",
+  alcohol: "Alcohol",
   phoneInternet: "Phone and internet",
   carCosts: "Gas, insurance and car upkeep",
   carPayment: "Car payment or saving for one",
   transit: "Transit, rideshare and travel",
+  healthInsurance: "Health insurance (not through work)",
   health: "Health care out of pocket",
   childcare: "Childcare",
   household: "Household supplies and furniture",
@@ -256,10 +306,64 @@ function childcareAge(age: number): number | null {
   return null;
 }
 
+/** "a big city", "a small town" and so on, for a ZIP's mix of urban and rural people. */
+function areaName(urban: { share: number; size: number }): string {
+  if (urban.share < 0.5) return "a mostly rural area";
+  return ["a small urban area", "a city of 100,000 to 250,000", "a metro of 250,000 to 1 million", "a metro of 1 to 2.5 million", "a metro of 2.5 to 5 million", "a metro of 5 million or more"][urban.size] ?? "an urban area";
+}
+
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 const mean = (values: number[]) => sum(values) / values.length;
 const cents = (n: number) => Math.round(n * 100) / 100;
 const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+
+/**
+ * A typical yearly premium for coverage through work: the average worker's
+ * contribution for single coverage when the household is one person, family
+ * coverage otherwise (KFF Employer Health Benefits Survey). A starting point
+ * for the premiums input, not an estimate of anyone's plan.
+ */
+export function suggestedPremium(profile: Profile, col: CostOfLiving): { annual: number; tier: "single" | "family"; year: number } {
+  const e = col.healthInsurance.employer;
+  const tier = household(profile).size === 1 ? "single" : "family";
+  return { annual: tier === "single" ? e.single : e.family, tier, year: e.year };
+}
+
+/**
+ * The household's benchmark (second-lowest silver) marketplace premium and premium tax
+ * credit, monthly. The 40-year-old benchmark is scaled by each person's age rating; only
+ * the three oldest children under 21 are charged. The credit caps what the household pays
+ * at the 2026 applicable percentage of income between 100% and 400% of the poverty line.
+ */
+function marketplace(
+  profile: Profile,
+  state: string,
+  col: CostOfLiving,
+  income: number | undefined,
+): Omit<BudgetCoverage, "kind" | "auto"> {
+  const hi = col.healthInsurance;
+  const { adults, others, children, size } = household(profile);
+  const curve = hi.ageCurve.default;
+  const at = (age: number) => curve[Math.max(0, Math.min(64, Math.round(age)))] / curve[40];
+  const community = hi.ageCurve.communityRated.includes(state);
+  const adultAges = [profile.age, ...(adults === 2 ? [profile.spouse?.age ?? profile.age] : []), ...Array(others).fill(35)];
+  const kids = children.filter((a) => a < 21).sort((a, b) => b - a).slice(0, 3);
+  const ratio = sum(adultAges.map((a) => (community ? 1 : at(a)))) + sum(kids.map(at));
+  const fullPremium = (hi.benchmark.values[state] ?? hi.benchmark.unitedStates) * ratio;
+
+  if (income === undefined) return { fullPremium, credit: 0, premium: fullPremium, povertyPct: null, medicaid: false };
+  const [first, each] = state === "AK" || state === "HI" ? hi.povertyLine[state] : hi.povertyLine.contiguous;
+  const povertyPct = (100 * income) / (first + each * (size - 1));
+  if (povertyPct <= hi.medicaid.limitPct && !hi.medicaid.notExpanded.includes(state)) {
+    return { fullPremium, credit: 0, premium: 0, povertyPct, medicaid: true };
+  }
+  const band = povertyPct >= 100 ? hi.credit.bands.find(([from, to]) => povertyPct >= from && povertyPct <= to) : undefined;
+  if (!band) return { fullPremium, credit: 0, premium: fullPremium, povertyPct, medicaid: false };
+  const [from, to, initial, final] = band;
+  const pct = initial + ((final - initial) * (Math.max(povertyPct, from) - from)) / (to - from);
+  const premium = Math.min(fullPremium, (income * pct) / 100 / 12);
+  return { fullPremium, credit: fullPremium - premium, premium, povertyPct, medicaid: false };
+}
 
 /**
  * Monthly living costs for the profile's household, at the given ZIP code or
@@ -269,8 +373,9 @@ const dollars = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
  * and childcare from DOL's survey of childcare prices. Everything else starts
  * from what households of the same size spent nationally (BLS Consumer
  * Expenditure Survey), scaled to the level and, for things whose prices differ
- * by state, by BEA's regional price parities. Health insurance and retirement
- * saving are left out because take-home pay already has them taken out.
+ * by state, by BEA's regional price parities. Premiums paid through work and
+ * retirement saving are left out because take-home pay already has them taken
+ * out; with no premiums from pay, a marketplace plan is added (settings.coverage).
  */
 export function estimateBudget(
   profile: Profile,
@@ -326,20 +431,31 @@ export function estimateBudget(
   ];
   const sizeFactor = col.food.sizeAdjustment.find((s) => size <= s.upTo)?.factor ?? 1;
   const foodFactor = col.food.stateFactor[state] ?? goods;
-  const groceryCost = withTax(
-    sum(people.map((groups) => mean(groups.map((g) => plan[g])))) * sizeFactor * foodFactor,
-    1,
-    here.grocery,
-    typical.grocery,
-  );
-  const groceries = groceryCost.price;
+  const allAtHome = sum(people.map((groups) => mean(groups.map((g) => plan[g])))) * sizeFactor * foodFactor;
 
   // Lines from national spending by household size.
   const sizeIndex = Math.min(size, 5) - 1;
   const spent = (key: SpendingKey) =>
     col.spending.bySize[key][sizeIndex] * col.spending.levelRatio[level][key];
+  // Lines driven by the adults: drivers, phone lines, drinkers. They start from households with as
+  // many adults and grow with children only as much as children grow a two-adult household's
+  // spending, so a single parent doesn't get a couple's two cars.
+  const kidsAndOthers = size - adults;
+  const perAdult = (key: SpendingKey, withChildren = true) => {
+    const b = col.spending.bySize[key];
+    const grow = withChildren && kidsAndOthers > 0 ? b[Math.min(2 + kidsAndOthers, 5) - 1] / b[1] : 1;
+    return b[adults - 1] * grow * col.spending.levelRatio[level][key];
+  };
   const insurance = col.autoInsurance.values[state];
   const insuranceFactor = insurance ? insurance / col.autoInsurance.countrywide : 1;
+  // Rural households drive more, big-city ones ride transit more: the ZIP's mix of urban and rural
+  // people, by the size of its urban area. National (1) without a ZIP.
+  const urban = place?.urban;
+  const areaFactor = (key: TransportKey) =>
+    urban
+      ? urban.share * col.transport.urban[Math.min(5, Math.max(0, urban.size))][key] + (1 - urban.share) * col.transport.rural[key]
+      : 1;
+  const gasFactor = col.gasoline.values[state] ?? 1;
 
   // Childcare for each child under 13, at a center, or at a home daycare on a basic budget.
   const kind = level === "basic" ? "family" : "center";
@@ -348,7 +464,8 @@ export function estimateBudget(
   let childcare = 0;
   let borrowed = false;
   let filled = false;
-  for (const age of children) {
+  const paidCare = settings.childcareNeeded !== false;
+  for (const age of paidCare ? children : []) {
     const i = childcareAge(age);
     if (i === null) continue;
     const prices = col.childcare.values[state];
@@ -392,12 +509,19 @@ export function estimateBudget(
     monthly: cents((homeValue * ratePct) / 100 / 12),
     escrowed,
   };
-  const ownerUpkeep = general(spent("homeUpkeep") * services, TAXABLE.homeUpkeep);
+  // Homeowners' upkeep: the repairs part at local service prices, the insurance part at the state's
+  // average homeowners premium over the countrywide one.
   const insuranceShare = col.spending.owner.insuranceShare;
+  const homeIns = col.homeInsurance;
+  const homeInsFactor = homeIns.owners[state] ? homeIns.owners[state] / homeIns.countrywide.owners : services;
+  const ownerRepairs = spent("homeUpkeep") * (1 - insuranceShare) * services;
+  const ownerInsurance = spent("homeUpkeep") * insuranceShare * homeInsFactor;
+  const ownerUpkeep = general(ownerRepairs + ownerInsurance, TAXABLE.homeUpkeep);
+  const repairsPart = ownerRepairs / (ownerRepairs + ownerInsurance || 1);
   if (owns) {
     const where = place ? `${place.name || place.zip}, ${place.state}` : stateName;
     notes.push(
-      `Property tax is what owners ${place ? "around " + where : "in " + stateName} report paying in Census surveys (2020-2024), as a share of what they think their home is worth. Checked against official 2025 rates for New Jersey towns and Wisconsin counties, it ran about 4% low for the typical place, but single places were often off by 10% or more.`,
+      `Property tax is what owners ${place ? "around " + where : "in " + stateName} report paying in Census surveys (2020-2024), as a share of what they think their home is worth. Checked against official 2025 rates for New Jersey towns and Wisconsin counties, it ran about 4% low at the median (0.96 for both), but single places were often off by 10% or more.`,
     );
     const reset = col.propertyTax.resetOnSale[state];
     if (reset) notes.push(`${reset} Over time that leaves a recent buyer in ${stateName} paying more than this average, and a long-time owner less.`);
@@ -408,12 +532,55 @@ export function estimateBudget(
   }
 
   const health = spent("health");
-  const transit = spent("transit");
-  const upkeep = general(spent("vehicleUpkeep") * services, UPKEEP_TAXABLE);
+  const transit = perAdult("transit") * areaFactor("transit");
+  const upkeep = general(perAdult("vehicleUpkeep") * services * areaFactor("vehicleUpkeep"), UPKEEP_TAXABLE);
+  const gasoline = perAdult("gasoline") * gasFactor * areaFactor("gasoline");
+  const carInsurance = perAdult("vehicleInsurance") * insuranceFactor * areaFactor("vehicleInsurance");
+
+  // Groceries: USDA's plans price every meal at home, so the share of food eaten out comes off
+  // when the budget also has eating out. A lower eating-out amount gives back its share.
+  const dining = general(spent("dining") * services, TAXABLE.dining);
+  const diningAmount = settings.overrides.dining ?? dining.price;
+  const awayShare = col.foodAway.calorieShare * (dining.price > 0 ? Math.min(1, diningAmount / dining.price) : 0);
+  const groceryCost = withTax(allAtHome * (1 - awayShare), 1, here.grocery, typical.grocery);
+  const groceries = groceryCost.price;
+
+  // Health insurance outside work.
+  const choice = settings.coverage ?? "auto";
+  const coverageKind: BudgetCoverage["kind"] =
+    choice === "auto" ? ((prepaid.premiums ?? 0) > 0 ? "employer" : "marketplace") : choice;
+  const market = coverageKind === "marketplace" ? marketplace(profile, state, col, prepaid.income) : null;
+  const coverage: BudgetCoverage = {
+    kind: coverageKind,
+    auto: choice === "auto",
+    fullPremium: cents(market?.fullPremium ?? 0),
+    credit: cents(market?.credit ?? 0),
+    premium: cents(market?.premium ?? 0),
+    povertyPct: market?.povertyPct ?? null,
+    medicaid: market?.medicaid ?? false,
+  };
+  if (coverageKind === "marketplace" && choice === "auto") {
+    const typicalPremium = suggestedPremium(profile, col);
+    notes.push(
+      `No health premiums come out of your pay, so the budget adds a marketplace plan. If you're covered through work, enter your premiums (the average worker paid ${dollars(typicalPremium.annual)} a year for ${typicalPremium.tier} coverage in ${typicalPremium.year}) or switch coverage to through work.`,
+    );
+  }
+  if (market?.medicaid) {
+    notes.push(`At this income your household is likely eligible for Medicaid in ${stateName}, so the health insurance line is $0.`);
+  } else if (market && market.povertyPct !== null && market.povertyPct < 100) {
+    notes.push(`${stateName} has not expanded Medicaid, and marketplace credits start at the poverty line, so this income gets no help with the premium.`);
+  }
+
   const taxed: Partial<Record<BudgetLineKey, { price: number; tax: number }>> = {
     groceries: groceryCost,
-    dining: general(spent("dining") * services, TAXABLE.dining),
-    carPayment: withTax(spent("vehiclePurchase"), TAXABLE.carPayment, here.general, col.salesTax.national.general),
+    dining,
+    alcohol: general(perAdult("alcohol", false) * goods, TAXABLE.alcohol),
+    carPayment: withTax(
+      perAdult("vehiclePurchase") * areaFactor("vehiclePurchase"),
+      TAXABLE.carPayment,
+      here.general,
+      col.salesTax.national.general,
+    ),
     household: general(spent("household") * goods, TAXABLE.household),
     personal: general(spent("personal") * goods, TAXABLE.personal),
     entertainment: general(spent("entertainment") * services, TAXABLE.entertainment),
@@ -442,25 +609,54 @@ export function estimateBudget(
       ? [0, "Included in rent"]
       : escrowed
         ? [
-            ownerUpkeep.price * (1 - insuranceShare),
+            ownerUpkeep.price * repairsPart,
             "Repairs and upkeep; insurance is paid through your mortgage. National spending by homeowners, adjusted for local prices",
           ]
-        : [ownerUpkeep.price, "National spending by homeowners, adjusted for local prices"],
-    groceries: [groceries, `USDA ${PLAN_NAME[FOOD_PLAN[level]]} food plan for ${size} ${size === 1 ? "person" : "people"}`],
+        : [ownerUpkeep.price, "National spending by homeowners, adjusted for local prices, with the state's average homeowners insurance"],
+    rentersInsurance: owns
+      ? [0, "Part of home insurance and upkeep"]
+      : [homeIns.rentersMonthly[state] ?? 0, `Average renter's insurance premium in ${stateName}`],
+    groceries: [
+      groceries,
+      `USDA ${PLAN_NAME[FOOD_PLAN[level]]} food plan for ${size} ${size === 1 ? "person" : "people"}` +
+        (awayShare > 0 ? `, less the ${Math.round(awayShare * 100)}% of food eaten out` : ""),
+    ],
     dining: [taxed.dining!.price, "National spending, adjusted for local prices"],
-    phoneInternet: [spent("phone") + col.spending.internet, "National spending on phone and internet service"],
+    alcohol: [taxed.alcohol!.price, `National spending by households with ${adults === 1 ? "one adult" : "two adults"}, adjusted for local prices`],
+    phoneInternet: [
+      perAdult("phone") + col.spending.internet,
+      `National spending on phone service by households with ${adults === 1 ? "one adult" : "two adults"}, and internet`,
+    ],
     carCosts: [
-      spent("gasoline") + upkeep.price + spent("vehicleInsurance") * insuranceFactor,
-      "National spending, with the state's average auto insurance",
+      gasoline + upkeep.price + carInsurance,
+      `National spending for ${adults === 1 ? "one driver" : "two drivers"}, with the state's gas prices and average auto insurance` +
+        (urban ? `, adjusted for ${areaName(urban)}` : ""),
     ],
     carPayment: carLoan
       ? [0, "Your car loan is below"]
-      : [taxed.carPayment!.price, "National spending on buying and financing cars"],
+      : [taxed.carPayment!.price, "National spending on buying and financing cars" + (urban ? `, adjusted for ${areaName(urban)}` : "")],
     transit: [
       Math.max(0, transit - prepaid.transit),
       "National spending on fares, including air travel" +
+        (urban ? `, adjusted for ${areaName(urban)}` : "") +
         (prepaid.transit > 0 ? fromPay(Math.min(transit, prepaid.transit)) : ""),
     ],
+    healthInsurance:
+      coverage.kind === "employer"
+        ? [0, choice === "auto" ? "Premiums come out of your pay before take-home" : "Through work, premiums out of pay"]
+        : coverage.kind === "none"
+          ? [0, "Not included: covered another way"]
+          : coverage.medicaid
+            ? [0, `Likely Medicaid at this income in ${stateName}`]
+            : [
+                coverage.premium,
+                `Benchmark silver marketplace plan in ${stateName}, ${dollars(coverage.fullPremium)} a month` +
+                  (coverage.credit > 0
+                    ? ` less a ${dollars(coverage.credit)} premium tax credit`
+                    : coverage.povertyPct === null
+                      ? ", before any premium tax credit"
+                      : ", no premium tax credit at this income"),
+              ],
     health: [
       Math.max(0, health - prepaid.health),
       "National spending on care and drugs, not premiums" +
@@ -468,13 +664,15 @@ export function estimateBudget(
     ],
     childcare: [
       childcare,
-      children.some((a) => a < 13)
-        ? `DOL median ${kind === "center" ? "center" : "home daycare"} price, ${children
-            .map(childcareAge)
-            .filter((i): i is number => i !== null)
-            .map((i) => CHILDCARE_AGE[i])
-            .join(", ")}`
-        : "No children under 13",
+      !children.some((a) => a < 13)
+        ? "No children under 13"
+        : !paidCare
+          ? "No paid childcare: someone at home looks after the children"
+          : `DOL median ${kind === "center" ? "center" : "home daycare"} price, ${children
+              .map(childcareAge)
+              .filter((i): i is number => i !== null)
+              .map((i) => CHILDCARE_AGE[i])
+              .join(", ")}. Full-time paid care for each child under 13, as if every adult works`,
     ],
     household: [taxed.household!.price, "National spending, adjusted for local prices"],
     personal: [taxed.personal!.price, "National spending, adjusted for local prices"],
@@ -487,7 +685,9 @@ export function estimateBudget(
     // Each line means one thing: rent is only for renters, and utilities, property tax and upkeep
     // only for owners (a renter's rent covers them), so an override waits unused while the other
     // applies. Escrowed property tax is in the mortgage payment.
-    const fixed = owns ? key === "housing" || (escrowed && key === "propertyTax") : OWNER_LINES.has(key);
+    const fixed = owns
+      ? key === "housing" || key === "rentersInsurance" || (escrowed && key === "propertyTax")
+      : OWNER_LINES.has(key);
     const override = fixed ? undefined : settings.overrides[key];
     const overridden = override !== undefined;
     const amount = overridden ? override : estimate;
@@ -529,6 +729,7 @@ export function estimateBudget(
     customTotal,
     mortgage,
     property,
+    coverage,
     total: cents(linesTotal + customTotal + (mortgage ?? 0)),
     notes,
   };
@@ -551,18 +752,21 @@ export interface StateLiving {
  * Each state uses its average rent and prices at the chosen level. Your own
  * expenses come along, since debts move with you, but a home you own stays
  * behind: every state is priced as renting. Overrides of the estimates do not
- * come along, since they describe where you live now.
+ * come along, since they describe where you live now. Local income tax counts
+ * only in the profile's own state, from `local` and the work ZIP.
  */
 export function livingByState(
   profile: Profile,
   settings: BudgetSettings,
   bundle: Bundle,
   col: CostOfLiving,
+  /** The home ZIP's local tax keys, counted in the profile's own state only (see compareStates). */
+  local: string[] = [],
 ): StateLiving[] {
   const portable: BudgetSettings = { ...settings, zip: null, overrides: {}, home: RENTING };
   // Contributions do not depend on the state, so one calculation covers them.
   const prepaid = prepaidFrom(calculate(profile, bundle));
-  return compareStates(profile, bundle)
+  return compareStates(profile, bundle, local)
     .filter((s) => s.code in col.states)
     .map((s) => {
       const budget = estimateBudget({ ...profile, state: s.code }, portable, col, null, prepaid);
@@ -579,7 +783,7 @@ export function livingByState(
 }
 
 /** What a ZIP code's map entry needs: a ZipPlace without the bits the map never shows. */
-export type ZipPrices = Pick<ZipPlace, "zip" | "state" | "priceArea" | "rents" | "sales" | "localTaxes">;
+export type ZipPrices = Pick<ZipPlace, "zip" | "state" | "priceArea" | "rents" | "sales" | "localTaxes" | "urban">;
 
 export interface ZipLivingTable {
   zips: string[];
@@ -647,7 +851,7 @@ export function livingByZip(
       out.takeHome[i] = out.expenses[i] = out.leftOver[i] = NaN;
       continue;
     }
-    const costKey = `${z.state}|${z.priceArea}|${z.sales.general}|${z.sales.grocery}`;
+    const costKey = `${z.state}|${z.priceArea}|${z.sales.general}|${z.sales.grocery}|${z.urban?.share}|${z.urban?.size}`;
     let budget = costCache.get(costKey);
     if (!budget) {
       budget = estimateBudget(

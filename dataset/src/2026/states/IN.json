@@ -120,7 +120,7 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Indiana counties levy their own income tax, based on the county of residence (or of principal work for nonresidents) on January 1. County rates in Departmental Notice #1 run from about 0.5% to 3%, applied to the same income after exemptions as the state tax. Not modeled.",
+      "Every Indiana county levies an income tax on its residents, based on where you live on January 1. Rates run from about 0.5% to 3% and apply to the same income after exemptions as the state tax. This is included for your home ZIP code.",
       "Indiana has no standard deduction. Tax is a flat rate on federal AGI, with Indiana modifications, less exemptions.",
       "Not modeled: other exemptions in Departmental Notice #1, namely an extra $1,500 for a first-time dependent, $3,000 for an adopted child, and additional exemptions for filers 65 or older or blind.",
       "Not modeled: Indiana deductions such as the renter's deduction, and credits such as the unified tax credit for the elderly."

@@ -1,5 +1,5 @@
 {
- "schemaVersion": 4,
+ "schemaVersion": 5,
  "priceMonth": "2026-10",
  "sources": {
   "bea-rpp": {
@@ -134,6 +134,46 @@
    "name": "Indiana DLGF memo on 2026 deductions and credits",
    "url": "https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Ex.pdf"
   },
+  "ers-fafh": {
+   "name": "USDA ERS, America's Eating Habits: Food Away From Home, EIB-196 (September 2018), Summary and chapter 1",
+   "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/90228/eib-196_ch1.pdf"
+  },
+  "naic-home": {
+   "name": "NAIC Dwelling Fire, Homeowners Owner-Occupied, and Homeowners Tenant and Condominium/Cooperative Unit Owner's Insurance Report: Data for 2023, Tables 4 and 5 (2026)",
+   "url": "https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf"
+  },
+  "bls-cpi-sehd": {
+   "name": "BLS CPI-U, tenants' and household insurance (CUUR0000SEHD), U.S. city average, not seasonally adjusted",
+   "url": "https://data.bls.gov/timeseries/CUUR0000SEHD"
+  },
+  "kff-benchmark": {
+   "name": "KFF, Marketplace Average Monthly Benchmark Premiums, 2026 (from HealthCare.gov and state marketplace data)",
+   "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/"
+  },
+  "cms-age-curve": {
+   "name": "CMS CCIIO, State Specific Age Curve Variations (default federal age curve, plan years 2018 on)",
+   "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/downloads/statespecagecrv053117.pdf"
+  },
+  "irs-rp-2025-25": {
+   "name": "IRS Rev. Proc. 2025-25, section 3.01: Applicable Percentage Table for 2026",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf"
+  },
+  "hhs-poverty-2025": {
+   "name": "HHS, Annual Update of the HHS Poverty Guidelines, 90 FR 5917 (January 17, 2025)",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+  },
+  "kff-medicaid": {
+   "name": "KFF, Status of State Medicaid Expansion Decisions (November 2026)",
+   "url": "https://www.kff.org/affordable-care-act/state-indicator/state-activity-around-expanding-medicaid-under-the-affordable-care-act/"
+  },
+  "usc-1396a": {
+   "name": "42 U.S.C. 1396a(a)(10)(A)(i)(VIII) and (e)(14)(I): Medicaid expansion at 133% of poverty plus a 5% income disregard",
+   "url": "https://www.law.cornell.edu/uscode/text/42/1396a"
+  },
+  "kff-ehbs-2025": {
+   "name": "KFF 2025 Employer Health Benefits Survey, Summary of Findings (October 2025)",
+   "url": "https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey-Summary-of-Findings.pdf"
+  },
   "bls-ce-size": {
    "name": "BLS Consumer Expenditure Surveys 2025, Table 1400: size of consumer unit",
    "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx"
@@ -149,6 +189,22 @@
   "hud-fmr": {
    "name": "HUD FY2027 Fair Market Rents, county and town file",
    "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx"
+  },
+  "bls-ce-area-size": {
+   "name": "BLS Consumer Expenditure Surveys 2025, Table 2400: population size of area of residence",
+   "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-population-area-size-2025.xlsx"
+  },
+  "census-ua-zcta": {
+   "name": "Census 2020 urban area to ZCTA relationship file",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/ua/tab20_ua20_zcta520_natl.txt"
+  },
+  "census-ua-list": {
+   "name": "Census 2020 urban areas list with population and land area",
+   "url": "https://www2.census.gov/geo/docs/reference/ua/2020_Census_ua_list_all.xlsx"
+  },
+  "eia-seds-prices": {
+   "name": "EIA State Energy Data System, prices and expenditures, all states (pr_all.csv), data through 2024",
+   "url": "https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv"
   },
   "hud-fmr-notice": {
    "name": "Fair Market Rents for FY2027, 91 FR 56156 (September 1, 2026)",
@@ -1104,7 +1160,7 @@
     "child2_3": 172.6,
     "child4_5": 188.5,
     "child6_8": 209.3,
-    "child9_11": 242.0,
+    "child9_11": 242,
     "f12_13": 223.9,
     "f14_18": 260.5,
     "f19_50": 254.2,
@@ -1124,11 +1180,11 @@
     "child9_11": 271.4,
     "f12_13": 269.9,
     "f14_18": 271.4,
-    "f19_50": 277.0,
+    "f19_50": 277,
     "f51_70": 269.4,
-    "f71": 269.0,
+    "f71": 269,
     "m12_13": 317.2,
-    "m14_18": 323.0,
+    "m14_18": 323,
     "m19_50": 318.5,
     "m51_70": 299.9,
     "m71": 296.4
@@ -1141,13 +1197,13 @@
     "child9_11": 351.2,
     "f12_13": 322.9,
     "f14_18": 322.7,
-    "f19_50": 337.0,
+    "f19_50": 337,
     "f51_70": 331.9,
     "f71": 331.2,
     "m12_13": 393.5,
     "m14_18": 403.7,
     "m19_50": 398.9,
-    "m51_70": 376.0,
+    "m51_70": 376,
     "m71": 365.3
    },
    "liberal": {
@@ -1161,8 +1217,8 @@
     "f19_50": 430.2,
     "f51_70": 400.4,
     "f71": 395.9,
-    "m12_13": 462.0,
-    "m14_18": 475.0,
+    "m12_13": 462,
+    "m14_18": 475,
     "m19_50": 486.8,
     "m51_70": 450.4,
     "m71": 448.7
@@ -1183,7 +1239,7 @@
    },
    {
     "upTo": 4,
-    "factor": 1.0
+    "factor": 1
    },
    {
     "upTo": 6,
@@ -1204,6 +1260,16 @@
    "AK": 1.2726,
    "HI": 1.5448
   }
+ },
+ "foodAway": {
+  "cites": [
+   "ers-fafh"
+  ],
+  "confidence": "primary",
+  "section": "Summary and chapter 1: FAFH's share of total average daily energy intake, 34 percent in 2011-12",
+  "calorieShare": 0.34,
+  "years": "2011-2012",
+  "note": "USDA food plans price every meal made at home. ERS finds food away from home supplied 34 percent of Americans' calories in 2011-12 (and 2013-14), so groceries take 34 percent off the plan when the budget also has eating out. If eating out is set lower, groceries add back the same share of it."
  },
  "spending": {
   "cites": [
@@ -1228,6 +1294,13 @@
     410.61,
     536.32,
     539.2
+   ],
+   "alcohol": [
+    36.17,
+    62.59,
+    62.59,
+    62.59,
+    62.59
    ],
    "phone": [
     75.83,
@@ -1325,6 +1398,7 @@
   "levelRatio": {
    "basic": {
     "dining": 0.6166,
+    "alcohol": 0.6041,
     "phone": 0.9129,
     "gasoline": 0.8218,
     "vehicleUpkeep": 0.6757,
@@ -1341,6 +1415,7 @@
    },
    "moderate": {
     "dining": 0.875,
+    "alcohol": 0.6641,
     "phone": 0.9938,
     "gasoline": 0.9798,
     "vehicleUpkeep": 0.8048,
@@ -1357,6 +1432,7 @@
    },
    "comfortable": {
     "dining": 1.0979,
+    "alcohol": 0.9516,
     "phone": 1.105,
     "gasoline": 1.166,
     "vehicleUpkeep": 1.0309,
@@ -1376,7 +1452,131 @@
    "utilitiesFactor": 1.2081,
    "insuranceShare": 0.3145
   },
-  "note": "Monthly, in 2026-10 dollars: 2025 annual means times 1.04836 (CPI-U) over 12. Household sizes are one to five or more people. Where a bigger household spent less, neighboring sizes are averaged (weighted by households) so the figure never falls as the household grows: entertainment, health, homeUpkeep, lifeInsurance, transit, vehicleInsurance, vehicleUpkeep. Internet is the all-households mean, taken out of other household expenses at its share of that item (0.5102). Level ratios compare the second, third and fourth income quintiles to all households, each divided by the square root of its average household size, and pooled where a higher level came out below a lower one: utilities, homeUpkeep. homeUpkeep is homeowners' maintenance, repairs, insurance and other expenses without property management, ground rent and parking (0.9240 of the item), divided by each column's share of homeowners so it is per owner; insurance is 0.3145 of it. owner.utilitiesFactor is what homeowners spend on utilities for their home (the detail table's owned-home items over the 65% who own) over the all-household mean of the utilities line."
+  "note": "Monthly, in 2026-10 dollars: 2025 annual means times 1.04836 (CPI-U) over 12. Household sizes are one to five or more people. Where a bigger household spent less, neighboring sizes are averaged (weighted by households) so the figure never falls as the household grows: alcohol, entertainment, health, homeUpkeep, lifeInsurance, transit, vehicleInsurance, vehicleUpkeep. Internet is the all-households mean, taken out of other household expenses at its share of that item (0.5102). Level ratios compare the second, third and fourth income quintiles to all households, each divided by the square root of its average household size, and pooled where a higher level came out below a lower one: utilities, homeUpkeep. homeUpkeep is homeowners' maintenance, repairs, insurance and other expenses without property management, ground rent and parking (0.9240 of the item), divided by each column's share of homeowners so it is per owner; insurance is 0.3145 of it. owner.utilitiesFactor is what homeowners spend on utilities for their home (the detail table's owned-home items over the 65% who own) over the all-household mean of the utilities line."
+ },
+ "transport": {
+  "cites": [
+   "bls-ce-area-size",
+   "census-ua-zcta",
+   "census-ua-list"
+  ],
+  "confidence": "primary",
+  "section": "Table 2400 (population size of area of residence), 2025",
+  "year": 2025,
+  "rural": {
+   "gasoline": 1.2609,
+   "vehicleUpkeep": 1.1833,
+   "vehicleInsurance": 1.0859,
+   "vehiclePurchase": 1.37,
+   "transit": 0.558
+  },
+  "urban": [
+   {
+    "gasoline": 0.9153,
+    "vehicleUpkeep": 0.7279,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 0.7231,
+    "transit": 0.5263
+   },
+   {
+    "gasoline": 0.9405,
+    "vehicleUpkeep": 0.7966,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 0.7364,
+    "transit": 0.6539
+   },
+   {
+    "gasoline": 0.9545,
+    "vehicleUpkeep": 0.9383,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 0.966,
+    "transit": 0.7473
+   },
+   {
+    "gasoline": 0.9333,
+    "vehicleUpkeep": 0.9266,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 1.0684,
+    "transit": 0.9341
+   },
+   {
+    "gasoline": 0.9624,
+    "vehicleUpkeep": 1.0986,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 0.9294,
+    "transit": 1.6564
+   },
+   {
+    "gasoline": 0.9265,
+    "vehicleUpkeep": 1.0982,
+    "vehicleInsurance": 0.9786,
+    "vehiclePurchase": 0.8996,
+    "transit": 1.7131
+   }
+  ],
+  "note": "Spending of households outside urban areas, and in urban areas of under 100,000, 100,000 to 249,999, 250,000 to 999,999, 1 to 2.5 million, 2.5 to 5 million and 5 million or more people, over all households'. Car insurance uses the all-urban column for every size. A ZIP mixes the urban and rural factors by the share of its people in a 2020 Census urban area (ZIP table urbanPct and urbanSize); see prices.py. The survey's urban areas use its own (2010-based) definition, so the 2020 areas are a close stand-in."
+ },
+ "gasoline": {
+  "cites": [
+   "eia-seds-prices"
+  ],
+  "confidence": "primary",
+  "section": "MSN MGACD (motor gasoline, transportation sector, dollars per million Btu, taxes included), 2024",
+  "year": 2024,
+  "values": {
+   "AK": 1.4376,
+   "AL": 0.8793,
+   "AR": 0.8899,
+   "AZ": 1.1562,
+   "CA": 1.345,
+   "CO": 0.9535,
+   "CT": 1.0249,
+   "DC": 1.0589,
+   "DE": 1.007,
+   "FL": 0.9382,
+   "GA": 0.8979,
+   "HI": 1.438,
+   "IA": 0.9499,
+   "ID": 1.0179,
+   "IL": 0.9667,
+   "IN": 0.9341,
+   "KS": 0.9437,
+   "KY": 0.966,
+   "LA": 0.884,
+   "MA": 1.0132,
+   "MD": 1.0117,
+   "ME": 1.0187,
+   "MI": 0.944,
+   "MN": 0.9583,
+   "MO": 0.9221,
+   "MS": 0.8822,
+   "MT": 1.0135,
+   "NC": 0.9674,
+   "ND": 1.0084,
+   "NE": 0.9762,
+   "NH": 0.989,
+   "NJ": 0.9751,
+   "NM": 0.918,
+   "NV": 1.2038,
+   "NY": 0.9641,
+   "OH": 0.9883,
+   "OK": 0.9243,
+   "OR": 1.2349,
+   "PA": 1.034,
+   "RI": 1.0161,
+   "SC": 0.9104,
+   "SD": 0.9832,
+   "TN": 0.9374,
+   "TX": 0.8771,
+   "UT": 1.0132,
+   "VA": 0.9393,
+   "VT": 1.0238,
+   "WA": 1.2375,
+   "WI": 0.9978,
+   "WV": 1.0143,
+   "WY": 0.9491
+  },
+  "note": "Each state's average gasoline price, state and local fuel taxes included, over the U.S. average. Used as a ratio on the survey's national gasoline spending. Taxes changed in a few states after 2024 (Michigan's swap of sales tax for excise, Washington's increase), which this does not see."
  },
  "childcare": {
   "cites": [
@@ -2383,7 +2583,7 @@
   "section": "Statistics: All items, Goods, Services: Rents, Services: Utilities, Services: Other. Index, United States all items = 100",
   "year": 2024,
   "unitedStates": {
-   "allItems": 100.0,
+   "allItems": 100,
    "goods": 99.567,
    "rents": 100.629,
    "utilities": 98.441,
@@ -2813,6 +3013,371 @@
   },
   "note": "Average expenditure per insured vehicle, which NAIC describes as what consumers in the state spent on average. Used only as a ratio to the countrywide figure."
  },
+ "homeInsurance": {
+  "cites": [
+   "naic-home",
+   "bls-cpi-sehd"
+  ],
+  "confidence": "primary",
+  "section": "Table 4 (HO-3, all amounts of insurance) and Table 5 (HO-4), 2023 average premium by state",
+  "year": 2023,
+  "countrywide": {
+   "owners": 1737,
+   "renters": 173
+  },
+  "owners": {
+   "AK": 1216,
+   "AL": 1906,
+   "AR": 1870,
+   "AZ": 1194,
+   "CA": 1655,
+   "CO": 2492,
+   "CT": 2036,
+   "DC": 1545,
+   "DE": 1196,
+   "FL": 2779,
+   "GA": 1828,
+   "HI": 1549,
+   "IA": 1342,
+   "ID": 1135,
+   "IL": 1480,
+   "IN": 1259,
+   "KS": 1733,
+   "KY": 1525,
+   "LA": 3027,
+   "MA": 2134,
+   "MD": 1578,
+   "ME": 1150,
+   "MI": 1110,
+   "MN": 1988,
+   "MO": 1589,
+   "MS": 2029,
+   "MT": 1768,
+   "NC": 1852,
+   "ND": 1414,
+   "NE": 2142,
+   "NH": 1300,
+   "NJ": 1551,
+   "NM": 1490,
+   "NV": 1013,
+   "NY": 1801,
+   "OH": 1116,
+   "OK": 2486,
+   "OR": 1003,
+   "PA": 1217,
+   "RI": 2396,
+   "SC": 1753,
+   "SD": 1614,
+   "TN": 1649,
+   "TX": 2864,
+   "UT": 1107,
+   "VA": 1537,
+   "VT": 1215,
+   "WA": 1232,
+   "WI": 923,
+   "WV": 1179,
+   "WY": 1853
+  },
+  "rentersMonthly": {
+   "AK": 18.4,
+   "AL": 20.87,
+   "AR": 19.82,
+   "AZ": 15.82,
+   "CA": 16.3,
+   "CO": 15.82,
+   "CT": 16.87,
+   "DC": 14.77,
+   "DE": 13.92,
+   "FL": 17.73,
+   "GA": 19.63,
+   "HI": 16.97,
+   "IA": 13.53,
+   "ID": 14.49,
+   "IL": 14.77,
+   "IN": 15.92,
+   "KS": 15.54,
+   "KY": 15.25,
+   "LA": 23.83,
+   "MA": 17.16,
+   "MD": 15.44,
+   "ME": 13.92,
+   "MI": 16.97,
+   "MN": 13.06,
+   "MO": 16.49,
+   "MS": 25.07,
+   "MT": 15.54,
+   "NC": 16.58,
+   "ND": 12.1,
+   "NE": 13.92,
+   "NH": 14.58,
+   "NJ": 14.39,
+   "NM": 16.87,
+   "NV": 16.58,
+   "NY": 16.77,
+   "OH": 15.54,
+   "OK": 20.97,
+   "OR": 15.25,
+   "PA": 14.58,
+   "RI": 17.54,
+   "SC": 17.82,
+   "SD": 11.91,
+   "TN": 18.01,
+   "TX": 19.16,
+   "UT": 14.11,
+   "VA": 15.06,
+   "VT": 14.77,
+   "WA": 15.73,
+   "WI": 12.68,
+   "WV": 16.39,
+   "WY": 13.44
+  },
+  "note": "Annual average premium per house-year: [HO-3 owner-occupied, HO-4 renters]. HO-3 is 79.5% of owner-occupied policies. The owner figure is used only as a ratio to the countrywide one, to scale the insurance part of homeowners' upkeep. The renter figure is brought to October 2026 with the CPI for tenants' and household insurance. Earthquake and flood coverage are not in these premiums. rentersMonthly is the HO-4 average times 1.1437 (CPI) over 12."
+ },
+ "healthInsurance": {
+  "benchmark": {
+   "cites": [
+    "kff-benchmark"
+   ],
+   "confidence": "secondary",
+   "section": "Average benchmark premium, 2026",
+   "year": 2026,
+   "unitedStates": 625,
+   "values": {
+    "AL": 645,
+    "AK": 1032,
+    "AZ": 532,
+    "AR": 774,
+    "CA": 570,
+    "CO": 557,
+    "CT": 870,
+    "DE": 691,
+    "DC": 610,
+    "FL": 683,
+    "GA": 615,
+    "HI": 541,
+    "ID": 490,
+    "IL": 646,
+    "IN": 474,
+    "IA": 501,
+    "KS": 670,
+    "KY": 590,
+    "LA": 646,
+    "ME": 709,
+    "MD": 414,
+    "MA": 494,
+    "MI": 523,
+    "MN": 448,
+    "MS": 662,
+    "MO": 605,
+    "MT": 692,
+    "NE": 710,
+    "NV": 497,
+    "NH": 401,
+    "NJ": 545,
+    "NM": 623,
+    "NY": 817,
+    "NC": 638,
+    "ND": 570,
+    "OH": 513,
+    "OK": 604,
+    "OR": 543,
+    "PA": 572,
+    "RI": 506,
+    "SC": 564,
+    "SD": 655,
+    "TN": 711,
+    "TX": 661,
+    "UT": 640,
+    "VT": 1299,
+    "VA": 455,
+    "WA": 612,
+    "WV": 1073,
+    "WI": 611,
+    "WY": 1090
+   },
+   "note": "Monthly premium of the second-lowest-cost silver plan for a 40-year-old, averaged over each state's counties by plan selections, before any premium tax credit. KFF compiles it from HealthCare.gov and the state marketplaces, so it is secondary."
+  },
+  "ageCurve": {
+   "cites": [
+    "cms-age-curve"
+   ],
+   "confidence": "primary",
+   "section": "Default premium ratio column, ages 0-14 through 64 and older",
+   "default": [
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.765,
+    0.833,
+    0.859,
+    0.885,
+    0.913,
+    0.941,
+    0.97,
+    1,
+    1,
+    1,
+    1,
+    1.004,
+    1.024,
+    1.048,
+    1.087,
+    1.119,
+    1.135,
+    1.159,
+    1.183,
+    1.198,
+    1.214,
+    1.222,
+    1.23,
+    1.238,
+    1.246,
+    1.262,
+    1.278,
+    1.302,
+    1.325,
+    1.357,
+    1.397,
+    1.444,
+    1.5,
+    1.563,
+    1.635,
+    1.706,
+    1.786,
+    1.865,
+    1.952,
+    2.04,
+    2.135,
+    2.23,
+    2.333,
+    2.437,
+    2.548,
+    2.603,
+    2.714,
+    2.81,
+    2.873,
+    2.952,
+    3
+   ],
+   "communityRated": [
+    "NY",
+    "VT"
+   ],
+   "note": "Premium ratio by age, index 0 to 64 (64 and older). A person's premium is the 40-year-old benchmark times their ratio over 1.278. Only the three oldest children under 21 are charged. New York and Vermont do not rate by age, so adults there pay the benchmark. AL, DC, MA, MN, MS, OR and UT use their own curves, which this default only approximates."
+  },
+  "credit": {
+   "cites": [
+    "irs-rp-2025-25"
+   ],
+   "confidence": "primary",
+   "section": "Section 3.01",
+   "year": 2026,
+   "bands": [
+    [
+     0,
+     133,
+     2.1,
+     2.1
+    ],
+    [
+     133,
+     150,
+     3.14,
+     4.19
+    ],
+    [
+     150,
+     200,
+     4.19,
+     6.6
+    ],
+    [
+     200,
+     250,
+     6.6,
+     8.44
+    ],
+    [
+     250,
+     300,
+     8.44,
+     9.96
+    ],
+    [
+     300,
+     400,
+     9.96,
+     9.96
+    ]
+   ],
+   "note": "[from, to, initial %, final %] of household income as a percent of the poverty line. The percentage rises in a straight line across each band. No credit above 400%, and none under 100% except for some lawfully present immigrants."
+  },
+  "povertyLine": {
+   "cites": [
+    "hhs-poverty-2025"
+   ],
+   "confidence": "primary",
+   "section": "2025 poverty guidelines",
+   "year": 2025,
+   "contiguous": [
+    15650,
+    5500
+   ],
+   "AK": [
+    19550,
+    6880
+   ],
+   "HI": [
+    17990,
+    6330
+   ],
+   "note": "[one person, each additional person]. Credits for 2026 coverage use the 2025 guidelines, the ones published before open enrollment began."
+  },
+  "medicaid": {
+   "cites": [
+    "kff-medicaid",
+    "usc-1396a"
+   ],
+   "confidence": "primary",
+   "section": "Expansion status, November 2026",
+   "limitPct": 138,
+   "notExpanded": [
+    "AL",
+    "FL",
+    "GA",
+    "KS",
+    "MS",
+    "SC",
+    "TN",
+    "TX",
+    "WI",
+    "WY"
+   ],
+   "note": "In the 41 jurisdictions that expanded Medicaid, adults under 65 qualify up to 138% of the poverty line (133% plus a 5% disregard). The 10 listed have not expanded; Wisconsin covers adults to 100% through a waiver, which is not modeled."
+  },
+  "employer": {
+   "cites": [
+    "kff-ehbs-2025"
+   ],
+   "confidence": "primary",
+   "section": "Summary of Findings, worker contributions",
+   "year": 2025,
+   "single": 1440,
+   "family": 6850,
+   "note": "Average annual worker contribution to employer coverage. Used as a suggested premium when the user has not entered one."
+  }
+ },
  "propertyTax": {
   "cites": [
    "census-acs-1y-property",
@@ -3220,7 +3785,7 @@
     "Wisconsin's income tax gives a credit of 12% of the first $2,500 of property tax on your home. It isn't taken off here."
    ]
   },
-  "note": "ratePct is the effective property tax rate owners report paying: aggregate real estate taxes over aggregate home value, ACS 2020-2024. Checked against official 2025 effective rates in New Jersey and Wisconsin it came within about 5% at the median; the 2025 1-year rate runs lower because owners' value estimates rose faster than bills. homeValue is the 2025 median value of owner-occupied homes. Rates for each ZIP are in the ZIP table; the method is in dataset/col/property.py. resetOnSale lists states whose assessment limits end when a home sells, so a recent buyer pays more than the average owner and a long-time owner less. A state missing from it may still limit assessments in a way that doesn't reset; the list was checked for 26 states. notes holds relief paid apart from the bill and law changes after 2024 that the Census figures don't show. Louisiana and Oklahoma rest on the Lincoln Institute's table, not a state source."
+  "note": "ratePct is the effective property tax rate owners report paying: aggregate real estate taxes over aggregate home value, ACS 2020-2024. Checked against official 2025 effective rates in New Jersey and Wisconsin it ran about 4% low at the median (0.96 in both); the 2025 1-year rate runs lower because owners' value estimates rose faster than bills. homeValue is the 2025 median value of owner-occupied homes. Rates for each ZIP are in the ZIP table; the method is in dataset/col/property.py. resetOnSale lists states whose assessment limits end when a home sells, so a recent buyer pays more than the average owner and a long-time owner less. A state missing from it may still limit assessments in a way that doesn't reset; the list was checked for 26 states. notes holds relief paid apart from the bill and law changes after 2024 that the Census figures don't show. Louisiana and Oklahoma rest on the Lincoln Institute's table, not a state source."
  },
  "prices": {
   "cites": [

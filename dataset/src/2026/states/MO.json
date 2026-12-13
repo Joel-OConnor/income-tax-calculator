@@ -294,7 +294,7 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Kansas City and St. Louis levy city earnings taxes on wages. Not included.",
+      "Kansas City and St. Louis tax 1% of the wages of residents and of people who work in the city. This is included. Someone who lives in one and works in the other is charged by both here; a credit between the two cities isn't applied.",
       "Missouri lets filers deduct part of their federal income tax: 35% at Missouri AGI up to $25,000, falling in steps to nothing above $125,000. This is included.",
       "Not modeled: on a combined return each spouse computes tax separately on their share of the income (Form MO-1040ES, lines 9 and 10), so a two-earner couple gets the lower brackets twice. The effect is under $200."
     ],

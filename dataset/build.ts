@@ -226,6 +226,32 @@ function loadLocalTaxes(zips: ZipTable | undefined): Bundle["localTaxes"] {
   return { effective: raw.effective, sources: raw.sources, notes: raw.notes, values: parsed.data };
 }
 
+const NOT_INCLUDED = /\b(not (yet )?(included|modeled|computed)|(aren't|isn't|are not|is not) (included|modeled|computed))\b/i;
+const PAYROLL_WORDS =
+  /payroll|disability insurance|temporary disability|\b(SDI|TDI|PFL|PFML|DBL)\b|paid (family )?(and medical )?leave|family leave|unemployment|transit tax|WA Cares|child care contribution/i;
+const LOCAL_WORDS =
+  /local|count(y|ies)|cit(y|ies)|municipal|school district|wage tax|occupational|earnings tax|service fee|surtax|Wilmington|Yonkers|Denver|Philadelphia|Detroit|Louisville|Portland|Metro/i;
+
+/**
+ * The engine computes every state's payrollTaxes and every local tax in localtax.json, so a
+ * user-facing note that says those are not included is stale. Fails on any such note.
+ */
+function checkStateNotes(bundle: Bundle, local: Bundle["localTaxes"]) {
+  const withLocal = new Set(Object.values(local?.values ?? {}).map((t) => t.state));
+  for (const [code, state] of Object.entries(bundle.states)) {
+    const file = join(srcDir, String(bundle.taxYear), "states", `${code}.json`);
+    for (const note of state.rules.notes) {
+      if (!NOT_INCLUDED.test(note)) continue;
+      if (state.payrollTaxes && PAYROLL_WORDS.test(note)) {
+        fail(file, `rules.notes says a payroll program is not included, but payrollTaxes computes it: "${note}"`);
+      }
+      if (withLocal.has(code) && LOCAL_WORDS.test(note)) {
+        fail(file, `rules.notes says local taxes are not included, but localtax.json has them: "${note}"`);
+      }
+    }
+  }
+}
+
 function buildAll() {
   const years = readdirSync(srcDir)
     .filter((name) => /^\d{4}$/.test(name))
@@ -261,6 +287,7 @@ function buildAll() {
   }
   const col = loadCostOfLiving(new Set(built.flatMap((b) => Object.keys(b.bundle.states))));
   const local = loadLocalTaxes(col?.zips);
+  for (const { bundle } of built) checkStateNotes(bundle, local);
   // Local income tax rates are for the latest tax year.
   const latest = built.at(-1);
   if (local && latest) latest.bundle.localTaxes = local;

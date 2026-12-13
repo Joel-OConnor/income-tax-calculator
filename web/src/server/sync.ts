@@ -368,7 +368,8 @@ const mapZipsHolder = globalThis as unknown as { mapZips?: { sha: string; body: 
 
 /**
  * Every ZIP code with an outline on the map, as columns the browser can price in one pass:
- * { sha, zips, state, name, priceArea, rents (5 per ZIP), general, grocery, localTaxes, population }.
+ * { sha, zips, state, name, priceArea, rents (5 per ZIP), general, grocery, localTaxes, population,
+ * propertyTaxRate, homeValue, homeValueCapped, urban }.
  * Built from the stored ZIP table once per version of it.
  */
 export function getMapZips(): { sha: string; body: string } | null {
@@ -391,6 +392,8 @@ export function getMapZips(): { sha: string; body: string } | null {
     propertyTaxRate: [] as number[],
     homeValue: [] as number[],
     homeValueCapped: [] as number[],
+    /** Urban share and area size for the transport split, null where unknown. */
+    urban: [] as ({ share: number; size: number } | null)[],
   };
   for (const { zip, data } of rows) {
     const parsed = ZipRow.safeParse(JSON.parse(data));
@@ -408,6 +411,7 @@ export function getMapZips(): { sha: string; body: string } | null {
     columns.propertyTaxRate.push(p.property.ratePct);
     columns.homeValue.push(p.property.homeValue);
     columns.homeValueCapped.push(p.property.capped ? 1 : 0);
+    columns.urban.push(p.urban ?? null);
   }
   mapZipsHolder.mapZips = { sha: bundle.zips_sha256, body: JSON.stringify({ sha: bundle.zips_sha256, ...columns }) };
   return mapZipsHolder.mapZips;

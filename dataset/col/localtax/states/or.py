@@ -106,6 +106,7 @@ def income(ctx):
             "rate": 0.01,
             "threshold": {"single": 128000, "mfj": 205000, "hoh": 205000},
             "source": "or-portland-personal-tax",
+            "situs": "both",
             "note": "Metro area approximated from city and community boundaries, checked against Metro's boundary map",
         },
         "OR-multnomah-pfa": {
@@ -119,6 +120,7 @@ def income(ctx):
                 "hoh": [[0, 0], [200000, 0.015], [400000, 0.03]],
             },
             "source": "or-portland-personal-tax",
+            "situs": "both",
         },
         "OR-portland-arts": {
             "name": "Portland Arts Tax",

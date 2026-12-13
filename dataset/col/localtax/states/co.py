@@ -291,7 +291,7 @@ def income(ctx):
         "CO-denver-opt": {
             "name": "Denver occupational privilege tax",
             "state": STATE, "level": "city", "base": "wages",
-            "flat": _flat(69.0), "minBase": _flat(6000.0), "source": "co-denver-opt",
+            "flat": _flat(69.0), "minBase": _flat(6000.0), "source": "co-denver-opt", "situs": "work",
             "note": "$5.75 a month per worker in any month they earn $500 or more working in Denver, shown as 12 months for one worker (a two-earner couple pays it twice). The $500 monthly test is approximated as $6,000 a year.",
         },
     }

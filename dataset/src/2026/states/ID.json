@@ -34,6 +34,10 @@
     "dol-ui-financing-2023": {
       "name": "US Department of Labor, Comparison of State Unemployment Insurance Laws 2023, Financing (which states take contributions from workers)",
       "url": "https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/financing.pdf"
+    },
+    "istc-hb559": {
+      "name": "Idaho State Tax Commission, news release on House Bill 559 (2026) conformity to the One Big Beautiful Bill Act",
+      "url": "https://tax.idaho.gov/?p=217967"
     }
   },
   "incomeTax": {
@@ -114,7 +118,8 @@
       "pe-id",
       "tf-2026",
       "pe-us-model",
-      "dol-ui-financing-2023"
+      "dol-ui-financing-2023",
+      "istc-hb559"
     ],
     "confidence": "secondary",
     "note": "Local tax flag is from Tax Foundation footnote (a), which does not list Idaho. Contribution flags checked on 2026-11-12 against PolicyEngine US 2.118.6 (oracle/flags.py), which moves this state's tax by the same amount as this engine for 401k, HSA, IRA and health premium contributions. FSA and commuter benefits are not PolicyEngine inputs and rest on the state starting from federal income. Not read in the state's own instructions. No employee payroll contribution: the US Department of Labor's comparison lists worker unemployment contributions only in Alaska, New Jersey and Pennsylvania and disability insurance only in California, Hawaii, New Jersey, New York and Rhode Island, and no paid leave or similar program with an employee contribution was found for this state on 2026-11-12.",
@@ -129,7 +134,7 @@
     "notes": [
       "Idaho uses the federal standard deduction amounts.",
       "Not modeled: a $10 permanent building fund tax added to each return.",
-      "Not modeled: Idaho appears to allow the federal overtime and tip deductions through 2028, so Idaho tax here may be overstated for workers with overtime pay.",
+      "Idaho allows the federal deductions for qualified tips and overtime pay. This is included.",
       "Idaho's $205 per child tax credit ended after 2025.",
       "Idaho's grocery credit of $155 per person is included as a credit against Idaho tax."
     ],
@@ -137,10 +142,13 @@
       "Idaho's return starts from federal AGI and then takes the federal standard deduction or itemized deductions. Tax Foundation footnote (o) describes this as including the federal standard deduction in the starting point. Either reading gives the same taxable income for a standard deduction filer.",
       "Not modeled: $10 permanent building fund tax added to each return that is required to be filed (PolicyEngine, citing Idaho Code 57-1110).",
       "Not modeled: grocery credit, $155 per person from 2025 (PolicyEngine, citing House Bill 231 of 2025).",
-      "Not modeled: PolicyEngine records that Idaho allows the federal Schedule 1-A deductions (overtime, tips, senior, car loan interest) from 2025 through 2028. With a federal AGI starting point the engine will not pick these up for Idaho.",
+      "Replaced on 2026-12-13 when the rule was modeled: Not modeled: PolicyEngine records that Idaho allows the federal Schedule 1-A deductions (overtime, tips, senior, car loan interest) from 2025 through 2028. With a federal AGI starting point the engine will not pick these up for Idaho.",
       "Not modeled: the grocery credit, about $155 per person.",
       "An EY tax alert (August 2026) reports that Idaho's $205 per child tax credit expired after tax year 2025, which is why the withholding tables were reissued in July 2026. Not checked against a Tax Commission page.",
-      "Idaho Code 63-3029L limits the $205 child tax credit to taxable years \"before January 1, 2026\" (https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/). The 2026 extension bill S1450 did not get out of committee. Checked 2026-11-12."
-    ]
+      "Idaho Code 63-3029L limits the $205 child tax credit to taxable years \"before January 1, 2026\" (https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/). The 2026 extension bill S1450 did not get out of committee. Checked 2026-11-12.",
+      "Tips and overtime: the Tax Commission's HB 559 release (read 2026-12-13) lists the qualified tips and overtime deductions among the conformed provisions, retroactive to 2025. Encoded as allowsFederal*Deduction, which deducts the federal amounts. The senior and car loan interest deductions it also adopts are not modeled."
+    ],
+    "allowsFederalOvertimeDeduction": true,
+    "allowsFederalTipsDeduction": true
   }
 }

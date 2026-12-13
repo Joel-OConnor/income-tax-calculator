@@ -22,7 +22,13 @@ Philadelphia isn't in Act 32. Its resident wage tax is 3.74% to June 30, 2026 an
 July 1, 2026, so a calendar-2026 year is taxed at about 3.7375% if pay is even through the year.
 
 Local services tax: a flat yearly tax (usually $52, $10 or $0; up to $156 in distressed
-cities) where you work, which is where you live here. Where it is over $10, anyone earning
+cities) where you work (situs work), taken from the work ZIP when one is given.
+
+Work location: EIT rows are situs both with the register's municipal non-resident rate and
+credit group PA-eit, so someone working elsewhere pays the higher of the home resident rate
+and the work place's non-resident rate (Act 32 withholds the higher). Philadelphia's wage tax
+joins the same group: a non-resident pays the non-resident rate there, assumed credited
+against the home EIT. Where it is over $10, anyone earning
 under $12,000 (or the register's higher low-income exemption) is exempt.
 """
 
@@ -66,6 +72,7 @@ NOTES = [
     "Most residents pay 1% of earned income to their municipality and school district; it reaches 3% in Pittsburgh and 3.4% in Scranton. Rates are the July 1, 2026 register, so the few places that changed on July 1 show the new rate.",
     "A ZIP gets the rate of the municipality most of its residents live in (estimated from Census population), so township residents in a city ZIP may pay less than shown.",
     "Philadelphia residents pay its wage tax instead, 3.7375% for 2026 (3.74% before July 1, 3.735% after).",
+    "If you work somewhere else, you pay the higher of your home rate and the work place's non-resident rate (Philadelphia 3.4275% for 2026), and the work place's local services tax.",
     "The local services tax is a flat yearly amount (usually $52) that people earning under $12,000 don't owe. Per capita taxes and the few municipal low-income EIT exemptions aren't modeled.",
 ]
 
@@ -74,6 +81,7 @@ UNSD = GEO / "tl_2025_42_unsd.zip"
 ZCTA_SHAPES = RAW / "cb_2020_us_zcta520_500k.zip"
 PHILADELPHIA = "42101"
 PHILLY_RATE = (0.0374 + 0.03735) / 2  # half the year at each rate (phila.gov wage tax table)
+PHILLY_NR_RATE = (0.0343 + 0.03425) / 2  # non-resident: 3.43% from July 1, 2025, 3.425% from July 1, 2026
 
 # Census 2020 names that differ from the register.
 ALIASES = {
@@ -162,6 +170,7 @@ def register():
                 "sd": g("School District Name"),
                 "psd": g("PSD Code"),
                 "muni_eit": float(g("Municipal Resident EIT (percent)") or 0),
+                "muni_nr": float(g("Municipal Nonresident EIT (percent)") or 0),
                 "sd_eit": float(g("School District EIT (percent)") or 0),
                 "pit": float(g("School District PIT (percent)") or 0),
                 "total": float(g("Total Resident Income Tax (percent)") or 0),
@@ -241,7 +250,10 @@ def income(ctx):
             "base": "wages",
             "rate": round(PHILLY_RATE, 6),
             "source": "phila-wage-tax",
-            "note": "Resident rate 3.74% through June 30, 2026 and 3.735% from July 1, 2026; 3.7375% is the calendar-year blend.",
+            "note": "Resident rate 3.74% through June 30, 2026 and 3.735% from July 1, 2026; 3.7375% is the calendar-year blend. Non-residents who work in the city pay 3.43% and 3.425%, blended to 3.4275%.",
+            "situs": "both",
+            "nonresidentRate": round(PHILLY_NR_RATE, 6),
+            "creditGroup": "PA-eit",
         }
     }
     assign = {}
@@ -308,7 +320,13 @@ def income(ctx):
                 "source": "pa-dced-eit-register-2026",
                 "note": f"Resident EIT: municipality {row['muni_eit']:g}% + school district {row['sd_eit']:g}%"
                 + (f" + school district PIT {row['pit']:g}%" if row["pit"] else "")
-                + f" (PSD {row['psd']}).",
+                + f" (PSD {row['psd']}). Non-resident EIT {row['muni_nr']:g}%.",
+                # Act 32: residents pay their resident rate, people working here the municipal
+                # non-resident rate, and the employer withholds the higher; the credit group
+                # makes the total the higher of the two.
+                "situs": "both",
+                "nonresidentRate": round(row["muni_nr"] / 100, 6),
+                "creditGroup": "PA-eit",
             }
         if row["lst"] > 0:
             lie = row["muni_lst_lie"] if row["muni_lst"] >= row["sd_lst"] else row["sd_lst_lie"]
@@ -325,6 +343,7 @@ def income(ctx):
                 "flat": {s: amt for s in ("single", "mfj", "hoh")},
                 "source": "pa-dced-eit-register-2026",
                 "note": "Levied where you work; flat dollars per year, withheld per pay period.",
+                "situs": "work",
             }
             if lie:
                 j["minBase"] = {s: lie for s in ("single", "mfj", "hoh")}

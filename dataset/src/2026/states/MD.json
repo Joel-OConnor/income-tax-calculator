@@ -356,7 +356,7 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Every county and Baltimore City levies an income tax on Maryland taxable net income. 2026 rates run from 2.25% to 3.30%, and Anne Arundel and Frederick counties use graduated local rates. Not modeled, and it is a large share of the total.",
+      "Every Maryland county and Baltimore City levies an income tax on Maryland taxable net income, from 2.25% to 3.30% in 2026, with graduated rates in Anne Arundel and Frederick counties. It is included for your home ZIP code and is a large share of the total.",
       "Not modeled: an additional 2% tax on net capital gain income when federal AGI is over $350,000.",
       "Employee paid family and medical leave contributions begin January 1, 2027, so nothing is withheld in 2026."
     ],

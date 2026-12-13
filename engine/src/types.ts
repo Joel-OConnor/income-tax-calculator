@@ -17,6 +17,26 @@ export type Income =
       overtimeMultiplier?: number;
     };
 
+/**
+ * The spouse on a joint return. Pay, retirement limits, catch-ups and the Social
+ * Security wage base apply to each spouse separately.
+ */
+export interface Spouse {
+  age: number;
+  /** The spouse's yearly wages, bonus included. Defaults to 0. */
+  wages?: number;
+  /** Percent amounts are a share of the spouse's wages. Each defaults to nothing. */
+  traditional401k?: Amount;
+  roth401k?: Amount;
+  traditionalIra?: Amount;
+  rothIra?: Amount;
+  /**
+   * Whether a retirement plan at the spouse's work covers them. Defaults to true
+   * when the spouse puts money in a 401k, false otherwise.
+   */
+  coveredByWorkplacePlan?: boolean;
+}
+
 /** "100% of the first 4% of pay" is { rate: 1, upToPercent: 4 }. Tiers stack. */
 export interface MatchTier {
   rate: number;
@@ -26,6 +46,11 @@ export interface MatchTier {
 export interface Profile {
   /** Two-letter code, including DC. */
   state: string;
+  /**
+   * Local tax keys of the work ZIP code (its `localTaxes`), for someone who works somewhere
+   * other than where they live. Left out, work is taken to be home. Keys from another state are ignored.
+   */
+  workLocalTaxes?: string[];
   filingStatus: FilingStatus;
   age: number;
   dependents: {
@@ -41,6 +66,16 @@ export interface Profile {
   income: Income;
   /** Bonus and any other taxable pay for the year. */
   bonus: number;
+  /**
+   * Qualified tips for the year, in an occupation on the IRS list of tipped jobs.
+   * Part of gross pay and taxed for Social Security and Medicare. Defaults to 0.
+   */
+  tips?: number;
+  /**
+   * The spouse, used only for married filing jointly. Without it the entered pay
+   * is taken as the whole household's and treated as one earner.
+   */
+  spouse?: Spouse;
   contributions: {
     traditional401k: Amount;
     roth401k: Amount;
@@ -82,6 +117,11 @@ export interface Breakdown {
     /** The part of overtime pay above the regular rate, which the federal overtime deduction covers. */
     overtimePremium: number;
     bonus: number;
+    /** Qualified tips. */
+    tips: number;
+    /** The spouse's wages on a joint return. */
+    spouse: number;
+    /** Household gross pay, the spouse's included. */
     total: number;
   };
   contributions: {
@@ -97,6 +137,13 @@ export interface Breakdown {
     employerMatch: number;
     employerHsa: number;
     employerOther: number;
+    /** The spouse's part of the 401k and IRA figures above, on a joint return with a spouse entered. */
+    spouse?: {
+      traditional401k: number;
+      roth401k: number;
+      traditionalIra: number;
+      rothIra: number;
+    };
   };
   federal: {
     /** Wages subject to income tax (W-2 box 1). */
@@ -110,6 +157,10 @@ export interface Breakdown {
     /** True when itemizing state income tax beat the standard deduction. */
     itemizes: boolean;
     overtimeDeduction: number;
+    /** Deduction for qualified tips. */
+    tipsDeduction: number;
+    /** The extra deduction for filers and spouses 65 or older. */
+    seniorDeduction: number;
     taxableIncome: number;
     slices: BracketSlice[];
     taxBeforeCredits: number;
@@ -175,7 +226,17 @@ export interface Breakdown {
   };
   /** Local income taxes for the ZIP code the calculation was given, if any. */
   local: {
-    items: { key: string; name: string; level: string; tax: number }[];
+    items: {
+      key: string;
+      name: string;
+      level: string;
+      /** After `credit`. */
+      tax: number;
+      /** home: levied where you live (or where you live and work). work: levied only because you work there. */
+      place: "home" | "work";
+      /** Credit for tax paid to the work place's tax of the same kind (Ohio, Pennsylvania, Michigan). */
+      credit: number;
+    }[];
     total: number;
   };
   /** Employee contributions to state disability, paid leave and similar programs. */

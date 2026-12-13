@@ -4,7 +4,7 @@ import { z } from "zod";
  * Raise this whenever a change means older cost-of-living data no longer fits.
  * The app treats stored data from another version as missing.
  */
-export const COL_SCHEMA_VERSION = 4;
+export const COL_SCHEMA_VERSION = 5;
 
 const money = z.number().nonnegative();
 const StateCode = z.string().regex(/^[A-Z]{2}$/);
@@ -49,6 +49,7 @@ const FoodPlan = z.record(z.enum(FOOD_GROUPS), money);
 /** Budget lines built from the Consumer Expenditure Survey. */
 export const SPENDING_KEYS = [
   "dining",
+  "alcohol",
   "phone",
   "gasoline",
   "vehicleUpkeep",
@@ -84,6 +85,11 @@ const PropertyFigures = z.strictObject({
   medianTax: money,
   ownerShare: z.number().min(0).max(100),
 });
+
+/** Survey lines that change with where you live: rural areas drive more, big cities ride transit more. */
+export const TRANSPORT_KEYS = ["gasoline", "vehicleUpkeep", "vehicleInsurance", "vehiclePurchase", "transit"] as const;
+export type TransportKey = (typeof TRANSPORT_KEYS)[number];
+const TransportFactors = z.record(z.enum(TRANSPORT_KEYS), z.number().positive());
 
 /** Combined state and local sales tax, percents (8.875 means 8.875%). */
 const SalesRates = z.strictObject({ general: z.number().min(0).max(15), grocery: z.number().min(0).max(15) });
@@ -137,6 +143,48 @@ export const CostOfLiving = z.strictObject({
   }),
   rpp: group({ year: z.number().int(), unitedStates: Rpp, values: z.record(StateCode, Rpp) }),
   autoInsurance: group({ year: z.number().int(), countrywide: money, values: z.record(StateCode, money) }),
+  /** The share of calories eaten away from home, which groceries leave out when the budget has eating out. */
+  foodAway: group({ calorieShare: z.number().min(0).max(1), years: z.string() }),
+  /**
+   * Spending on getting around outside urban areas and in urban areas by size (under 100,000 up to
+   * 5 million or more, six classes), over the national average.
+   */
+  transport: group({ year: z.number().int(), rural: TransportFactors, urban: z.array(TransportFactors).length(6) }),
+  /** Each state's gasoline price over the U.S. average. */
+  gasoline: group({ year: z.number().int(), values: z.record(StateCode, z.number().positive()) }),
+  /** NAIC average premiums: owners (HO-3) yearly, used as a ratio, and renters (HO-4) monthly in priceMonth dollars. */
+  homeInsurance: group({
+    year: z.number().int(),
+    countrywide: z.strictObject({ owners: money, renters: money }),
+    owners: z.record(StateCode, money),
+    rentersMonthly: z.record(StateCode, money),
+  }),
+  /** What coverage bought outside work costs, and the premium tax credit that lowers it. */
+  healthInsurance: z.strictObject({
+    /** Monthly benchmark (second-lowest silver) premium for a 40-year-old. */
+    benchmark: group({ year: z.number().int(), unitedStates: money, values: z.record(StateCode, money) }),
+    ageCurve: group({
+      /** Premium ratio by age, index 0 to 64 (64 and older). */
+      default: z.array(z.number().positive()).length(65),
+      /** States that do not rate by age. */
+      communityRated: z.array(StateCode),
+    }),
+    credit: group({
+      year: z.number().int(),
+      /** [from %, to % of the poverty line, initial %, final % of income]. */
+      bands: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])).min(1),
+    }),
+    /** [one person, each additional person], yearly. */
+    povertyLine: group({
+      year: z.number().int(),
+      contiguous: z.tuple([money, money]),
+      AK: z.tuple([money, money]),
+      HI: z.tuple([money, money]),
+    }),
+    medicaid: group({ limitPct: z.number().positive(), notExpanded: z.array(StateCode) }),
+    /** Average yearly worker contribution to employer coverage. */
+    employer: group({ year: z.number().int(), single: money, family: money }),
+  }),
   /**
    * Price levels by metro area (CBSA code) and for each state's nonmetro part ("NM-OH").
    * A ZIP's `priceArea` is one of these keys.
@@ -169,7 +217,8 @@ export const CostOfLiving = z.strictObject({
 /**
  * [state, place name, metro (1) or not (0), rent studio..4br, 0 Small Area FMR or 1 county FMR,
  *  price area, sales tax % on general goods, sales tax % on groceries, local income tax keys, population,
- *  property tax rate %, median home value, property source 0-4, home value capped (1) or not (0)]
+ *  property tax rate %, median home value, property source 0-4, home value capped (1) or not (0),
+ *  percent of people in an urban area, size class 0-5 of the main urban area]
  */
 export const ZipRow = z.tuple([
   StateCode,
@@ -190,6 +239,8 @@ export const ZipRow = z.tuple([
   money,
   z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   z.union([z.literal(0), z.literal(1)]),
+  z.number().int().min(0).max(100),
+  z.number().int().min(0).max(5),
 ]);
 
 /** How much of a ZIP's property tax rate is its own, from most to least. */
@@ -242,11 +293,16 @@ export interface ZipPlace {
   /** ACS 2020-2024 population of the ZIP's ZCTA; 0 for a ZIP with no ZCTA. */
   population: number;
   property: PlaceProperty;
+  /**
+   * Share of the ZIP's people in an urban area (0 to 1) and the size class (0 to 5) of the main one.
+   * Missing on places built before schema 5, which then use national transportation spending.
+   */
+  urban?: { share: number; size: number };
 }
 
 export function zipPlace(zip: string, row: z.infer<typeof ZipRow>): ZipPlace {
   const [state, name, metro, r0, r1, r2, r3, r4, source, priceArea, general, grocery, localTaxes, population] = row;
-  const [ratePct, homeValue, propertySource, capped] = [row[14], row[15], row[16], row[17]];
+  const [ratePct, homeValue, propertySource, capped, urbanPct, urbanSize] = [row[14], row[15], row[16], row[17], row[18], row[19]];
   return {
     zip,
     state,
@@ -259,5 +315,6 @@ export function zipPlace(zip: string, row: z.infer<typeof ZipRow>): ZipPlace {
     localTaxes,
     population,
     property: { ratePct, homeValue, source: PROPERTY_SOURCES[propertySource], capped: capped === 1 },
+    urban: { share: urbanPct / 100, size: urbanSize },
   };
 }

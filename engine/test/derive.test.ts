@@ -97,6 +97,37 @@ describe("compareStates", () => {
   });
 });
 
+describe("compareStates with a ZIP code", () => {
+  it("counts the ZIP's local tax in the home state only", () => {
+    const p = profile(120_000, { state: "NY" });
+    const rows = compareStates(p, data, ["NY-nyc"]);
+    const byCode = Object.fromEntries(rows.map((r) => [r.code, r]));
+    const own = calculate(p, data, ["NY-nyc"]);
+    expect(byCode.NY.includesLocal).toBe(true);
+    expect(byCode.NY.localTax).toBeGreaterThan(0);
+    expect(byCode.NY.totalTax).toBeCloseTo(own.totals.tax, 2);
+    expect(byCode.NY.takeHome).toBeCloseTo(own.totals.takeHome, 2);
+    expect(byCode.NJ.includesLocal).toBe(false);
+    expect(byCode.NJ.localTax).toBe(0);
+    expect(byCode.NJ.takeHomeDifference).toBeCloseTo(byCode.NJ.takeHome - own.totals.takeHome, 2);
+  });
+
+  it("uses the work ZIP's taxes at home only", () => {
+    // Lives outside Philadelphia, works in the city: the non-resident wage tax applies in PA.
+    const p = profile(80_000, { state: "PA", workLocalTaxes: ["PA-philadelphia-wage"] });
+    const byCode = Object.fromEntries(compareStates(p, data).map((r) => [r.code, r]));
+    expect(byCode.PA.includesLocal).toBe(true);
+    expect(byCode.PA.localTax).toBeCloseTo(80_000 * 0.034275, 0);
+    expect(byCode.OH.localTax).toBe(0);
+  });
+
+  it("gives gross pay with the spouse's wages", () => {
+    const p = profile(70_000, { filingStatus: "mfj", spouse: { age: 35, wages: 50_000 } });
+    const rows = compareStates(p, data);
+    expect(rows.every((r) => r.grossTotal === 120_000)).toBe(true);
+  });
+});
+
 describe("taxCurve", () => {
   it("samples tax from zero to the maximum income", () => {
     const curve = taxCurve(profile(100_000), data, 300_000, 60);
@@ -107,5 +138,15 @@ describe("taxCurve", () => {
     for (let i = 1; i < curve.length; i++) {
       expect(curve[i].totalTax).toBeGreaterThanOrEqual(curve[i - 1].totalTax);
     }
+  });
+});
+
+describe("marginal rate with a spouse", () => {
+  it("charges Social Security on the filer's next dollars when only the spouse is past the wage base", () => {
+    const spouse = { age: 40, wages: 250_000 };
+    // 24% federal, 6.2% Social Security, 1.45% Medicare and 0.9% additional Medicare.
+    expect(marginalRate(profile(100_000, { filingStatus: "mfj", spouse }), data)).toBeCloseTo(0.3255, 4);
+    // As one earner on $350,000 there is no Social Security left to pay.
+    expect(marginalRate(profile(350_000, { filingStatus: "mfj" }), data)).toBeCloseTo(0.2635, 4);
   });
 });

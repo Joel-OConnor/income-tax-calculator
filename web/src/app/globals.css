@@ -4,7 +4,8 @@
   --surface: #fcfcfb;
   --ink: #0b0b0b;
   --ink-2: #52514e;
-  --muted: #898781;
+  /* 5.3:1 on the surface, for small hint text. */
+  --muted: #6b6a65;
   --grid: #e1e0d9;
   --axis: #c3c2b7;
   --border: rgba(11, 11, 11, 0.1);
@@ -23,6 +24,13 @@
   --on-series-4: #0b0b0b;
   --series-5: #e87ba4;
   --on-series-5: #0b0b0b;
+  /* Text printed on series blocks: at least 4.4:1 (white on series 1), 6:1 (dark on 2 and 3). */
+  --on-series-1: #ffffff;
+  --on-series-2: #0b0b0b;
+  --on-series-3: #0b0b0b;
+  /* Map areas with no ZIP: a pale neutral with gray stripes, so it can't pass for the lightest step. */
+  --nodata: #f1f0ec;
+  --nodata-stripe: #a3a19a;
   /* Map steps, light to dark: blue for magnitude and money left, red for a shortfall. */
   --seq-1: #cde2fb;
   --seq-2: #86b6ef;
@@ -46,7 +54,7 @@
     --surface: #1a1a19;
     --ink: #f0efec;
     --ink-2: #c3c2b7;
-    --muted: #898781;
+    --muted: #9a988f;
     --grid: #2c2c2a;
     --axis: #383835;
     --border: rgba(255, 255, 255, 0.1);
@@ -60,9 +68,14 @@
     --series-3: #199e70;
     --series-4: #c98500;
     --series-neutral: #4a4a46;
-    --on-series-4: #ffffff;
+    --on-series-4: #0b0b0b;
     --series-5: #d55181;
-    --on-series-5: #ffffff;
+    --on-series-5: #0b0b0b;
+    --on-series-1: #0b0b0b;
+    --on-series-2: #0b0b0b;
+    --on-series-3: #0b0b0b;
+    --nodata: #202020;
+    --nodata-stripe: #55554f;
     --seq-1: #184f95;
     --seq-2: #256abf;
     --seq-3: #5598e7;
@@ -807,7 +820,7 @@ tr.homerow td {
 
 .colcontrols {
   display: grid;
-  grid-template-columns: minmax(160px, 0.8fr) minmax(260px, 1.6fr) minmax(200px, 1fr);
+  grid-template-columns: minmax(260px, 1.4fr) minmax(200px, 1fr) minmax(220px, 1fr);
   gap: 14px;
   align-items: start;
   margin-bottom: 14px;
@@ -861,6 +874,28 @@ tr.homerow td {
 
 .callout.mismatch {
   margin-bottom: 12px;
+}
+
+.callout.missing {
+  background: var(--warning-bg);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.headline {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 90ch;
+}
+
+.colwhere {
+  margin: -6px 0 14px;
+}
+
+.nodata-swatch {
+  background: repeating-linear-gradient(135deg, var(--nodata-stripe) 0 1.5px, var(--nodata) 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--axis);
 }
 
 .summary.colsummary {

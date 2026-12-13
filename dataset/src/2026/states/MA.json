@@ -213,7 +213,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employees pay up to 0.46% of wages, up to $184,500, for paid family and medical leave. Not included.",
+      "Employees pay up to 0.46% of wages, up to $184,500, for paid family and medical leave. This is included at the most an employer may take.",
       "Massachusetts lets each earner deduct up to $2,000 of the Social Security and Medicare tax they pay. This is included.",
       "Not modeled: no tax is owed when Massachusetts AGI is at or below $8,000 single, $14,400 head of household or $16,400 joint (plus $1,000 per dependent for the last two), and a limited income credit reduces tax just above those amounts.",
       "There is no standard deduction.",

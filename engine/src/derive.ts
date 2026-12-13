@@ -87,7 +87,13 @@ export interface StateComparison {
   code: string;
   name: string;
   stateTax: number;
+  /** Local income tax counted in totalTax: the ZIP's in the profile's own state, none elsewhere. */
+  localTax: number;
+  /** True for the profile's own state when ZIP local taxes were given, so localTax is counted. */
+  includesLocal: boolean;
   totalTax: number;
+  /** Household gross pay, for tax as a share of gross. */
+  grossTotal: number;
   takeHome: number;
   /** Take-home here minus take-home in the profile's own state. */
   takeHomeDifference: number;
@@ -95,17 +101,28 @@ export interface StateComparison {
   hasStatePayrollTax: boolean;
 }
 
-/** The same profile run through every state, sorted by take-home, highest first. */
-export function compareStates(profile: Profile, data: Bundle): StateComparison[] {
-  const home = calculate(profile, data).totals.takeHome;
+/**
+ * The same profile run through every state, sorted by take-home, highest first.
+ * `local` is the home ZIP's local tax keys. They, and the profile's work ZIP keys, apply
+ * only in the profile's own state, so that row matches the main calculation. Other states
+ * leave local income tax out, since it depends on where in the state you'd live.
+ */
+export function compareStates(profile: Profile, data: Bundle, local: string[] = []): StateComparison[] {
+  const { workLocalTaxes: _work, ...portable } = profile;
+  const run = (code: string) =>
+    code === profile.state ? calculate(profile, data, local) : calculate({ ...portable, state: code }, data);
+  const home = run(profile.state).totals.takeHome;
   return Object.keys(data.states)
     .map((code) => {
-      const b = calculate({ ...profile, state: code }, data);
+      const b = run(code);
       return {
         code,
         name: b.state.name,
         stateTax: b.state.tax,
+        localTax: b.local.total,
+        includesLocal: code === profile.state && (local.length > 0 || (profile.workLocalTaxes?.length ?? 0) > 0),
         totalTax: b.totals.tax,
+        grossTotal: b.gross.total,
         takeHome: b.totals.takeHome,
         takeHomeDifference: Math.round((b.totals.takeHome - home) * 100) / 100,
         hasLocalIncomeTaxes: b.state.hasLocalIncomeTaxes,

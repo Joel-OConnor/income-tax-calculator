@@ -35,6 +35,32 @@ export interface StateInput {
   federalChildlessMaximum: number;
   /** Social Security and Medicare tax the employee paid. */
   payrollTax: number;
+  /** The federal deductions for qualified overtime pay and tips, as taken on the federal return. */
+  federalOvertimeDeduction?: number;
+  federalTipsDeduction?: number;
+}
+
+/**
+ * The federal overtime and tips deductions as the state treats them: positive is added to
+ * state income (a state starting from federal taxable income that disallows them), negative
+ * is deducted (a state starting elsewhere that allows them). See StateRules in the schema.
+ */
+function overtimeAndTipsAdjustment(input: StateInput, startsFromFederalTaxable: boolean): number {
+  const { rules } = input.state;
+  const one = (allowed: boolean | undefined, amount = 0) => {
+    const allows = allowed ?? startsFromFederalTaxable;
+    if (startsFromFederalTaxable) return allows ? 0 : amount;
+    return allows ? -amount : 0;
+  };
+  return (
+    one(rules.allowsFederalOvertimeDeduction, input.federalOvertimeDeduction) +
+    one(rules.allowsFederalTipsDeduction, input.federalTipsDeduction)
+  );
+}
+
+/** Filer, a spouse on a joint return, and every dependent. */
+function familySize(profile: Profile): number {
+  return (profile.filingStatus === "mfj" ? 2 : 1) + profile.dependents.children + profile.dependents.other;
 }
 
 /** The age assumed for a child whose age was not given. */
@@ -195,10 +221,12 @@ export function stateTax(input: StateInput): Breakdown["state"] {
       ? Math.max(0, input.federalWages + addBack - (input.hsaDirect + input.iraDeduction - disallowed))
       : input.federalAgi + addBack + disallowed;
 
-  const incomeBefore =
-    tax.startingPoint === "federal_taxable_income"
-      ? input.federalTaxableIncome + addBack + disallowed
-      : agi;
+  const fromFederalTaxable = tax.startingPoint === "federal_taxable_income";
+  const incomeBefore = Math.max(
+    0,
+    (fromFederalTaxable ? input.federalTaxableIncome + addBack + disallowed : agi) +
+      overtimeAndTipsAdjustment(input, fromFederalTaxable),
+  );
 
   const basisIncome = (basis: "federal_agi" | "state_agi" | "state_taxable_income", taxable: number) =>
     basis === "federal_agi" ? input.federalAgi : basis === "state_agi" ? agi : taxable;
@@ -330,8 +358,13 @@ export function stateTax(input: StateInput): Breakdown["state"] {
 
   let adjustments = 0;
   let creditFraction = 0;
+  const dependents = profile.dependents.children + profile.dependents.other;
   for (const a of tax.taxAdjustments) {
-    const value = scheduleValue(a.points[status], a.interpolation, basisIncome(a.basis, taxableIncome));
+    const points = a.pointsByFamilySize
+      ? a.pointsByFamilySize[Math.min(familySize(profile), a.pointsByFamilySize.length) - 1]
+      : a.points[status];
+    const income = basisIncome(a.basis, taxableIncome) - (a.dependentIncomeOffset ?? 0) * dependents;
+    const value = scheduleValue(points, a.interpolation, Math.max(0, income));
     if (a.effect === "add") adjustments += value;
     else creditFraction += value;
   }

@@ -8,17 +8,20 @@ export {
   livingByZip,
   prepaidFrom,
   RENTING,
+  suggestedPremium,
 } from "./budget.ts";
 export { localTaxAmount, localTaxes, statePayrollTaxes } from "./local.ts";
 export type {
   Budget,
   BudgetLevel,
   BudgetLine,
+  BudgetCoverage,
   BudgetLineKey,
   BudgetProperty,
   BudgetSettings,
   CostOfLiving,
   CustomExpense,
+  HealthCoverage,
   HomeSettings,
   Prepaid,
   StateLiving,
@@ -45,4 +48,5 @@ export type {
   Income,
   MatchTier,
   Profile,
+  Spouse,
 } from "./types.ts";

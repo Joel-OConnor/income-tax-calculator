@@ -9,6 +9,7 @@ Needs openpyxl. The raw files are listed in README.md with where to get them.
 `npm run build:data` then validates the output and copies it into dist/.
 """
 
+import csv
 import json
 import math
 import re
@@ -19,7 +20,8 @@ from pathlib import Path
 import openpyxl
 
 from prices import (
-    area_of, ct_zcta_areas, load_localtax, nonmetro_area, price_areas, sales_averages, weighted_rates, zcta_population,
+    area_of, ct_zcta_areas, load_localtax, nonmetro_area, price_areas, sales_averages, urban_shares, weighted_rates,
+    zcta_population,
 )
 from property import AREA, STATE, property_tax
 
@@ -112,6 +114,7 @@ internet_share = internet / other_household_all
 # (label, the item it sits under when the label repeats, weight)
 SPENDING = {
     "dining": [("Food away from home", None, 1)],
+    "alcohol": [("Alcoholic beverages", None, 1)],
     "phone": [("Telephone services", None, 1)],
     "gasoline": [("Gasoline and other fuels", "Transportation", 1)],
     "vehicleUpkeep": [
@@ -269,6 +272,83 @@ spending = {
     ),
 }
 
+# ---------- Spending by area type and size, Table 2400 ----------
+
+# How much more or less households outside urban areas, and in urban areas of each size, spend on
+# getting around than all households. Car insurance only takes the urban or rural difference, since
+# the state's own insurance prices already set its level.
+area_table = rows("cu-population-area-size-2025.xlsx")
+by_area = ce_means(area_table)
+TRANSPORT = ["gasoline", "vehicleUpkeep", "vehicleInsurance", "vehiclePurchase", "transit"]
+AREA_RURAL, AREA_URBAN, AREA_SIZES = 1, 2, [3, 4, 5, 6, 7, 8]
+
+
+def area_factor(key, column):
+    return round(total(by_area, SPENDING[key], column) / total(by_area, SPENDING[key], 0), 4)
+
+
+def urban_factors(column):
+    out = {k: area_factor(k, column) for k in TRANSPORT}
+    out["vehicleInsurance"] = area_factor("vehicleInsurance", AREA_URBAN)
+    return out
+
+
+transport = {
+    "cites": ["bls-ce-area-size", "census-ua-zcta", "census-ua-list"],
+    "confidence": "primary",
+    "section": "Table 2400 (population size of area of residence), 2025",
+    "year": 2025,
+    "rural": {k: area_factor(k, AREA_RURAL) for k in TRANSPORT},
+    "urban": [urban_factors(c) for c in AREA_SIZES],
+    "note": (
+        "Spending of households outside urban areas, and in urban areas of under 100,000, 100,000 to 249,999, "
+        "250,000 to 999,999, 1 to 2.5 million, 2.5 to 5 million and 5 million or more people, over all households'. "
+        "Car insurance uses the all-urban column for every size. A ZIP mixes the urban and rural factors by the "
+        "share of its people in a 2020 Census urban area (ZIP table urbanPct and urbanSize); see prices.py. "
+        "The survey's urban areas use its own (2010-based) definition, so the 2020 areas are a close stand-in."
+    ),
+}
+
+# ---------- Gasoline prices by state, EIA SEDS ----------
+
+GAS_YEAR = "2024"
+gas_price = {}
+with open(RAW / "eia_seds_pr_all.csv", encoding="utf-8-sig") as f:
+    reader = csv.reader(f)
+    head = next(reader)
+    year_col = head.index(GAS_YEAR)
+    for r in reader:
+        if r[2] == "MGACD" and (r[1] in STATES or r[1] == "US"):
+            gas_price[r[1]] = float(r[year_col])
+gasoline = {
+    "cites": ["eia-seds-prices"],
+    "confidence": "primary",
+    "section": f"MSN MGACD (motor gasoline, transportation sector, dollars per million Btu, taxes included), {GAS_YEAR}",
+    "year": int(GAS_YEAR),
+    "values": {st: round(gas_price[st] / gas_price["US"], 4) for st in sorted(STATES)},
+    "note": (
+        "Each state's average gasoline price, state and local fuel taxes included, over the U.S. average. "
+        "Used as a ratio on the survey's national gasoline spending. Taxes changed in a few states after 2024 "
+        "(Michigan's swap of sales tax for excise, Washington's increase), which this does not see."
+    ),
+}
+
+# ---------- Home and renters insurance, NAIC 2023 ----------
+
+home_ins = manual["homeInsurance"]
+tenants = cpi["tenantsInsurance"]
+renters_factor = tenants[PRICE_MONTH] / tenants[str(home_ins["year"])]
+home_insurance = {
+    "cites": home_ins["cites"] + ["bls-cpi-sehd"],
+    "confidence": home_ins["confidence"],
+    "section": home_ins["section"],
+    "year": home_ins["year"],
+    "countrywide": {"owners": home_ins["countrywide"][0], "renters": home_ins["countrywide"][1]},
+    "owners": {st: v[0] for st, v in sorted(home_ins["values"].items())},
+    "rentersMonthly": {st: monthly(v[1], renters_factor) for st, v in sorted(home_ins["values"].items())},
+    "note": home_ins["note"] + f" rentersMonthly is the HO-4 average times {renters_factor:.4f} (CPI) over 12.",
+}
+
 # ---------- HUD Fair Market Rents, FY2027 ----------
 
 fmr_rows = rows("FY27_FMRs.xlsx")
@@ -411,6 +491,10 @@ sources.update(
         "bls-ce-quintile": {"name": "BLS Consumer Expenditure Surveys 2025, Table 1101: quintiles of income before taxes", "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-quintiles-before-taxes-2025.xlsx"},
         "bls-ce-detail": {"name": "BLS Consumer Expenditure Surveys 2025, Table 2500: all consumer units, detailed expenditures", "url": "https://www.bls.gov/cex/tables/calendar-year/mean/cu-all-detail-2025.xlsx"},
         "hud-fmr": {"name": "HUD FY2027 Fair Market Rents, county and town file", "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx"},
+        "bls-ce-area-size": {"name": "BLS Consumer Expenditure Surveys 2025, Table 2400: population size of area of residence", "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-population-area-size-2025.xlsx"},
+        "census-ua-zcta": {"name": "Census 2020 urban area to ZCTA relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/ua/tab20_ua20_zcta520_natl.txt"},
+        "census-ua-list": {"name": "Census 2020 urban areas list with population and land area", "url": "https://www2.census.gov/geo/docs/reference/ua/2020_Census_ua_list_all.xlsx"},
+        "eia-seds-prices": {"name": "EIA State Energy Data System, prices and expenditures, all states (pr_all.csv), data through 2024", "url": "https://www.eia.gov/state/seds/sep_prices/total/csv/pr_all.csv"},
         "hud-fmr-notice": {"name": "Fair Market Rents for FY2027, 91 FR 56156 (September 1, 2026)", "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-01/pdf/2026-17891.pdf"},
         "dol-ndcp": {"name": "DOL Women's Bureau, National Database of Childcare Prices, state-level estimates 2008-2022", "url": "https://www.dol.gov/sites/dolgov/files/WB/NDCP2022-state-level-estimates-and-rankings.xlsx"},
         "dol-ndcp-report": {"name": "National Database of Childcare Prices Technical Report (September 2024)", "url": "https://www.dol.gov/sites/dolgov/files/WB/National-Database-of-Childcare-Prices-Technical-Report.pdf"},
@@ -421,16 +505,21 @@ ref = food["referenceFamily"]
 food["stateFactor"] = {st: round(ref[st] / ref["mainland"], 4) for st in ("AK", "HI")}
 
 col_out = {
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "priceMonth": PRICE_MONTH,
     "sources": sources,
     "states": {st: NAMES[st] for st in sorted(STATES)},
     "rent": rent,
     "food": food,
+    "foodAway": manual["foodAway"],
     "spending": spending,
+    "transport": transport,
+    "gasoline": gasoline,
     "childcare": childcare,
     "rpp": manual["rpp"],
     "autoInsurance": manual["autoInsurance"],
+    "homeInsurance": home_insurance,
+    "healthInsurance": manual["healthInsurance"],
 }
 
 # ---------- ZIP codes ----------
@@ -618,6 +707,32 @@ for z, row in zips.items():
         row += [ptax["states"][row[0]]["rate"], ptax["states"][row[0]]["homeValue"], STATE, 0]
         counts["propertyFromState"] += 1
 
+# ---------- Urban share ----------
+
+# ZIPs with no ZCTA take the population-weighted share of the ZCTAs with the same first three digits in
+# their state, and the size class most of those people live in; with none, 0% urban.
+urban = urban_shares(pop)
+prefix_urban = defaultdict(list)
+for z, row in zips.items():
+    if z in sales:
+        pct, size = urban.get(z, (0, 0))
+        prefix_urban[(z[:3], row[0])].append((pop.get(z, 0), pct, size))
+for z, row in zips.items():
+    if z in sales:
+        row += list(urban.get(z, (0, 0)))
+        continue
+    group = [g for g in prefix_urban.get((z[:3], row[0]), []) if g[0] > 0]
+    if group:
+        people = sum(g[0] for g in group)
+        sizes = defaultdict(int)
+        for g in group:
+            sizes[g[2]] += g[0] * g[1]
+        row += [round(sum(g[0] * g[1] for g in group) / people), max(sizes, key=sizes.get) if any(sizes.values()) else 0]
+    else:
+        row += [0, 0]
+urban_pop = sum(pop.get(z, 0) * urban.get(z, (0, 0))[0] / 100 for z in sales)
+print(f"  urban: {urban_pop / sum(pop.get(z, 0) for z in sales):.1%} of ZCTA population in an urban area")
+
 manual_ptax = manual["propertyTax"]
 col_out["propertyTax"] = {
     "cites": sorted({"census-acs-5y-property", "census-acs-1y-property"} | set(manual_ptax["cites"])),
@@ -645,7 +760,7 @@ col_out["propertyTax"] = {
     "note": (
         "ratePct is the effective property tax rate owners report paying: aggregate real estate taxes over "
         "aggregate home value, ACS 2020-2024. Checked against official 2025 effective rates in New Jersey and "
-        "Wisconsin it came within about 5% at the median; the 2025 1-year rate runs lower because owners' value "
+        "Wisconsin it ran about 4% low at the median (0.96 in both); the 2025 1-year rate runs lower because owners' value "
         "estimates rose faster than bills. homeValue is the 2025 median value of owner-occupied homes. Rates "
         "for each ZIP are in the ZIP table; the method is in dataset/col/property.py. " + manual_ptax["note"]
     ),
@@ -702,7 +817,7 @@ col_out["salesTax"] = {
 }
 
 zips_out = {
-    "schemaVersion": 4,
+    "schemaVersion": 5,
     "fiscalYear": 2027,
     "sources": {
         "census-acs-5y-property": col_out["sources"]["census-acs-5y-property"],
@@ -710,11 +825,13 @@ zips_out = {
         "hud-fmr": sources["hud-fmr"],
         "census-zcta-county": {"name": "Census 2020 ZCTA to county relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"},
         "census-zcta-place": {"name": "Census 2020 ZCTA to place relationship file", "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt"},
+        "census-ua-zcta": sources["census-ua-zcta"],
+        "census-ua-list": sources["census-ua-list"],
     },
     "columns": [
         "state", "name", "metro", "rent0", "rent1", "rent2", "rent3", "rent4", "rentSource",
         "priceArea", "salesGeneral", "salesGrocery", "localTaxes", "population",
-        "propertyTaxRate", "homeValue", "propertySource", "homeValueCapped",
+        "propertyTaxRate", "homeValue", "propertySource", "homeValueCapped", "urbanPct", "urbanSize",
     ],
     "note": (
         "rentSource 0 is HUD's Small Area FMR for the ZIP, 1 is the county FMR where HUD lists no Small Area FMR. "
@@ -730,7 +847,10 @@ zips_out = {
         "homeValue the 2025 median value of owner-occupied homes in dollars. propertySource says how much of the "
         "rate is the ZIP's own: 0 mostly its own, 1 a blend with its county, 2 mostly its county, 3 the "
         "owner-weighted average of ZCTAs sharing its first three digits in its state (ZIPs with no ZCTA), 4 the "
-        "state's. homeValueCapped is 1 where Census reports the median only as $2,000,000 or more."
+        "state's. homeValueCapped is 1 where Census reports the median only as $2,000,000 or more. "
+        "urbanPct is the percent of the ZCTA's people in a 2020 Census urban area (each area's people spread "
+        "over its land), urbanSize the size class 0-5 of its main urban area (col.json transport.urban). ZIPs "
+        "with no ZCTA take the population-weighted figures of ZCTAs sharing their first three digits in their state."
     ),
     "zips": zips,
 }

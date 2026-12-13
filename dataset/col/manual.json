@@ -25,37 +25,159 @@
       "name": "NAIC 2024 Auto Insurance Database Average Premium Supplement, Table 4 (September 2026)",
       "url": "https://content.naic.org/sites/default/files/2024-adb-average-premium-supplement.pdf"
     },
-    "ptax-al": {"name": "Alabama Act 2024-344 (HB 73), assessed value increase limit", "url": "https://revenue.alabama.gov/wp-content/uploads/2025/03/HB73.pdf"},
-    "ptax-ar": {"name": "Arkansas DFA, Amendment 79 property tax relief", "url": "https://www.dfa.arkansas.gov/office/arkansas-assessment-coordination-division/real-property/property-tax-relief"},
-    "ptax-ca": {"name": "California BOE Publication 29, California Property Tax: An Overview", "url": "https://www.boe.ca.gov/proptaxes/pdf/pub29.pdf"},
-    "ptax-ca-rates": {"name": "California BOE property tax allocations by county, 2024-25 (levies over net taxable value)", "url": "https://boe.ca.gov/dataportal/api/odata/Property_Tax_Allocations?$filter=AssessmentYearFrom%20eq%202024"},
-    "ptax-dc": {"name": "D.C. Code 47-864, assessment cap credit", "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-864"},
-    "ptax-fl": {"name": "Florida Statutes 193.155, Save Our Homes", "url": "https://www.flsenate.gov/Laws/Statutes/2026/193.155"},
-    "ptax-fl-exemption": {"name": "Florida DOR PT-113, homestead exemption", "url": "https://floridarevenue.com/property/Documents/pt113.pdf"},
-    "ptax-ga": {"name": "Georgia HB 581 (2024), statewide floating homestead exemption", "url": "https://gov.georgia.gov/document/2024-signed-legislation/hb-581/download"},
-    "ptax-la-ok": {"name": "Lincoln Institute, assessment limits by state, 2022 (Louisiana and Oklahoma rows, not re-read from state sources)", "url": "https://www.lincolninst.edu/app/uploads/2024/12/assessment_limits_2022-3.xlsx"},
-    "ptax-md": {"name": "Maryland DLS, Homestead Property Tax Credit, 2026", "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026HomesteadPropertyTaxCredit.pdf"},
-    "ptax-mi": {"name": "MCL 211.27a, taxable value cap and uncapping on transfer", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-27a"},
-    "ptax-nm": {"name": "New Mexico HB 103 (2026), residential valuation limit", "url": "https://www.nmlegis.gov/Sessions/26%20Regular/bills/house/HB0103.HTML"},
-    "ptax-sc": {"name": "S.C. Code Title 12 Chapter 37, assessable transfers of interest", "url": "https://www.scstatehouse.gov/code/t12c037.php"},
-    "ptax-tx": {"name": "Texas Comptroller, valuing property (homestead appraisal cap)", "url": "https://comptroller.texas.gov/taxes/property-tax/valuing-property.php"},
-    "ptax-tx-exemption": {"name": "Texas Comptroller, property tax exemptions", "url": "https://comptroller.texas.gov/taxes/property-tax/exemptions/"},
-    "ptax-wy": {"name": "Wyoming 2024 HB 45, residential assessment limit", "url": "https://www.wyoleg.gov/2024/Enroll/HB0045.pdf"},
-    "ptax-nj-anchor": {"name": "New Jersey Treasury, how ANCHOR benefits are calculated", "url": "https://www.nj.gov/treasury/taxation/anchor/calculated.shtml"},
-    "ptax-nj-deduction": {"name": "New Jersey Treasury, property tax deduction or credit", "url": "https://www.nj.gov/treasury/taxation/njit35.shtml"},
-    "ptax-ny-star": {"name": "New York Tax Department, STAR eligibility", "url": "https://www.tax.ny.gov/pit/property/star/eligibility.htm"},
-    "ptax-mn": {"name": "Minnesota Revenue, inflation-adjusted amounts for 2026", "url": "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf"},
-    "ptax-mi-credit": {"name": "Michigan Treasury, Homestead Property Tax Credit, tax year 2025", "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc/tax-year-credit-information/2025"},
-    "ptax-me": {"name": "Maine Property Tax Fairness Credit (via ITEP circuit breaker survey; checked against Maine Revenue amounts for 2026)", "url": "https://itep.org/wp-content/uploads/Circuit-Breaker-Credits-The-Best-Tools-for-Property-Tax-Affordability.pdf"},
-    "ptax-vt": {"name": "32 V.S.A. 6066, property tax credit", "url": "https://legislature.vermont.gov/statutes/section/32/154/06066"},
-    "ptax-il": {"name": "Illinois Publication 108, property tax credit", "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-108.pdf"},
-    "ptax-wi": {"name": "Wis. Stat. 71.07(9), school property tax credit", "url": "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/9"},
-    "ptax-mt": {"name": "Montana Revenue, homestead rate FAQs", "url": "https://revenuefiles.mt.gov/property/property-tax-changes/homestead-faqs"},
-    "ptax-in": {"name": "Indiana DLGF memo on 2026 deductions and credits", "url": "https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Ex.pdf"}
+    "ptax-al": {
+      "name": "Alabama Act 2024-344 (HB 73), assessed value increase limit",
+      "url": "https://revenue.alabama.gov/wp-content/uploads/2025/03/HB73.pdf"
+    },
+    "ptax-ar": {
+      "name": "Arkansas DFA, Amendment 79 property tax relief",
+      "url": "https://www.dfa.arkansas.gov/office/arkansas-assessment-coordination-division/real-property/property-tax-relief"
+    },
+    "ptax-ca": {
+      "name": "California BOE Publication 29, California Property Tax: An Overview",
+      "url": "https://www.boe.ca.gov/proptaxes/pdf/pub29.pdf"
+    },
+    "ptax-ca-rates": {
+      "name": "California BOE property tax allocations by county, 2024-25 (levies over net taxable value)",
+      "url": "https://boe.ca.gov/dataportal/api/odata/Property_Tax_Allocations?$filter=AssessmentYearFrom%20eq%202024"
+    },
+    "ptax-dc": {
+      "name": "D.C. Code 47-864, assessment cap credit",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/47-864"
+    },
+    "ptax-fl": {
+      "name": "Florida Statutes 193.155, Save Our Homes",
+      "url": "https://www.flsenate.gov/Laws/Statutes/2026/193.155"
+    },
+    "ptax-fl-exemption": {
+      "name": "Florida DOR PT-113, homestead exemption",
+      "url": "https://floridarevenue.com/property/Documents/pt113.pdf"
+    },
+    "ptax-ga": {
+      "name": "Georgia HB 581 (2024), statewide floating homestead exemption",
+      "url": "https://gov.georgia.gov/document/2024-signed-legislation/hb-581/download"
+    },
+    "ptax-la-ok": {
+      "name": "Lincoln Institute, assessment limits by state, 2022 (Louisiana and Oklahoma rows, not re-read from state sources)",
+      "url": "https://www.lincolninst.edu/app/uploads/2024/12/assessment_limits_2022-3.xlsx"
+    },
+    "ptax-md": {
+      "name": "Maryland DLS, Homestead Property Tax Credit, 2026",
+      "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/2026HomesteadPropertyTaxCredit.pdf"
+    },
+    "ptax-mi": {
+      "name": "MCL 211.27a, taxable value cap and uncapping on transfer",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-27a"
+    },
+    "ptax-nm": {
+      "name": "New Mexico HB 103 (2026), residential valuation limit",
+      "url": "https://www.nmlegis.gov/Sessions/26%20Regular/bills/house/HB0103.HTML"
+    },
+    "ptax-sc": {
+      "name": "S.C. Code Title 12 Chapter 37, assessable transfers of interest",
+      "url": "https://www.scstatehouse.gov/code/t12c037.php"
+    },
+    "ptax-tx": {
+      "name": "Texas Comptroller, valuing property (homestead appraisal cap)",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/valuing-property.php"
+    },
+    "ptax-tx-exemption": {
+      "name": "Texas Comptroller, property tax exemptions",
+      "url": "https://comptroller.texas.gov/taxes/property-tax/exemptions/"
+    },
+    "ptax-wy": {
+      "name": "Wyoming 2024 HB 45, residential assessment limit",
+      "url": "https://www.wyoleg.gov/2024/Enroll/HB0045.pdf"
+    },
+    "ptax-nj-anchor": {
+      "name": "New Jersey Treasury, how ANCHOR benefits are calculated",
+      "url": "https://www.nj.gov/treasury/taxation/anchor/calculated.shtml"
+    },
+    "ptax-nj-deduction": {
+      "name": "New Jersey Treasury, property tax deduction or credit",
+      "url": "https://www.nj.gov/treasury/taxation/njit35.shtml"
+    },
+    "ptax-ny-star": {
+      "name": "New York Tax Department, STAR eligibility",
+      "url": "https://www.tax.ny.gov/pit/property/star/eligibility.htm"
+    },
+    "ptax-mn": {
+      "name": "Minnesota Revenue, inflation-adjusted amounts for 2026",
+      "url": "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf"
+    },
+    "ptax-mi-credit": {
+      "name": "Michigan Treasury, Homestead Property Tax Credit, tax year 2025",
+      "url": "https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/hptc/tax-year-credit-information/2025"
+    },
+    "ptax-me": {
+      "name": "Maine Property Tax Fairness Credit (via ITEP circuit breaker survey; checked against Maine Revenue amounts for 2026)",
+      "url": "https://itep.org/wp-content/uploads/Circuit-Breaker-Credits-The-Best-Tools-for-Property-Tax-Affordability.pdf"
+    },
+    "ptax-vt": {
+      "name": "32 V.S.A. 6066, property tax credit",
+      "url": "https://legislature.vermont.gov/statutes/section/32/154/06066"
+    },
+    "ptax-il": {
+      "name": "Illinois Publication 108, property tax credit",
+      "url": "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-108.pdf"
+    },
+    "ptax-wi": {
+      "name": "Wis. Stat. 71.07(9), school property tax credit",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/9"
+    },
+    "ptax-mt": {
+      "name": "Montana Revenue, homestead rate FAQs",
+      "url": "https://revenuefiles.mt.gov/property/property-tax-changes/homestead-faqs"
+    },
+    "ptax-in": {
+      "name": "Indiana DLGF memo on 2026 deductions and credits",
+      "url": "https://www.in.gov/dlgf/files/2026-memos/260527-Cockerill-Memo-Legislation-Affecting-Deductions-Credits-and-Ex.pdf"
+    },
+    "ers-fafh": {
+      "name": "USDA ERS, America's Eating Habits: Food Away From Home, EIB-196 (September 2018), Summary and chapter 1",
+      "url": "https://ers.usda.gov/sites/default/files/_laserfiche/publications/90228/eib-196_ch1.pdf"
+    },
+    "naic-home": {
+      "name": "NAIC Dwelling Fire, Homeowners Owner-Occupied, and Homeowners Tenant and Condominium/Cooperative Unit Owner's Insurance Report: Data for 2023, Tables 4 and 5 (2026)",
+      "url": "https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf"
+    },
+    "bls-cpi-sehd": {
+      "name": "BLS CPI-U, tenants' and household insurance (CUUR0000SEHD), U.S. city average, not seasonally adjusted",
+      "url": "https://data.bls.gov/timeseries/CUUR0000SEHD"
+    },
+    "kff-benchmark": {
+      "name": "KFF, Marketplace Average Monthly Benchmark Premiums, 2026 (from HealthCare.gov and state marketplace data)",
+      "url": "https://www.kff.org/affordable-care-act/state-indicator/marketplace-average-benchmark-premiums/"
+    },
+    "cms-age-curve": {
+      "name": "CMS CCIIO, State Specific Age Curve Variations (default federal age curve, plan years 2018 on)",
+      "url": "https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/downloads/statespecagecrv053117.pdf"
+    },
+    "irs-rp-2025-25": {
+      "name": "IRS Rev. Proc. 2025-25, section 3.01: Applicable Percentage Table for 2026",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf"
+    },
+    "hhs-poverty-2025": {
+      "name": "HHS, Annual Update of the HHS Poverty Guidelines, 90 FR 5917 (January 17, 2025)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm"
+    },
+    "kff-medicaid": {
+      "name": "KFF, Status of State Medicaid Expansion Decisions (November 2026)",
+      "url": "https://www.kff.org/affordable-care-act/state-indicator/state-activity-around-expanding-medicaid-under-the-affordable-care-act/"
+    },
+    "usc-1396a": {
+      "name": "42 U.S.C. 1396a(a)(10)(A)(i)(VIII) and (e)(14)(I): Medicaid expansion at 133% of poverty plus a 5% income disregard",
+      "url": "https://www.law.cornell.edu/uscode/text/42/1396a"
+    },
+    "kff-ehbs-2025": {
+      "name": "KFF 2025 Employer Health Benefits Survey, Summary of Findings (October 2025)",
+      "url": "https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2025-Annual-Survey-Summary-of-Findings.pdf"
+    }
   },
   "inflation": {
     "cites": [
-      "bls-cpi"
+      "bls-cpi",
+      "bls-cpi-sehd"
     ],
     "confidence": "primary",
     "section": "Monthly index values from the BLS public API v1",
@@ -70,7 +192,11 @@
       "2022": 330.305,
       "2026-10": 407.844
     },
-    "note": "Annual figures are the mean of the monthly values. BLS published no October 2025 value because of the lapse in appropriations, so 2025 is the mean of 11 months."
+    "note": "Annual figures are the mean of the monthly values. BLS published no October 2025 value because of the lapse in appropriations, so 2025 is the mean of 11 months. tenantsInsurance is CUUR0000SEHD: the 2023 annual average and October 2026, read from the BLS public API.",
+    "tenantsInsurance": {
+      "2023": 153.264,
+      "2026-10": 175.294
+    }
   },
   "food": {
     "cites": [
@@ -87,7 +213,7 @@
         "child2_3": 172.6,
         "child4_5": 188.5,
         "child6_8": 209.3,
-        "child9_11": 242.0,
+        "child9_11": 242,
         "f12_13": 223.9,
         "f14_18": 260.5,
         "f19_50": 254.2,
@@ -107,11 +233,11 @@
         "child9_11": 271.4,
         "f12_13": 269.9,
         "f14_18": 271.4,
-        "f19_50": 277.0,
+        "f19_50": 277,
         "f51_70": 269.4,
-        "f71": 269.0,
+        "f71": 269,
         "m12_13": 317.2,
-        "m14_18": 323.0,
+        "m14_18": 323,
         "m19_50": 318.5,
         "m51_70": 299.9,
         "m71": 296.4
@@ -124,13 +250,13 @@
         "child9_11": 351.2,
         "f12_13": 322.9,
         "f14_18": 322.7,
-        "f19_50": 337.0,
+        "f19_50": 337,
         "f51_70": 331.9,
         "f71": 331.2,
         "m12_13": 393.5,
         "m14_18": 403.7,
         "m19_50": 398.9,
-        "m51_70": 376.0,
+        "m51_70": 376,
         "m71": 365.3
       },
       "liberal": {
@@ -144,8 +270,8 @@
         "f19_50": 430.2,
         "f51_70": 400.4,
         "f71": 395.9,
-        "m12_13": 462.0,
-        "m14_18": 475.0,
+        "m12_13": 462,
+        "m14_18": 475,
         "m19_50": 486.8,
         "m51_70": 450.4,
         "m71": 448.7
@@ -166,7 +292,7 @@
       },
       {
         "upTo": 4,
-        "factor": 1.0
+        "factor": 1
       },
       {
         "upTo": 6,
@@ -184,6 +310,16 @@
     },
     "note": "The thrifty plan's age bands are 14-19 and 20-50, filed here under 14_18 and 19_50. Alaska (Anchorage) and Hawaii (Honolulu) publish only the thrifty reference family, so other plans there are scaled by the ratio of that family's cost to the mainland's."
   },
+  "foodAway": {
+    "cites": [
+      "ers-fafh"
+    ],
+    "confidence": "primary",
+    "section": "Summary and chapter 1: FAFH's share of total average daily energy intake, 34 percent in 2011-12",
+    "calorieShare": 0.34,
+    "years": "2011-2012",
+    "note": "USDA food plans price every meal made at home. ERS finds food away from home supplied 34 percent of Americans' calories in 2011-12 (and 2013-14), so groceries take 34 percent off the plan when the budget also has eating out. If eating out is set lower, groceries add back the same share of it."
+  },
   "rpp": {
     "cites": [
       "bea-rpp"
@@ -192,7 +328,7 @@
     "section": "Statistics: All items, Goods, Services: Rents, Services: Utilities, Services: Other. Index, United States all items = 100",
     "year": 2024,
     "unitedStates": {
-      "allItems": 100.0,
+      "allItems": 100,
       "goods": 99.567,
       "rents": 100.629,
       "utilities": 98.441,
@@ -621,6 +757,470 @@
       "WY": 1011.81
     },
     "note": "Average expenditure per insured vehicle, which NAIC describes as what consumers in the state spent on average. Used only as a ratio to the countrywide figure."
+  },
+  "homeInsurance": {
+    "cites": [
+      "naic-home"
+    ],
+    "confidence": "primary",
+    "section": "Table 4 (HO-3, all amounts of insurance) and Table 5 (HO-4), 2023 average premium by state",
+    "year": 2023,
+    "countrywide": [
+      1737,
+      173
+    ],
+    "values": {
+      "AK": [
+        1216,
+        193
+      ],
+      "AL": [
+        1906,
+        219
+      ],
+      "AR": [
+        1870,
+        208
+      ],
+      "AZ": [
+        1194,
+        166
+      ],
+      "CA": [
+        1655,
+        171
+      ],
+      "CO": [
+        2492,
+        166
+      ],
+      "CT": [
+        2036,
+        177
+      ],
+      "DC": [
+        1545,
+        155
+      ],
+      "DE": [
+        1196,
+        146
+      ],
+      "FL": [
+        2779,
+        186
+      ],
+      "GA": [
+        1828,
+        206
+      ],
+      "HI": [
+        1549,
+        178
+      ],
+      "IA": [
+        1342,
+        142
+      ],
+      "ID": [
+        1135,
+        152
+      ],
+      "IL": [
+        1480,
+        155
+      ],
+      "IN": [
+        1259,
+        167
+      ],
+      "KS": [
+        1733,
+        163
+      ],
+      "KY": [
+        1525,
+        160
+      ],
+      "LA": [
+        3027,
+        250
+      ],
+      "MA": [
+        2134,
+        180
+      ],
+      "MD": [
+        1578,
+        162
+      ],
+      "ME": [
+        1150,
+        146
+      ],
+      "MI": [
+        1110,
+        178
+      ],
+      "MN": [
+        1988,
+        137
+      ],
+      "MO": [
+        1589,
+        173
+      ],
+      "MS": [
+        2029,
+        263
+      ],
+      "MT": [
+        1768,
+        163
+      ],
+      "NC": [
+        1852,
+        174
+      ],
+      "ND": [
+        1414,
+        127
+      ],
+      "NE": [
+        2142,
+        146
+      ],
+      "NH": [
+        1300,
+        153
+      ],
+      "NJ": [
+        1551,
+        151
+      ],
+      "NM": [
+        1490,
+        177
+      ],
+      "NV": [
+        1013,
+        174
+      ],
+      "NY": [
+        1801,
+        176
+      ],
+      "OH": [
+        1116,
+        163
+      ],
+      "OK": [
+        2486,
+        220
+      ],
+      "OR": [
+        1003,
+        160
+      ],
+      "PA": [
+        1217,
+        153
+      ],
+      "RI": [
+        2396,
+        184
+      ],
+      "SC": [
+        1753,
+        187
+      ],
+      "SD": [
+        1614,
+        125
+      ],
+      "TN": [
+        1649,
+        189
+      ],
+      "TX": [
+        2864,
+        201
+      ],
+      "UT": [
+        1107,
+        148
+      ],
+      "VA": [
+        1537,
+        158
+      ],
+      "VT": [
+        1215,
+        155
+      ],
+      "WA": [
+        1232,
+        165
+      ],
+      "WI": [
+        923,
+        133
+      ],
+      "WV": [
+        1179,
+        172
+      ],
+      "WY": [
+        1853,
+        141
+      ]
+    },
+    "note": "Annual average premium per house-year: [HO-3 owner-occupied, HO-4 renters]. HO-3 is 79.5% of owner-occupied policies. The owner figure is used only as a ratio to the countrywide one, to scale the insurance part of homeowners' upkeep. The renter figure is brought to October 2026 with the CPI for tenants' and household insurance. Earthquake and flood coverage are not in these premiums."
+  },
+  "healthInsurance": {
+    "benchmark": {
+      "cites": [
+        "kff-benchmark"
+      ],
+      "confidence": "secondary",
+      "section": "Average benchmark premium, 2026",
+      "year": 2026,
+      "unitedStates": 625,
+      "values": {
+        "AL": 645,
+        "AK": 1032,
+        "AZ": 532,
+        "AR": 774,
+        "CA": 570,
+        "CO": 557,
+        "CT": 870,
+        "DE": 691,
+        "DC": 610,
+        "FL": 683,
+        "GA": 615,
+        "HI": 541,
+        "ID": 490,
+        "IL": 646,
+        "IN": 474,
+        "IA": 501,
+        "KS": 670,
+        "KY": 590,
+        "LA": 646,
+        "ME": 709,
+        "MD": 414,
+        "MA": 494,
+        "MI": 523,
+        "MN": 448,
+        "MS": 662,
+        "MO": 605,
+        "MT": 692,
+        "NE": 710,
+        "NV": 497,
+        "NH": 401,
+        "NJ": 545,
+        "NM": 623,
+        "NY": 817,
+        "NC": 638,
+        "ND": 570,
+        "OH": 513,
+        "OK": 604,
+        "OR": 543,
+        "PA": 572,
+        "RI": 506,
+        "SC": 564,
+        "SD": 655,
+        "TN": 711,
+        "TX": 661,
+        "UT": 640,
+        "VT": 1299,
+        "VA": 455,
+        "WA": 612,
+        "WV": 1073,
+        "WI": 611,
+        "WY": 1090
+      },
+      "note": "Monthly premium of the second-lowest-cost silver plan for a 40-year-old, averaged over each state's counties by plan selections, before any premium tax credit. KFF compiles it from HealthCare.gov and the state marketplaces, so it is secondary."
+    },
+    "ageCurve": {
+      "cites": [
+        "cms-age-curve"
+      ],
+      "confidence": "primary",
+      "section": "Default premium ratio column, ages 0-14 through 64 and older",
+      "default": [
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.765,
+        0.833,
+        0.859,
+        0.885,
+        0.913,
+        0.941,
+        0.97,
+        1,
+        1,
+        1,
+        1,
+        1.004,
+        1.024,
+        1.048,
+        1.087,
+        1.119,
+        1.135,
+        1.159,
+        1.183,
+        1.198,
+        1.214,
+        1.222,
+        1.23,
+        1.238,
+        1.246,
+        1.262,
+        1.278,
+        1.302,
+        1.325,
+        1.357,
+        1.397,
+        1.444,
+        1.5,
+        1.563,
+        1.635,
+        1.706,
+        1.786,
+        1.865,
+        1.952,
+        2.04,
+        2.135,
+        2.23,
+        2.333,
+        2.437,
+        2.548,
+        2.603,
+        2.714,
+        2.81,
+        2.873,
+        2.952,
+        3
+      ],
+      "communityRated": [
+        "NY",
+        "VT"
+      ],
+      "note": "Premium ratio by age, index 0 to 64 (64 and older). A person's premium is the 40-year-old benchmark times their ratio over 1.278. Only the three oldest children under 21 are charged. New York and Vermont do not rate by age, so adults there pay the benchmark. AL, DC, MA, MN, MS, OR and UT use their own curves, which this default only approximates."
+    },
+    "credit": {
+      "cites": [
+        "irs-rp-2025-25"
+      ],
+      "confidence": "primary",
+      "section": "Section 3.01",
+      "year": 2026,
+      "bands": [
+        [
+          0,
+          133,
+          2.1,
+          2.1
+        ],
+        [
+          133,
+          150,
+          3.14,
+          4.19
+        ],
+        [
+          150,
+          200,
+          4.19,
+          6.6
+        ],
+        [
+          200,
+          250,
+          6.6,
+          8.44
+        ],
+        [
+          250,
+          300,
+          8.44,
+          9.96
+        ],
+        [
+          300,
+          400,
+          9.96,
+          9.96
+        ]
+      ],
+      "note": "[from, to, initial %, final %] of household income as a percent of the poverty line. The percentage rises in a straight line across each band. No credit above 400%, and none under 100% except for some lawfully present immigrants."
+    },
+    "povertyLine": {
+      "cites": [
+        "hhs-poverty-2025"
+      ],
+      "confidence": "primary",
+      "section": "2025 poverty guidelines",
+      "year": 2025,
+      "contiguous": [
+        15650,
+        5500
+      ],
+      "AK": [
+        19550,
+        6880
+      ],
+      "HI": [
+        17990,
+        6330
+      ],
+      "note": "[one person, each additional person]. Credits for 2026 coverage use the 2025 guidelines, the ones published before open enrollment began."
+    },
+    "medicaid": {
+      "cites": [
+        "kff-medicaid",
+        "usc-1396a"
+      ],
+      "confidence": "primary",
+      "section": "Expansion status, November 2026",
+      "limitPct": 138,
+      "notExpanded": [
+        "AL",
+        "FL",
+        "GA",
+        "KS",
+        "MS",
+        "SC",
+        "TN",
+        "TX",
+        "WI",
+        "WY"
+      ],
+      "note": "In the 41 jurisdictions that expanded Medicaid, adults under 65 qualify up to 138% of the poverty line (133% plus a 5% disregard). The 10 listed have not expanded; Wisconsin covers adults to 100% through a waiver, which is not modeled."
+    },
+    "employer": {
+      "cites": [
+        "kff-ehbs-2025"
+      ],
+      "confidence": "primary",
+      "section": "Summary of Findings, worker contributions",
+      "year": 2025,
+      "single": 1440,
+      "family": 6850,
+      "note": "Average annual worker contribution to employer coverage. Used as a suggested premium when the user has not entered one."
+    }
   },
   "propertyTax": {
     "cites": [

@@ -517,7 +517,7 @@
     "hasLocalIncomeTaxes": false,
     "hasStatePayrollTax": true,
     "notes": [
-      "Employees pay 1.3% of all wages for State Disability Insurance, with no cap. Not included.",
+      "Employees pay 1.3% of all wages for State Disability Insurance, with no cap. This is included.",
       "California does not recognize HSAs, so contributions are taxed by the state.",
       "California's earned income credit (up to $3,756, for earned income under $32,900) and its young child tax credit (up to $1,189 a return for a child under 6) are included with the 2025 figures, because the 2026 ones are not published yet."
     ],

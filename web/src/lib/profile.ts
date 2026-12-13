@@ -36,6 +36,22 @@ export const ProfileSchema = z.strictObject({
     }),
   ]),
   bonus: money,
+  /** Missing from profiles saved before tips were an input. */
+  tips: money.optional(),
+  /** Missing for one earner, and from profiles saved before the spouse was an input. */
+  spouse: z
+    .strictObject({
+      age: z.number().int().min(14).max(110),
+      wages: money.optional(),
+      traditional401k: amount.optional(),
+      roth401k: amount.optional(),
+      traditionalIra: amount.optional(),
+      rothIra: amount.optional(),
+      coveredByWorkplacePlan: z.boolean().optional(),
+    })
+    .optional(),
+  /** Set on the way into the engine from the work ZIP; not normally saved. */
+  workLocalTaxes: z.array(z.string().max(60)).max(40).optional(),
   contributions: z.strictObject({
     traditional401k: amount,
     roth401k: amount,
@@ -88,6 +104,10 @@ export const BudgetSchema = z
       .max(40),
     /** Missing from budgets saved before owning was its own setting. */
     home: HomeSchema.optional(),
+    /** Missing means "auto". */
+    coverage: z.enum(["auto", "employer", "marketplace", "none"]).optional(),
+    /** Missing means paid care is needed. */
+    childcareNeeded: z.boolean().optional(),
   })
   .transform(({ home, custom, ...rest }): BudgetSettings => {
     // An old mortgage row becomes the home's payment. Its preset was named
@@ -112,6 +132,8 @@ export const SavedStateSchema = z.strictObject({
   pinnedStates: z.array(z.string().regex(/^[A-Z]{2}$/)).max(3),
   /** Missing from inputs saved before the cost-of-living section existed. */
   budget: BudgetSchema.optional(),
+  /** Where you work, when it isn't your home ZIP. Its local taxes are looked up on load. */
+  workZip: z.string().regex(/^\d{5}$/).nullable().optional(),
 });
 export type SavedState = z.infer<typeof SavedStateSchema>;
 
@@ -142,7 +164,9 @@ export const defaultState: SavedState = {
       hsa: none,
       hsaCoverage: "none",
       hsaViaPayroll: true,
-      healthPremiums: { kind: "dollars", value: 2_400 },
+      // The average worker's share of single coverage (KFF 2025). The page swaps in the
+      // household's tier from the cost-of-living data, see suggestedPremium.
+      healthPremiums: { kind: "dollars", value: 1_440 },
       fsa: none,
       commuter: none,
     },

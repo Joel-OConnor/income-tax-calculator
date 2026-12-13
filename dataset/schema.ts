@@ -5,7 +5,7 @@ import { z } from "zod";
  * (a new required field, a renamed one). The app refuses stored data from
  * another version and asks for a sync instead.
  */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export const FILING_STATUSES = ["single", "mfj", "hoh"] as const;
 export const FilingStatus = z.enum(FILING_STATUSES);
@@ -205,6 +205,28 @@ export const Federal = z.strictObject({
       firstTaxYear: year,
       lastTaxYear: year,
     }),
+    /** Deduction for qualified tips. `max` is per return, whatever the filing status. */
+    tips: group({
+      max: money,
+      phaseOutStart: perStatus(money),
+      /** Dollars lost per full $1,000 of income over `phaseOutStart`. */
+      reductionPer1000: money,
+      firstTaxYear: year,
+      lastTaxYear: year,
+    }),
+    /**
+     * Extra deduction for each filer or spouse at least `minAge` at the end of the year.
+     * Each person's `perPerson` shrinks by `phaseOutRate` of income over `phaseOutStart`.
+     * Taken on top of the standard or itemized deduction.
+     */
+    senior: group({
+      perPerson: money,
+      minAge: z.number().int(),
+      phaseOutStart: perStatus(money),
+      phaseOutRate: rate,
+      firstTaxYear: year,
+      lastTaxYear: year,
+    }),
   }),
 
   /**
@@ -232,6 +254,11 @@ export const Federal = z.strictObject({
       employeeDeferral: money,
       catchUp50: money,
       catchUp60to63: money,
+      /**
+       * Catch-up contributions must be Roth when the prior year's Social Security
+       * wages from the employer were over this amount.
+       */
+      rothCatchUpWageThreshold: money,
     }),
     ira: group({
       limit: money,
@@ -272,6 +299,14 @@ const StateRules = group({
   notes: z.array(z.string()),
   /** For whoever maintains the data: where a note came from, what to recheck and when. */
   maintainerNotes: z.array(z.string()).default([]),
+  /**
+   * Whether the state allows the federal deduction for qualified overtime pay (and, below,
+   * for qualified tips). Left out, a state that starts from federal taxable income inherits
+   * it and any other state does not. `false` on such a state adds it back (Colorado's
+   * overtime from 2026); `true` on any other state deducts the same amount (Michigan, Idaho).
+   */
+  allowsFederalOvertimeDeduction: z.boolean().optional(),
+  allowsFederalTipsDeduction: z.boolean().optional(),
 });
 
 /**
@@ -289,6 +324,17 @@ const TaxAdjustment = z
     basis: scheduleShape.basis,
     interpolation: scheduleShape.interpolation,
     points: scheduleShape.points,
+    /**
+     * Each dependent (children and others) raises every point's income by this many
+     * dollars, for limits written as "$X plus $Y per dependent" (Pennsylvania's tax forgiveness).
+     */
+    dependentIncomeOffset: money.optional(),
+    /**
+     * Points by family size instead of filing status: entry 0 is a family of one, and the
+     * last entry covers that size and larger. Family size is the filer, a spouse on a joint
+     * return, and every dependent (Kentucky's family size credit). `points` is then unused.
+     */
+    pointsByFamilySize: z.array(SchedulePoints).min(1).optional(),
   })
   .refine((a) => a.effect !== "creditFraction" || fractionsInRange({ ...a, unit: "fraction" }), {
     error: "creditFraction values must be between 0 and 1",
@@ -567,6 +613,21 @@ export const LocalTax = z
     /** Key of the bundle's `localTaxes.sources`. */
     source: z.string(),
     note: z.string().optional(),
+    /**
+     * Who owes it. residence (the default): people who live there. work: people who work
+     * there, wherever they live. both: residents on all pay, and non-residents who work there.
+     */
+    situs: z.enum(["residence", "work", "both"]).optional(),
+    /** Rate for a non-resident who works there, in place of `rate`. Zero means non-residents owe nothing. */
+    nonresidentRate: rate.optional(),
+    /**
+     * Taxes sharing a group credit each other: a resident's home tax is reduced by what is
+     * paid to the work place's tax in the same group, never below zero. With `creditLimit`
+     * `homeNonresidentRate`, the credit is at most the home tax's non-resident rate on the
+     * same base (Michigan cities).
+     */
+    creditGroup: z.string().optional(),
+    creditLimit: z.enum(["homeTax", "homeNonresidentRate"]).optional(),
   })
   .refine((t) => [t.rate, t.brackets, t.flat].filter((x) => x !== undefined).length === 1, {
     error: "a local tax needs exactly one of rate, brackets or flat",

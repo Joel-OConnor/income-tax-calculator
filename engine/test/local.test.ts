@@ -93,7 +93,7 @@ describe("calculate with local taxes", () => {
     const plain = calculate(p, withLocal);
     const local = calculate(p, withLocal, ["OH-test"]);
     expect(plain.local.total).toBe(0);
-    expect(local.local.items).toEqual([{ key: "OH-test", name: "Test", level: "city", tax: 2_250 }]);
+    expect(local.local.items).toEqual([{ key: "OH-test", name: "Test", level: "city", tax: 2_250, place: "home", credit: 0 }]);
     expect(local.totals.tax).toBeCloseTo(plain.totals.tax + 2_250, 2);
     expect(local.totals.takeHome).toBeCloseTo(plain.totals.takeHome - 2_250, 2);
   });
@@ -126,6 +126,99 @@ describe("calculate with local taxes", () => {
     expect(b.local.total).toBeCloseTo(0.17 * b.state.taxBeforeRefundable, 1);
     // $602.30 of bracket tax less $160 of nonrefundable credits, times 17%.
     expect(b.local.total).toBeCloseTo(75.19, 1);
+  });
+});
+
+describe("work location", () => {
+  const group = (rate: number, nonresidentRate: number, creditGroup: string, patch: Partial<LocalTax> = {}) =>
+    tax({ rate, nonresidentRate, situs: "both", creditGroup, ...patch });
+  const bundle: Bundle = {
+    ...data,
+    localTaxes: {
+      effective: "2026-10-01",
+      sources: { s: { name: "Test", url: "https://example.com" } },
+      notes: {},
+      values: {
+        "OH-home": group(0.025, 0.025, "OH-muni"),
+        "OH-work": group(0.02, 0.02, "OH-muni"),
+        "OH-low": group(0.015, 0.015, "OH-muni"),
+        "OH-school": tax({ level: "school", rate: 0.01 }),
+        "OH-work-school": tax({ level: "school", rate: 0.0175 }),
+        "OH-fee": tax({ situs: "work", flat: { single: 69, mfj: 69, hoh: 69 } }),
+        "OH-fee2": tax({ situs: "work", rate: 0.0225, nonresidentRate: 0.0145 }),
+        "MI-detroit": group(0.024, 0.012, "MI-city", { state: "MI", creditLimit: "homeNonresidentRate" }),
+        "MI-gr": group(0.015, 0.0075, "MI-city", { state: "MI", creditLimit: "homeNonresidentRate" }),
+        "PA-twp": group(0.01, 0, "PA-eit", { state: "PA" }),
+        "PA-city": group(0.03, 0.01, "PA-eit", { state: "PA" }),
+        "PA-boro": group(0.012, 0.015, "PA-eit", { state: "PA" }),
+        "PA-phila": group(0.037375, 0.034275, "PA-eit", { state: "PA" }),
+      },
+    },
+  };
+  const run = (state: string, home: string[], work?: string[], annual = 100_000) =>
+    calculate(profile(annual, { state, ...(work ? { workLocalTaxes: work } : {}) }), bundle, home).local;
+
+  it("treats work as home when no work location is given", () => {
+    expect(run("OH", ["OH-home", "OH-fee"]).total).toBeCloseTo(2_500 + 69, 2);
+    expect(run("OH", ["OH-home", "OH-fee"], ["OH-home", "OH-fee"]).total).toBeCloseTo(2_500 + 69, 2);
+  });
+
+  it("charges an Ohio work city and credits it against the home city, up to the home rate", () => {
+    const lower = run("OH", ["OH-home", "OH-school"], ["OH-work", "OH-work-school"]);
+    // 2% to the work city, 0.5% left for the home city, and the home school district only.
+    expect(lower.items.map((i) => [i.key, i.place, Math.round(i.tax), Math.round(i.credit)])).toEqual([
+      ["OH-home", "home", 500, 2_000],
+      ["OH-school", "home", 1_000, 0],
+      ["OH-work", "work", 2_000, 0],
+    ]);
+    // Working in a 2.5% city from a 1.5% one: the home city's credit wipes out its tax.
+    expect(run("OH", ["OH-low"], ["OH-home"]).total).toBeCloseTo(2_500, 2);
+  });
+
+  it("charges taxes owed where you work only at the work place, at the non-resident rate", () => {
+    expect(run("OH", ["OH-fee2"], ["OH-home"]).items.map((i) => i.key)).toEqual(["OH-home"]);
+    expect(run("OH", ["OH-home"], ["OH-home", "OH-fee2"]).total).toBeCloseTo(2_500 + 1_450, 2);
+    expect(run("OH", ["OH-fee2"]).total).toBeCloseTo(2_250, 2);
+  });
+
+  it("pays the higher of the Pennsylvania resident rate and the work place's non-resident rate", () => {
+    expect(run("PA", ["PA-twp"], ["PA-phila"]).total).toBeCloseTo(3_427.5, 2);
+    expect(run("PA", ["PA-city"], ["PA-twp"]).total).toBeCloseTo(3_000, 2);
+    expect(run("PA", ["PA-twp"], ["PA-boro"]).total).toBeCloseTo(1_500, 2);
+    expect(run("PA", ["PA-phila"], ["PA-city"]).total).toBeCloseTo(3_737.5, 2);
+  });
+
+  it("limits a Michigan home city's credit to its own non-resident rate", () => {
+    const base = 100_000;
+    expect(run("MI", ["MI-detroit"], ["MI-gr"]).total).toBeCloseTo(0.024 * base, 2);
+    // Grand Rapids resident working in Detroit: 1.2% to Detroit, 1.5% less a 0.75% credit at home.
+    expect(run("MI", ["MI-gr"], ["MI-detroit"]).total).toBeCloseTo((0.012 + 0.0075) * base, 2);
+  });
+
+  it("ignores work keys from another state", () => {
+    expect(run("OH", ["OH-home"], ["PA-phila"]).total).toBeCloseTo(2_500, 2);
+  });
+
+  it("uses the real data: Louisville, Philadelphia and Detroit", () => {
+    const at = (state: string, home: string[], work: string[], annual = 60_000) =>
+      calculate(profile(annual, { state, workLocalTaxes: work }), data, home).local;
+    // Lexington resident working in Louisville pays only the non-resident 1.45%.
+    expect(at("KY", ["KY-fayette"], ["KY-jefferson"]).total).toBeCloseTo(0.0145 * 60_000, 2);
+    // Louisville resident working in Lexington owes Louisville nothing.
+    expect(at("KY", ["KY-jefferson"], ["KY-fayette"]).items.map((i) => i.key)).toEqual(["KY-fayette"]);
+    // A 1% township resident working in Philadelphia pays the 3.4275% non-resident wage tax.
+    const pa = data.localTaxes!.values;
+    const township = Object.keys(pa).find((k) => pa[k].creditGroup === "PA-eit" && pa[k].rate === 0.01)!;
+    expect(at("PA", [township], ["PA-philadelphia-wage"]).total).toBeCloseTo(0.034275 * 60_000, 2);
+    // A couple where only the filer works in Philadelphia: the spouse's pay stays with the township.
+    const couple = calculate(
+      profile(60_000, { state: "PA", filingStatus: "mfj", spouse: { age: 35, wages: 60_000 }, workLocalTaxes: ["PA-philadelphia-wage"] }),
+      data,
+      [township],
+    ).local;
+    const philly = couple.items.find((i) => i.place === "work")!;
+    expect(philly.tax).toBeCloseTo(0.034275 * 60_000, 0);
+    expect(at("MI", ["MI-lansing"], ["MI-detroit"]).total).toBeCloseTo((0.012 + 0.005) * (60_000 - 600), 2);
   });
 });
 
@@ -163,6 +256,28 @@ describe("statePayrollTaxes", () => {
   it("stops at the wage base", () => {
     const nj = statePayrollTaxes(data.states.NJ, { fica: 300_000, federal: 300_000 });
     expect(nj.total).toBeCloseTo(44_800 * (0.003825 + 0.000425) + 171_100 * (0.0019 + 0.0023), 2);
+  });
+
+  it("applies each program's wage base to each spouse on their own pay", () => {
+    // New Jersey's disability and family leave stop at $171,100 of each worker's wages.
+    const couple = profile(150_000, { state: "NJ", filingStatus: "mfj", spouse: { age: 35, wages: 150_000 } });
+    const b = calculate(couple, data);
+    const one = statePayrollTaxes(data.states.NJ, { fica: 150_000, federal: 150_000 }).total;
+    expect(b.statePayroll.total).toBeCloseTo(2 * one, 2);
+    // Treated as one earner, the same $300,000 would hit the cap.
+    const single = calculate(profile(300_000, { state: "NJ", filingStatus: "mfj" }), data);
+    expect(single.statePayroll.total).toBeLessThan(b.statePayroll.total);
+  });
+
+  it("caps New York paid family leave for each spouse", () => {
+    const couple = profile(200_000, { state: "NY", filingStatus: "mfj", spouse: { age: 40, wages: 200_000 } });
+    const pfl = calculate(couple, data).statePayroll.items.find((i) => /Family/.test(i.name))!;
+    expect(pfl.tax).toBeCloseTo(2 * 411.91, 2);
+  });
+
+  it("charges nothing for a spouse with no wages", () => {
+    const withSpouse = calculate(profile(90_000, { state: "CA", filingStatus: "mfj", spouse: { age: 35 } }), data);
+    expect(withSpouse.statePayroll.total).toBeCloseTo(0.013 * 90_000, 2);
   });
 
   it("is nothing in a state without programs", () => {

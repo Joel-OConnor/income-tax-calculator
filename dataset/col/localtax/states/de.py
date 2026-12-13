@@ -23,6 +23,7 @@ def income(ctx):
             "base": "wages",
             "rate": 0.0125,
             "source": "de-wilmington-eit",
+            "situs": "both",
         }
     }
     assign = {}

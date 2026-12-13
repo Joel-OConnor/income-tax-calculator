@@ -27,6 +27,7 @@ raw/                      downloaded source files, not committed
    - https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx
    - https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-income-quintiles-before-taxes-2025.xlsx
    - https://www.bls.gov/cex/tables/calendar-year/mean/cu-all-detail-2025.xlsx
+   - https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-population-area-size-2025.xlsx
    - https://www.dol.gov/sites/dolgov/files/WB/NDCP2022-state-level-estimates-and-rankings.xlsx
 
    Everything else downloads with:
@@ -39,7 +40,9 @@ raw/                      downloaded source files, not committed
    `fetch_tax.sh` covers the state sales tax tables, local income tax lists, the Census ZCTA relationship
    files (county, place and county subdivision), school district shapes, ACS population, BEA's metro
    and state price parities (MARPP and PARPP), OMB's 2023 metro delineation (`list1_2023.xlsx`) and
-   the Census cartographic boundary files for ZCTAs and states the map outlines come from.
+   the Census cartographic boundary files for ZCTAs and states the map outlines come from, the Census
+   2020 urban area files (the urban area to ZCTA relationship file and the urban area list) and EIA's
+   state energy prices (`eia_seds_pr_all.csv`).
 
 2. Build the ZIP outlines (needs the repo's `mapshaper` dev dependency), the sales and local
    taxes, then everything else. The Python steps need openpyxl and xlrd, which the oracle's
@@ -76,13 +79,21 @@ Every dollar figure is monthly, in October 2026 prices unless noted.
 | Budget line | Source | Geography | How |
 | --- | --- | --- | --- |
 | Rent and utilities | HUD Fair Market Rents, fiscal 2027 | ZIP (Small Area FMR), else state | Gross rent at the 40th percentile of recent movers, which includes every utility but phone. A state's figure is its counties averaged by 2024 population. |
-| Groceries | USDA food plans, October 2026 | National, scaled by state | Each person's cost by age, averaged across sexes, with USDA's household-size factor. Scaled by BEA's goods price parity, or for Alaska and Hawaii by USDA's own thrifty-plan prices there. |
+| Groceries | USDA food plans, October 2026; ERS food away from home | National, scaled by state | Each person's cost by age, averaged across sexes, with USDA's household-size factor. Scaled by BEA's goods price parity, or for Alaska and Hawaii by USDA's own thrifty-plan prices there. The plans price every meal at home, so 34% comes off for the food eaten out (ERS: 34% of calories came from food away from home in 2011-12). Eating out set below its estimate gives back the same share of it. |
 | Childcare | DOL National Database of Childcare Prices, 2020 to 2022 | State | Median full-time weekly price, times 52 over 12, inflated with the CPI for day care and preschool. Infant under 2, toddler 2, preschool 3 and 4, school age 5 to 12. |
-| Everything else | BLS Consumer Expenditure Survey, 2025 | National, by household size | Mean spending for households of the same size, inflated with CPI-U. Goods lines scaled by the state's goods price parity, services by its other-services parity. Auto insurance scaled by NAIC's state average over the countrywide one. |
+| Everything else | BLS Consumer Expenditure Survey, 2025 | National, by household size | Mean spending for households of the same size, inflated with CPI-U. Goods lines scaled by the state's goods price parity, services by its other-services parity. |
+| Car costs, car payment, transit, phone, alcohol | BLS Consumer Expenditure Survey, 2025, Tables 1400 and 2400; EIA SEDS 2024; NAIC 2024 auto | National, by adults; ZIP for area type | These follow the adults, not the household size: spending of households with one adult (single, head of household) or two (joint), grown by children only as much as children grow a two-adult household's spending. Alcohol doesn't grow with children. Gas is scaled by the state's 2024 price over the U.S. average (taxes included), auto insurance by NAIC's state average. With a ZIP, the survey's urban and rural spending by size of urban area is mixed by the share of the ZIP's people in a 2020 Census urban area. |
+| Health insurance (not through work) | KFF 2026 benchmark premiums; CMS age curve; IRS Rev. Proc. 2025-25; HHS 2025 poverty guidelines; KFF Medicaid expansion status | State | Added when no premiums come out of pay, or when coverage is set to marketplace. The 40-year-old benchmark silver premium, scaled by each person's age rating (three oldest children under 21), less the 2026 premium tax credit from 100% to 400% of poverty. $0 under 138% of poverty in the 41 jurisdictions that expanded Medicaid. NY and VT don't rate by age. KFF's benchmark is a compilation, so it is `secondary`. |
+| Renter's insurance | NAIC homeowners report, data for 2023, Table 5 (HO-4) | State | The state's average renters premium, brought to October 2026 with the CPI for tenants' and household insurance. |
 | Property tax (owners) | Census ACS 2020-2024 5-year, tables B25090 and B25082; 2025 1-year B25077 for home values | ZIP, blended with its county | Aggregate real estate taxes over aggregate home value, what owners report paying. Taxed on your home value, or the area's median owner-occupied value in 2025 dollars. See below. |
-| Home insurance and upkeep (owners) | BLS Consumer Expenditure Survey, 2025 | National, by household size | Homeowners' "maintenance, repairs, insurance and other expenses" without condo and HOA charges, per owning household. Scaled by the services price parity. Insurance (31% of it) drops out when the mortgage escrows it. |
+| Home insurance and upkeep (owners) | BLS Consumer Expenditure Survey, 2025; NAIC homeowners report, data for 2023, Table 4 (HO-3) | National, by household size, insurance by state | Homeowners' "maintenance, repairs, insurance and other expenses" without condo and HOA charges, per owning household. Repairs (69%) are scaled by the services price parity, insurance (31%) by the state's average HO-3 premium over the countrywide one. Insurance drops out when the mortgage escrows it. |
 
-Lines left out on purpose: health insurance premiums and retirement saving (take-home pay already has them out), Social Security and pensions, cash gifts, education, tobacco and miscellaneous.
+Lines left out on purpose: health premiums paid through work and retirement saving (take-home pay already has them out), Social Security and pensions, cash gifts, education, tobacco and miscellaneous.
+
+### Settings that change the assumptions
+
+- `coverage`: where health insurance comes from. "auto" (the default) means through work when premiums come out of pay and a marketplace plan when none do. "employer", "marketplace" and "none" (Medicare, a spouse's plan, anything else) force it. `suggestedPremium` gives the average worker's contribution to work coverage (KFF 2025: $1,440 single, $6,850 family) as a starting value for the premiums input.
+- `childcareNeeded`: true by default, which is full-time paid care for every child under 13, as if every adult works. False drops childcare for a parent or relative at home.
 
 ### Lifestyle levels
 
@@ -107,7 +118,7 @@ Switching Housing to Own replaces rent with four things, each its own line so an
 
 How the property tax rate is built (`property.py` has the full method and the reasons):
 
-- **The rate** is aggregate real estate taxes over aggregate value of owner-occupied homes, ACS 2020-2024. It is not brought forward to 2025: the 2025 1-year rate runs lower because owners' value estimates rose faster than their bills, and checked against official 2025 effective rates the 2020-2024 figure came within about 5% at the median in New Jersey (by municipality) and Wisconsin (owner-weighted 0.98 by county, median 0.96), though single towns and counties are often off by 10% or more, while the 2025 one ran 15 to 20% low.
+- **The rate** is aggregate real estate taxes over aggregate value of owner-occupied homes, ACS 2020-2024. It is not brought forward to 2025: the 2025 1-year rate runs lower because owners' value estimates rose faster than their bills, and checked against official 2025 effective rates the 2020-2024 figure ran about 4% low at the median in New Jersey (0.96 by municipality, 537 towns) and Wisconsin (0.96 by county, owner-weighted mean 0.98), though single towns and counties are often off by 10% or more, while the 2025 one ran 15 to 20% low.
 - **Small ZIPs lean on their county.** Each ZIP's rate is a geometric blend of its own and its main county's, weighted by its own precision, `w = 0.01 / (0.01 + (0.7 * cv)^2)`, where cv comes from the two margins of error. There is no size cutoff, so neighbors don't jump. Where mobile homes are more than a quarter of owner-occupied homes (B25032) the county's rate is used alone, since many states tax them as personal property. Of the 38,430 ZIP codes, 7% get mostly their own figure, 44% a blend and 37% mostly their county's. The other 12% have no ZCTA (post office boxes and the like) and take the owner-weighted figures of ZCTAs sharing their first three digits in their state, or the state's.
 - **Counties** missing from the ACS (Connecticut's old counties) are summed from their ZCTAs; a dozen Alaska areas with no aggregate use median tax over median value.
 - **Home values** are the ZIP's median, then its county's, then its state's, times the state's 2025 over 2020-2024 median value. A median Census reports only as $2,000,000 or more stays at $2,000,000 and is flagged.
@@ -130,7 +141,7 @@ The ZIP map prices all 33,642 ZCTAs (2020 Census ZIP Code Tabulation Areas) on y
 
 **Sales tax without double counting.** BEA's price levels come from CPI prices, which include sales tax, and the national survey spending includes it too. So a ZIP's rate replaces the area's typical rate inside the price: price × (1 + share × rate here) / (1 + share × typical rate). The share is the taxable part of each budget line (all of groceries at the grocery rate, all of eating out, 90% of car purchases, 70% of household goods and of clothing and personal care, 50% of entertainment, half of car upkeep, none of rent, utilities, insurance, health care, childcare, fares, gasoline or phone service).
 
-**Assumptions.** Taxes assume you live and work in the ZIP (resident rates, and where-you-work taxes apply). Flat local fees are per worker. Overrides you make to the budget stay with your own ZIP on the map; your own expenses travel except a home payment.
+**Assumptions.** Taxes assume you live in the ZIP and, unless a work ZIP is given (`workLocalTaxes` in the profile), that you work there too. Each local tax's `situs` says whether it is owed where you live, where you work, or both, and a tax owed where you work uses its `nonresidentRate` for someone living elsewhere. Taxes with a `creditGroup` (Ohio cities, Pennsylvania EIT and Philadelphia, Michigan cities) credit the home tax with what the work place took. Flat local fees are per worker. Overrides you make to the budget stay with your own ZIP on the map; your own expenses travel except a home payment.
 
 ### Known gaps in the tax data
 
@@ -138,12 +149,14 @@ Each state module's NOTES list its own. The main ones: Alabama police jurisdicti
 
 ## Cross-check
 
-EPI's Family Budget Calculator (2025 prices, CC BY-NC-SA, so its figures are not stored here) uses the same rent, food and childcare sources for a "modest yet adequate" budget. On 2026-12-01, for a single adult at the basic level and leaving out health care and taxes, this came out 8% under EPI in San Francisco (ZIP 94110), 17% under in Holmes County, Mississippi (39095), and 21% over in Chicago's 60614, a pricier ZIP than the Cook County average EPI uses. The largest difference is transportation: EPI uses the CNT Housing and Transportation Index, which puts rural driving costs well above the national average this file uses.
+EPI's Family Budget Calculator (2025 prices, CC BY-NC-SA, so its figures are not stored here) uses the same rent, food and childcare sources for a "modest yet adequate" budget. On 2026-12-01, for a single adult at the basic level and leaving out health care and taxes, this came out 8% under EPI in San Francisco (ZIP 94110), 17% under in Holmes County, Mississippi (39095), and 21% over in Chicago's 60614, a pricier ZIP than the Cook County average EPI uses. The largest difference is transportation: EPI uses the CNT Housing and Transportation Index, which puts rural driving costs well above the national average this file used then. Since 2026-12-13 a ZIP's car and transit costs follow the survey's urban and rural spending, which narrows that gap.
 
 ## Known gaps
 
-- Transportation is national spending, so it runs low for rural areas and high for dense cities with transit.
-- Gas prices are not adjusted by state.
+- Transportation by area type needs a ZIP. Without one, car and transit costs are national. The survey's size classes cover whole urban areas, so a car-free Manhattan household still gets most of a metro average's car costs. Urban shares spread each urban area's people evenly over its land, so a ZIP on an urban edge can come out a little off.
+- Gas prices are each state's 2024 average and miss later tax changes (Michigan, Washington). Annual vehicle value taxes and registration fees are not varied by state: `../taxes/research/vehicle/` has state rules, but 11 states need local rate tables and only 6 are in hand.
+- The marketplace premium is the benchmark silver plan before cost-sharing. It ignores CHIP for children, the state-specific age curves in AL, DC, MA, MN, MS, OR and UT, and state subsidies on top of the federal credit. The pay calculation doesn't add the premium tax credit to the tax return; it shows up here as a lower premium instead.
+- Renter's insurance is the average premium, and many renters carry none.
 - Childcare prices are 2022 posted rates inflated with a national index, before any subsidy, and DOL warns its state medians should be used with caution.
 - Fair market rents sit below the middle of the market and are a renter's figure. Owners switch Housing to Own for their own costs.
 - Property tax is an average over all owners. In states whose assessment limits reset on sale (California most of all), a recent buyer pays more and a long-time owner less. Home insurance and upkeep are national averages that don't scale with the home's value.

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { defaultBedrooms } from "@engine";
+import { childAges, defaultBedrooms } from "@engine";
 import type {
   Budget,
   BudgetLevel,
@@ -10,6 +10,7 @@ import type {
   BudgetSettings,
   CostOfLiving as Col,
   CustomExpense,
+  HealthCoverage,
   HomeSettings,
   Profile,
   ZipPlace,
@@ -31,7 +32,16 @@ interface Props {
   col: Col;
   /** Switch the state taxes are figured for. */
   onUseState: (code: string) => void;
+  /** The typical worker's premium for this household. */
+  premium: { annual: number; tier: "single" | "family"; year: number } | null;
 }
+
+const COVERAGE: { value: HealthCoverage; label: string }[] = [
+  { value: "auto", label: "Automatic" },
+  { value: "employer", label: "Through work" },
+  { value: "marketplace", label: "Marketplace plan" },
+  { value: "none", label: "Covered another way" },
+];
 
 const LEVELS: { value: BudgetLevel; label: string; hint: string }[] = [
   {
@@ -53,18 +63,18 @@ const LEVELS: { value: BudgetLevel; label: string; hint: string }[] = [
 
 /** Table sections, and the colored part of the bar each one belongs to. */
 const SECTIONS: { title: string; keys: BudgetLineKey[]; part: number }[] = [
-  { title: "Home", keys: ["housing", "utilities", "propertyTax", "homeUpkeep", "household"], part: 0 },
-  { title: "Food", keys: ["groceries", "dining"], part: 1 },
+  { title: "Home", keys: ["housing", "rentersInsurance", "utilities", "propertyTax", "homeUpkeep", "household"], part: 0 },
+  { title: "Food", keys: ["groceries", "dining", "alcohol"], part: 1 },
   { title: "Getting around", keys: ["carCosts", "carPayment", "transit"], part: 2 },
-  { title: "Family and health", keys: ["childcare", "health", "lifeInsurance"], part: 3 },
+  { title: "Family and health", keys: ["childcare", "healthInsurance", "health", "lifeInsurance"], part: 3 },
   { title: "Everyday", keys: ["phoneInternet", "personal", "entertainment"], part: 3 },
 ];
 
 // Order and colors are fixed, so a part keeps its color whatever the amounts are.
 const PARTS = [
-  { label: "Home", color: "var(--series-1)", ink: "#fff" },
-  { label: "Food", color: "var(--series-2)", ink: "#fff" },
-  { label: "Getting around", color: "var(--series-3)", ink: "#fff" },
+  { label: "Home", color: "var(--series-1)", ink: "var(--on-series-1)" },
+  { label: "Food", color: "var(--series-2)", ink: "var(--on-series-2)" },
+  { label: "Getting around", color: "var(--series-3)", ink: "var(--on-series-3)" },
   { label: "Everything else estimated", color: "var(--series-4)", ink: "var(--on-series-4)" },
   { label: "Your own expenses", color: "var(--series-5)", ink: "var(--on-series-5)" },
   { label: "Left over", color: "var(--series-neutral)", ink: "var(--ink)" },
@@ -72,13 +82,14 @@ const PARTS = [
 
 /** Lines that only owners have; a renter's rent already pays for them. */
 const OWNER_ONLY = new Set<BudgetLineKey>(["utilities", "propertyTax", "homeUpkeep"]);
+/** Lines that only renters have; an owner's home insurance covers renter's insurance. */
+const RENTER_ONLY = new Set<BudgetLineKey>(["housing", "rentersInsurance"]);
 
 /** Quick adds. A car loan takes the place of the car estimate. */
 const PRESETS: { label: string; name: string; replaces?: CustomExpense["replaces"] }[] = [
   { label: "Student loan", name: "Student loan" },
   { label: "Car loan", name: "Car loan", replaces: "carPayment" },
   { label: "Credit card", name: "Credit card" },
-  { label: "Renter's insurance", name: "Renter's insurance" },
   { label: "Subscriptions", name: "Subscriptions" },
   { label: "Savings goal", name: "Savings goal" },
   { label: "Other", name: "" },
@@ -262,7 +273,7 @@ function LineRow({
 }
 
 export function CostOfLiving(props: Props) {
-  const { profile, settings, onSettings, budget, takeHome, place, zipStatus, col, onUseState } = props;
+  const { profile, settings, onSettings, budget, takeHome, place, zipStatus, col, onUseState, premium } = props;
   const set = (patch: Partial<BudgetSettings>) => onSettings({ ...settings, ...patch });
   const escrowedWith = (h: HomeSettings) => h.own && h.escrow && h.payment !== null && h.payment > 0;
   const setHome = (patch: Partial<HomeSettings>) => {
@@ -277,11 +288,28 @@ export function CostOfLiving(props: Props) {
   const owns = settings.home.own;
   const property = budget.property;
   const yourOwn = budget.customTotal + (budget.mortgage ?? 0);
-  const [zipText, setZipText] = useState(settings.zip ?? "");
-  useEffect(() => setZipText(settings.zip ?? ""), [settings.zip]);
+  const stateName = col.states[budget.state] ?? budget.state;
+  const youngChildren = profile.dependents.children > 0 && childAges(profile).some((a) => a < 13);
+  const cov = budget.coverage;
+  let coverageHint: string;
+  if (cov.kind === "employer") {
+    coverageHint = cov.auto
+      ? "Premiums come out of your pay, so the plan counts as through work and is already out of take-home."
+      : "Premiums through work are already out of take-home. Enter them on the left.";
+  } else if (cov.kind === "none") {
+    coverageHint = "No premium counted, as for Medicare, a parent's plan or other coverage.";
+  } else if (cov.medicaid) {
+    coverageHint = `At this income your household likely qualifies for Medicaid in ${stateName}, so no premium.`;
+  } else {
+    coverageHint =
+      `${cov.auto ? "No premiums come out of your pay, so a marketplace plan is counted. " : ""}Benchmark silver plan ${usd(cov.fullPremium)} a month` +
+      (cov.credit > 0
+        ? `, less a ${usd(cov.credit)} premium tax credit${cov.povertyPct !== null ? ` at ${Math.round(cov.povertyPct)}% of the poverty line` : ""}.`
+        : ", with no premium tax credit at this income.") +
+      (cov.auto && premium ? ` Covered at work? Enter your premiums on the left (typical ${usd(premium.annual)} a year).` : "");
+  }
 
   const leftOver = takeHome - budget.total;
-  const stateName = col.states[budget.state] ?? budget.state;
   const level = LEVELS.find((l) => l.value === settings.level)!;
   const autoBedrooms = defaultBedrooms(profile, settings.level);
   const byKey = new Map(budget.lines.map((l) => [l.key, l]));
@@ -297,14 +325,15 @@ export function CostOfLiving(props: Props) {
     set({ custom: settings.custom.map((c) => (c.id === id ? { ...c, ...patch } : c)) });
 
   let where: string;
-  if (zipStatus === "loading") where = "Looking up that ZIP code…";
+  if (!settings.zip) where = `Using ${stateName}'s average rent and prices. Enter your home ZIP code under Your details for local figures.`;
+  else if (zipStatus === "loading") where = "Looking up that ZIP code…";
   else if (zipStatus === "missing") where = `No rent data for ${settings.zip}. Using the ${stateName} average.`;
   else if (zipStatus === "error") where = `Couldn't look up ${settings.zip}. Using the ${stateName} average.`;
   else if (place) {
     where = `${place.name ? `${place.name}, ` : ""}${place.state}. Rent is HUD's figure for ${
       place.rentSource === "zip" ? "this ZIP code" : "the county"
     }${budget.priceArea ? `; prices are the ${budget.priceArea.name} area's` : ""}.`;
-  } else where = `Using ${stateName}'s average rent. Add a ZIP code for local rent.`;
+  } else where = `Using ${stateName}'s average rent.`;
 
   return (
     <section className="card">
@@ -315,27 +344,9 @@ export function CostOfLiving(props: Props) {
         mortgage and property tax, and add what else you pay yourself, like a student loan.
       </p>
 
+      <p className="hint colwhere">{where}</p>
+
       <div className="colcontrols">
-        <label className="field zip">
-          <span>ZIP code</span>
-          <div className="control">
-            <input
-              inputMode="numeric"
-              autoComplete="postal-code"
-              maxLength={5}
-              placeholder="Optional"
-              value={zipText}
-              onChange={(e) => {
-                const text = e.target.value.replace(/\D/g, "").slice(0, 5);
-                setZipText(text);
-                // A part-typed ZIP falls back to the state average rather than keeping the last one.
-                if (text.length === 5) set({ zip: text });
-                else if (settings.zip !== null) set({ zip: null });
-              }}
-            />
-          </div>
-          <span className="hint">{where}</span>
-        </label>
         <div className="field">
           <Segmented
             label="Lifestyle"
@@ -365,6 +376,33 @@ export function CostOfLiving(props: Props) {
             onChange={(v) => set({ bedrooms: v === "auto" ? null : Number(v) })}
           />
           {owns && <span className="hint">Sets the rent the maps below use for other places.</span>}
+        </div>
+        <div className="field homefield">
+          <SelectField
+            label="Health insurance"
+            value={settings.coverage ?? "auto"}
+            options={COVERAGE.map((o) =>
+              o.value === "auto"
+                ? { ...o, label: `Automatic (${cov.auto ? (cov.kind === "employer" ? "through work" : "marketplace") : "from premiums in pay"})` }
+                : o,
+            )}
+            onChange={(coverage) => set({ coverage })}
+          />
+          <span className="hint">{coverageHint}</span>
+          {youngChildren && (
+            <>
+              <Checkbox
+                label="Someone at home provides childcare"
+                checked={settings.childcareNeeded === false}
+                onChange={(athome) => set({ childcareNeeded: !athome })}
+              />
+              <span className="hint">
+                {settings.childcareNeeded === false
+                  ? "No paid childcare counted."
+                  : "Counts full-time paid care for each child under 13, as if every adult works."}
+              </span>
+            </>
+          )}
         </div>
       </div>
 
@@ -484,7 +522,7 @@ export function CostOfLiving(props: Props) {
                 </tr>
               )}
               {section.keys
-                .filter((key) => (owns ? key !== "housing" : !OWNER_ONLY.has(key)))
+                .filter((key) => (owns ? !RENTER_ONLY.has(key) : !OWNER_ONLY.has(key)))
                 .map((key) => (
                   <LineRow
                     key={key}
@@ -597,7 +635,8 @@ export function CostOfLiving(props: Props) {
         ))}
         <li>
           Health insurance premiums, retirement saving and anything else entered on the left are
-          already out of take-home pay, so they are not counted again here.
+          already out of take-home pay, so they are not counted again here. The health insurance
+          line is only for a plan you buy yourself.
         </li>
         <li>
           Rent is HUD&apos;s fair market rent for fiscal {col.rent.fiscalYear}, which includes

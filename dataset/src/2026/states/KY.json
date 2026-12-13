@@ -30,6 +30,18 @@
     "dol-ui-financing-2023": {
       "name": "US Department of Labor, Comparison of State Unemployment Insurance Laws 2023, Financing (which states take contributions from workers)",
       "url": "https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/financing.pdf"
+    },
+    "ky-740-2025": {
+      "name": "Kentucky Department of Revenue, 2025 Form 740 instructions (What's New, family size tax credit; Schedule ITC instructions)",
+      "url": "https://revenue.ky.gov/Forms/740%20Packet%20Instructions.pdf"
+    },
+    "ky-itc-2023": {
+      "name": "Kentucky Department of Revenue, 2023 Schedule ITC, Family Size Tax Credit Table",
+      "url": "https://revenue.ky.gov/Forms/Schedule%20ITC%202023.pdf"
+    },
+    "hhs-poverty-2026": {
+      "name": "U.S. Department of Health and Human Services, ASPE, 2026 poverty guidelines (48 contiguous states)",
+      "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines"
     }
   },
   "incomeTax": {
@@ -74,7 +86,349 @@
       "mfj": 3360,
       "hoh": 3360
     },
-    "personalExemption": null
+    "personalExemption": null,
+    "taxAdjustments": [
+      {
+        "cites": [
+          "ky-740-2025",
+          "ky-itc-2023",
+          "hhs-poverty-2026"
+        ],
+        "section": "Schedule ITC Section C, Family Size Tax Credit Table",
+        "confidence": "secondary",
+        "note": "Family size tax credit (KRS 141.066), a share of tax by modified gross income against the threshold for the family size: 100% at or below it, then 90%, 80%, 70%, 60%, 50%, 40% in steps of 4% of the threshold to 124%, then 30%, 20%, 10% in steps of 3% to 133%, and nothing above. The steps were read in the 2023 Schedule ITC table (threshold $14,580, steps rounded to the dollar) and fit both 2025 examples in the 2025 instructions. Thresholds are the 2026 HHS poverty guidelines ($15,960, $21,640, $27,320, $33,000), because the 2025 instructions use the 2025 guidelines ($15,650 for one). Kentucky has not printed its 2026 table yet. Family size is the filer, spouse and qualifying children, at most four; every dependent entered is counted. Basis is federal AGI, which equals modified gross income for a wage earner.",
+        "name": "Family size tax credit",
+        "effect": "creditFraction",
+        "basis": "federal_agi",
+        "interpolation": "step",
+        "points": {
+          "single": [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 15960,
+              "value": 0.9
+            },
+            {
+              "income": 16598,
+              "value": 0.8
+            },
+            {
+              "income": 17237,
+              "value": 0.7
+            },
+            {
+              "income": 17875,
+              "value": 0.6
+            },
+            {
+              "income": 18514,
+              "value": 0.5
+            },
+            {
+              "income": 19152,
+              "value": 0.4
+            },
+            {
+              "income": 19790,
+              "value": 0.3
+            },
+            {
+              "income": 20269,
+              "value": 0.2
+            },
+            {
+              "income": 20748,
+              "value": 0.1
+            },
+            {
+              "income": 21227,
+              "value": 0
+            }
+          ],
+          "mfj": [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 21640,
+              "value": 0.9
+            },
+            {
+              "income": 22506,
+              "value": 0.8
+            },
+            {
+              "income": 23371,
+              "value": 0.7
+            },
+            {
+              "income": 24237,
+              "value": 0.6
+            },
+            {
+              "income": 25102,
+              "value": 0.5
+            },
+            {
+              "income": 25968,
+              "value": 0.4
+            },
+            {
+              "income": 26834,
+              "value": 0.3
+            },
+            {
+              "income": 27483,
+              "value": 0.2
+            },
+            {
+              "income": 28132,
+              "value": 0.1
+            },
+            {
+              "income": 28781,
+              "value": 0
+            }
+          ],
+          "hoh": [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 21640,
+              "value": 0.9
+            },
+            {
+              "income": 22506,
+              "value": 0.8
+            },
+            {
+              "income": 23371,
+              "value": 0.7
+            },
+            {
+              "income": 24237,
+              "value": 0.6
+            },
+            {
+              "income": 25102,
+              "value": 0.5
+            },
+            {
+              "income": 25968,
+              "value": 0.4
+            },
+            {
+              "income": 26834,
+              "value": 0.3
+            },
+            {
+              "income": 27483,
+              "value": 0.2
+            },
+            {
+              "income": 28132,
+              "value": 0.1
+            },
+            {
+              "income": 28781,
+              "value": 0
+            }
+          ]
+        },
+        "pointsByFamilySize": [
+          [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 15960,
+              "value": 0.9
+            },
+            {
+              "income": 16598,
+              "value": 0.8
+            },
+            {
+              "income": 17237,
+              "value": 0.7
+            },
+            {
+              "income": 17875,
+              "value": 0.6
+            },
+            {
+              "income": 18514,
+              "value": 0.5
+            },
+            {
+              "income": 19152,
+              "value": 0.4
+            },
+            {
+              "income": 19790,
+              "value": 0.3
+            },
+            {
+              "income": 20269,
+              "value": 0.2
+            },
+            {
+              "income": 20748,
+              "value": 0.1
+            },
+            {
+              "income": 21227,
+              "value": 0
+            }
+          ],
+          [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 21640,
+              "value": 0.9
+            },
+            {
+              "income": 22506,
+              "value": 0.8
+            },
+            {
+              "income": 23371,
+              "value": 0.7
+            },
+            {
+              "income": 24237,
+              "value": 0.6
+            },
+            {
+              "income": 25102,
+              "value": 0.5
+            },
+            {
+              "income": 25968,
+              "value": 0.4
+            },
+            {
+              "income": 26834,
+              "value": 0.3
+            },
+            {
+              "income": 27483,
+              "value": 0.2
+            },
+            {
+              "income": 28132,
+              "value": 0.1
+            },
+            {
+              "income": 28781,
+              "value": 0
+            }
+          ],
+          [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 27320,
+              "value": 0.9
+            },
+            {
+              "income": 28413,
+              "value": 0.8
+            },
+            {
+              "income": 29506,
+              "value": 0.7
+            },
+            {
+              "income": 30598,
+              "value": 0.6
+            },
+            {
+              "income": 31691,
+              "value": 0.5
+            },
+            {
+              "income": 32784,
+              "value": 0.4
+            },
+            {
+              "income": 33877,
+              "value": 0.3
+            },
+            {
+              "income": 34696,
+              "value": 0.2
+            },
+            {
+              "income": 35516,
+              "value": 0.1
+            },
+            {
+              "income": 36336,
+              "value": 0
+            }
+          ],
+          [
+            {
+              "income": 0,
+              "value": 1
+            },
+            {
+              "income": 33000,
+              "value": 0.9
+            },
+            {
+              "income": 34320,
+              "value": 0.8
+            },
+            {
+              "income": 35640,
+              "value": 0.7
+            },
+            {
+              "income": 36960,
+              "value": 0.6
+            },
+            {
+              "income": 38280,
+              "value": 0.5
+            },
+            {
+              "income": 39600,
+              "value": 0.4
+            },
+            {
+              "income": 40920,
+              "value": 0.3
+            },
+            {
+              "income": 41910,
+              "value": 0.2
+            },
+            {
+              "income": 42900,
+              "value": 0.1
+            },
+            {
+              "income": 43890,
+              "value": 0
+            }
+          ]
+        ]
+      }
+    ]
   },
   "rules": {
     "cites": [
@@ -96,11 +450,14 @@
     "hasLocalIncomeTaxes": true,
     "hasStatePayrollTax": false,
     "notes": [
-      "Many Kentucky cities and counties levy occupational license taxes on wages. Not modeled.",
+      "Most Kentucky counties and many cities levy occupational license taxes on wages earned there. They are counted where your work ZIP code is, or your home ZIP code when no work ZIP is given. Louisville Metro charges residents 2.2% and people who live elsewhere 1.45%, and residents owe nothing on pay earned outside the county.",
       "Kentucky has no personal or dependent exemption. The only personal credits left are $40 each for age 65 or over and for blindness, and $20 for National Guard members.",
-      "Not modeled: the family size tax credit, a low-income credit that removes all tax when modified gross income is at or below the poverty threshold for the family size and phases out to nothing at about 133% of it.",
+      "The family size tax credit is included. It removes all tax when modified gross income is at or below the 2026 federal poverty guideline for the family size ($15,960 for one person, $33,000 for four or more) and shrinks to nothing above 133% of it. Every dependent entered counts toward family size.",
       "Not modeled: married couples filing separately on a combined return each get the standard deduction, so a two-earner couple effectively deducts twice the amount shown for mfj."
     ],
-    "maintainerNotes": []
+    "maintainerNotes": [
+      "Family size credit: recheck the thresholds against the 2026 Schedule ITC when published (December to January).",
+      "Louisville Metro: 1.45% for non-residents and nothing for residents on pay for work done outside the Metro area are from search summaries of the Metro code (codelibrary.amlegal.com blocks reading) and payroll guides. Recheck on the Revenue Commission site."
+    ]
   }
 }

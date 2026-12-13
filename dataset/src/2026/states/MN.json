@@ -988,7 +988,7 @@
     "notes": [
       "Minnesota's child tax credit ($1,800 per child) and working family credit are included. Both shrink above $32,680 of income, or $38,770 for joint filers. Not modeled: the working family credit's extra amount for children 18 or older.",
       "Not modeled: a 1% tax on net investment income over $1 million. It does not apply to wages.",
-      "Employers may deduct up to 0.44% of wages, up to $184,500, for Minnesota Paid Leave, which started January 1, 2026. Not included."
+      "Employers may deduct up to 0.44% of wages, up to $184,500, for Minnesota Paid Leave, which started January 1, 2026. This is included at the most an employer may take."
     ],
     "maintainerNotes": [
       "Not modeled: a 1% tax on net investment income over $1 million (Tax Foundation footnote (oo)). It does not apply to wages.",

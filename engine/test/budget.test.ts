@@ -9,6 +9,7 @@ import {
   livingByZip,
   prepaidFrom,
   RENTING,
+  suggestedPremium,
 } from "../src/index.ts";
 import type { BudgetSettings, CostOfLiving, HomeSettings, ZipPlace } from "../src/index.ts";
 import { data, profile, usd } from "./helpers.ts";
@@ -83,10 +84,33 @@ describe("estimateBudget", () => {
   it("prices groceries from the USDA plan, worked by hand", () => {
     // One adult aged 35 on the moderate plan in Texas:
     // (female 19-50 $337.00 + male 19-50 $398.90) / 2 = $367.95,
-    // plus 20% for living alone, times Texas goods prices over the U.S.
+    // plus 20% for living alone, times Texas goods prices over the U.S.,
+    // less the 34% of food eaten out (eating out is its own line).
+    expect(col.foodAway.calorieShare).toBe(0.34);
     const b = estimateBudget(profile(80_000), settings(), col);
-    const expected = 367.95 * 1.2 * (col.rpp.values.TX.goods / col.rpp.unitedStates.goods);
+    const expected = 367.95 * 1.2 * (col.rpp.values.TX.goods / col.rpp.unitedStates.goods) * 0.66;
     expect(line(b, "groceries").amount).toBeCloseTo(expected, 2);
+    expect(line(b, "groceries").basis).toMatch(/less the 34% of food eaten out/);
+  });
+
+  it("gives groceries back the meals not eaten out when eating out is set lower", () => {
+    const plan = 367.95 * 1.2 * (col.rpp.values.TX.goods / col.rpp.unitedStates.goods);
+    const none = estimateBudget(profile(80_000), settings({ overrides: { dining: 0 } }), col);
+    expect(line(none, "groceries").amount).toBeCloseTo(plan, 2);
+    const full = estimateBudget(profile(80_000), settings(), col);
+    const half = estimateBudget(profile(80_000), settings({ overrides: { dining: line(full, "dining").estimate / 2 } }), col);
+    expect(line(half, "groceries").amount).toBeCloseTo(plan * (1 - 0.17), 1);
+    // More eating out than the estimate doesn't take groceries below the plan less 34%.
+    const lots = estimateBudget(profile(80_000), settings({ overrides: { dining: 2_000 } }), col);
+    expect(line(lots, "groceries").amount).toBeCloseTo(line(full, "groceries").amount, 2);
+  });
+
+  it("puts a single adult's food near living-wage budgets in Austin", () => {
+    // MIT's Living Wage and EPI's budget land around $350 to $450 a month for one adult.
+    const b = estimateBudget(profile(80_000), settings(), col, placeFor("78704"));
+    const food = line(b, "groceries").amount + line(b, "dining").amount;
+    expect(food).toBeGreaterThan(350);
+    expect(food).toBeLessThan(450);
   });
 
   it("prices a family's groceries with each child's age and the household-size factor", () => {
@@ -97,13 +121,13 @@ describe("estimateBudget", () => {
     });
     const b = estimateBudget(p, settings({ level: "comfortable" }), col);
     const adults = 2 * ((430.2 + 486.8) / 2);
-    const expected = (adults + 268.8 + 409.8) * (col.rpp.values.TX.goods / col.rpp.unitedStates.goods);
+    const expected = (adults + 268.8 + 409.8) * (col.rpp.values.TX.goods / col.rpp.unitedStates.goods) * 0.66;
     expect(line(b, "groceries").amount).toBeCloseTo(expected, 2);
   });
 
   it("uses USDA's own Alaska and Hawaii prices for groceries", () => {
     const b = estimateBudget(profile(80_000, { state: "HI" }), settings(), col);
-    expect(line(b, "groceries").amount).toBeCloseTo(367.95 * 1.2 * (1582.8 / 1024.6), 1);
+    expect(line(b, "groceries").amount).toBeCloseTo(367.95 * 1.2 * (1582.8 / 1024.6) * 0.66, 1);
   });
 
   it("adds childcare for children under 13 only", () => {
@@ -192,8 +216,9 @@ describe("estimateBudget", () => {
     const p = profile(80_000, {
       contributions: { fsa: usd(1_200), hsa: usd(600), hsaCoverage: "self", commuter: usd(600) },
     });
-    const prepaid = prepaidFrom(calculate(p, data));
-    expect(prepaid).toEqual({ health: 150, transit: 50 });
+    const pay = calculate(p, data);
+    const prepaid = prepaidFrom(pay);
+    expect(prepaid).toEqual({ health: 150, transit: 50, premiums: 0, income: pay.federal.agi });
     const plain = estimateBudget(p, settings(), col);
     const b = estimateBudget(p, settings(), col, null, prepaid);
     expect(line(b, "health").amount).toBeCloseTo(Math.max(0, line(plain, "health").amount - 150), 2);
@@ -275,8 +300,13 @@ describe("owning a home", () => {
     const own = estimateBudget(p, settings({ home: owning({ payment: 3_000 }) }), col, place);
     const escrow = estimateBudget(p, settings({ home: owning({ payment: 3_000, escrow: true }) }), col, place);
     expect(line(own, "homeUpkeep").amount).toBeGreaterThan(100);
+    // Repairs at New Jersey's service prices, insurance at its average homeowners premium.
+    const services = col.prices.areas["35620"].otherServices / col.prices.unitedStates.otherServices;
+    const ins = col.homeInsurance.owners.NJ / col.homeInsurance.countrywide.owners;
+    const share = col.spending.owner.insuranceShare;
+    const repairs = (1 - share) * services;
     expect(line(escrow, "homeUpkeep").amount).toBeCloseTo(
-      line(own, "homeUpkeep").amount * (1 - col.spending.owner.insuranceShare),
+      line(own, "homeUpkeep").amount * (repairs / (repairs + share * ins)),
       1,
     );
     expect(line(escrow, "propertyTax").amount).toBe(0);
@@ -440,5 +470,217 @@ describe("livingByZip", () => {
     // Philadelphia's wage tax is about 3.7%; Pittsburgh's earned income tax is 3%, plus the $52 local services tax.
     expect(table.localTax[0] * 12).toBeCloseTo(0.037375 * 120_000, 1);
     expect(table.localTax[1] * 12).toBeCloseTo(0.03 * 120_000 + 52, 1);
+  });
+});
+
+describe("getting around", () => {
+  const lr = col.spending.levelRatio.moderate;
+  const by = col.spending.bySize;
+
+  it("prices one driver's car with the state's gas, insurance and service prices, worked by hand", () => {
+    const b = estimateBudget(profile(80_000), settings(), col);
+    const services = col.rpp.values.TX.otherServices / col.rpp.unitedStates.otherServices;
+    const expected =
+      by.gasoline[0] * lr.gasoline * col.gasoline.values.TX +
+      by.vehicleUpkeep[0] * lr.vehicleUpkeep * services +
+      by.vehicleInsurance[0] * lr.vehicleInsurance * (col.autoInsurance.values.TX / col.autoInsurance.countrywide);
+    expect(line(b, "carCosts").amount).toBeCloseTo(expected, 1);
+    expect(line(b, "carCosts").basis).toMatch(/one driver/);
+  });
+
+  it("charges a gas-pricey state more for gas", () => {
+    expect(col.gasoline.values.CA).toBeGreaterThan(1.2);
+    expect(col.gasoline.values.TX).toBeLessThan(1);
+  });
+
+  it("gives a single parent one adult's cars, grown only by what a child adds", () => {
+    const single = estimateBudget(profile(80_000), settings(), col);
+    const parent = estimateBudget(profile(80_000, { filingStatus: "hoh", dependents: { children: 1, childAges: [2] } }), settings(), col);
+    const couple = estimateBudget(profile(80_000, { filingStatus: "mfj", dependents: { children: 1, childAges: [2] } }), settings(), col);
+    // The car payment: one adult's spending times what a child adds to a two-adult household.
+    const tx = col.salesTax.states.TX.general;
+    const us = col.salesTax.national.general;
+    const tax = (1 + (0.9 * tx) / 100) / (1 + (0.9 * us) / 100);
+    expect(line(parent, "carPayment").amount).toBeCloseTo(
+      by.vehiclePurchase[0] * (by.vehiclePurchase[2] / by.vehiclePurchase[1]) * lr.vehiclePurchase * tax,
+      2,
+    );
+    expect(line(couple, "carPayment").amount).toBeCloseTo(by.vehiclePurchase[2] * lr.vehiclePurchase * tax, 2);
+    // MIT's living wage has transportation up about 16% from one adult to one adult and a child.
+    const getAround = (b: ReturnType<typeof estimateBudget>) =>
+      line(b, "carCosts").amount + line(b, "carPayment").amount + line(b, "transit").amount;
+    const rise = getAround(parent) / getAround(single) - 1;
+    expect(rise).toBeGreaterThan(0.1);
+    expect(rise).toBeLessThan(0.25);
+    expect(getAround(couple)).toBeGreaterThan(getAround(parent) * 1.5);
+    // Phone lines follow the adults too, and alcohol doesn't grow with children at all.
+    expect(line(parent, "phoneInternet").amount).toBeLessThan(line(couple, "phoneInternet").amount);
+    expect(line(parent, "alcohol").amount).toBeCloseTo(line(single, "alcohol").amount, 2);
+    expect(line(couple, "alcohol").amount).toBeGreaterThan(line(single, "alcohol").amount);
+  });
+
+  it("drives more in rural ZIPs and rides more transit in the biggest metros", () => {
+    const p = profile(80_000, { state: "IL" });
+    const chicago = placeFor("60614");
+    expect(chicago.urban).toEqual({ share: 1, size: 5 });
+    const big = estimateBudget(p, settings(), col, chicago);
+    const rural = estimateBudget(p, settings(), col, { ...chicago, urban: { share: 0, size: 0 } });
+    const none = estimateBudget(p, settings(), col, { ...chicago, urban: undefined });
+    expect(line(rural, "carCosts").amount).toBeGreaterThan(line(big, "carCosts").amount);
+    expect(line(rural, "carPayment").amount).toBeGreaterThan(line(big, "carPayment").amount);
+    expect(line(big, "transit").amount).toBeGreaterThan(line(rural, "transit").amount * 2);
+    expect(line(big, "transit").amount).toBeCloseTo(line(none, "transit").amount * col.transport.urban[5].transit, 1);
+    // Half urban mixes the two.
+    const half = estimateBudget(p, settings(), col, { ...chicago, urban: { share: 0.5, size: 5 } });
+    const mix = 0.5 * col.transport.urban[5].transit + 0.5 * col.transport.rural.transit;
+    expect(line(half, "transit").amount).toBeCloseTo(line(none, "transit").amount * mix, 1);
+    expect(line(rural, "carCosts").basis).toMatch(/mostly rural/);
+  });
+
+  it("marks ZIPs urban or rural", () => {
+    expect(placeFor("10025").urban).toEqual({ share: 1, size: 5 });
+    expect(placeFor("78704").urban).toEqual({ share: 1, size: 3 });
+    expect(placeFor("39095").urban).toEqual({ share: 0, size: 0 });
+    let people = 0;
+    let urban = 0;
+    for (const [zip, row] of Object.entries(zipTable.zips)) {
+      const u = zipPlace(zip, row).urban!;
+      expect(u.share, zip).toBeGreaterThanOrEqual(0);
+      expect(u.share, zip).toBeLessThanOrEqual(1);
+      people += row[13];
+      urban += row[13] * u.share;
+    }
+    // The 2020 Census counted 80% of Americans as urban.
+    expect(urban / people).toBeGreaterThan(0.77);
+    expect(urban / people).toBeLessThan(0.83);
+  });
+});
+
+describe("health insurance outside work", () => {
+  const tx35 = 661 * (1.222 / 1.278);
+
+  it("adds a marketplace plan when no premiums come out of pay, and nothing when they do", () => {
+    const p = profile(80_000);
+    const none = estimateBudget(p, settings(), col, null, { health: 0, transit: 0, premiums: 0, income: 80_000 });
+    expect(none.coverage).toMatchObject({ kind: "marketplace", auto: true, credit: 0, medicaid: false });
+    // Texas benchmark for a 40-year-old, $661, at a 35-year-old's age rating. 511% of poverty: no credit.
+    expect(line(none, "healthInsurance").amount).toBeCloseTo(tx35, 1);
+    expect(none.notes.join(" ")).toMatch(/\$1,440 a year for single coverage/);
+    const work = estimateBudget(p, settings(), col, null, { health: 0, transit: 0, premiums: 150, income: 80_000 });
+    expect(work.coverage.kind).toBe("employer");
+    expect(line(work, "healthInsurance").amount).toBe(0);
+    expect(line(work, "healthInsurance").basis).toMatch(/out of your pay/);
+    const chosen = estimateBudget(p, settings({ coverage: "employer" }), col);
+    expect(line(chosen, "healthInsurance").amount).toBe(0);
+    const covered = estimateBudget(p, settings({ coverage: "none" }), col);
+    expect(covered.coverage.kind).toBe("none");
+    expect(line(covered, "healthInsurance").amount).toBe(0);
+  });
+
+  it("takes off the premium tax credit, worked by hand", () => {
+    // $30,000 is 191.7% of the $15,650 poverty line. The 2026 table runs 4.19% to 6.60% from 150% to 200%:
+    // 4.19 + 2.41 x 41.7 / 50 = 6.20%, so the plan costs $30,000 x 6.20% / 12 = $155.04 a month.
+    const b = estimateBudget(profile(30_000), settings(), col, null, { health: 0, transit: 0, income: 30_000 });
+    const pct = 4.19 + (2.41 * ((100 * 30_000) / 15_650 - 150)) / 50;
+    expect(line(b, "healthInsurance").amount).toBeCloseTo((30_000 * pct) / 100 / 12, 1);
+    expect(b.coverage.credit).toBeCloseTo(tx35 - (30_000 * pct) / 100 / 12, 1);
+    expect(line(b, "healthInsurance").basis).toMatch(/premium tax credit/);
+  });
+
+  it("prices a family by age, charging at most three children", () => {
+    const p = profile(250_000, {
+      filingStatus: "mfj",
+      age: 45,
+      spouse: { age: 40 },
+      dependents: { children: 4, childAges: [3, 6, 9, 12] },
+    });
+    const b = estimateBudget(p, settings(), col, null, { health: 0, transit: 0, income: 250_000 });
+    const curve = col.healthInsurance.ageCurve.default;
+    const ratio = (curve[45] + curve[40] + 3 * curve[0]) / curve[40];
+    expect(line(b, "healthInsurance").amount).toBeCloseTo(661 * ratio, 1);
+  });
+
+  it("doesn't rate by age in New York", () => {
+    const b = estimateBudget(profile(200_000, { state: "NY", age: 60 }), settings(), col, null, { health: 0, transit: 0, income: 200_000 });
+    expect(line(b, "healthInsurance").amount).toBeCloseTo(col.healthInsurance.benchmark.values.NY, 2);
+  });
+
+  it("counts on Medicaid under 138% of poverty where the state expanded it, and says when there's no help", () => {
+    const ca = estimateBudget(profile(18_000, { state: "CA" }), settings(), col, null, { health: 0, transit: 0, income: 18_000 });
+    expect(ca.coverage.medicaid).toBe(true);
+    expect(line(ca, "healthInsurance").amount).toBe(0);
+    expect(ca.notes.join(" ")).toMatch(/Medicaid in California/);
+    const tx = estimateBudget(profile(14_000), settings(), col, null, { health: 0, transit: 0, income: 14_000 });
+    expect(tx.coverage.medicaid).toBe(false);
+    expect(line(tx, "healthInsurance").amount).toBeCloseTo(tx35, 1);
+    expect(tx.notes.join(" ")).toMatch(/not expanded Medicaid/);
+    // Texas from 100% to 138% gets the 2.10% rate.
+    const low = estimateBudget(profile(18_000), settings(), col, null, { health: 0, transit: 0, income: 18_000 });
+    expect(line(low, "healthInsurance").amount).toBeCloseTo((18_000 * 0.021) / 12, 1);
+  });
+
+  it("figures the credit in the state comparison from the pay calculation", () => {
+    const p = profile(40_000);
+    const rows = livingByState(p, settings(), data, col);
+    const vt = rows.find((r) => r.code === "VT")!;
+    const pay = calculate({ ...p, state: "VT" }, data);
+    const b = estimateBudget({ ...p, state: "VT" }, settings(), col, null, prepaidFrom(pay));
+    expect(vt.expenses).toBeCloseTo(b.total, 2);
+    expect(b.coverage.credit).toBeGreaterThan(500);
+  });
+
+  it("suggests a work premium by household", () => {
+    expect(suggestedPremium(profile(80_000), col)).toEqual({ annual: 1_440, tier: "single", year: 2025 });
+    expect(suggestedPremium(profile(80_000, { filingStatus: "hoh", dependents: { children: 1 } }), col)).toMatchObject({
+      annual: 6_850,
+      tier: "family",
+    });
+  });
+});
+
+describe("childcare and insurance settings", () => {
+  const p = profile(90_000, { filingStatus: "mfj", dependents: { children: 2, childAges: [1, 7] } });
+
+  it("states the full-time care assumption, and drops paid care when someone is at home", () => {
+    const b = estimateBudget(p, settings(), col);
+    expect(line(b, "childcare").amount).toBeGreaterThan(0);
+    expect(line(b, "childcare").basis).toMatch(/as if every adult works/);
+    const home = estimateBudget(p, settings({ childcareNeeded: false }), col);
+    expect(line(home, "childcare").amount).toBe(0);
+    expect(line(home, "childcare").basis).toMatch(/someone at home/);
+    expect(home.total).toBeCloseTo(b.total - line(b, "childcare").amount, 2);
+  });
+
+  it("gives renters the state's average renter's insurance, and owners none", () => {
+    const b = estimateBudget(profile(80_000, { state: "LA" }), settings(), col);
+    // NAIC 2023 HO-4 average in Louisiana, $250, brought to October 2026 with the CPI.
+    expect(line(b, "rentersInsurance").amount).toBeCloseTo((250 * (175.294 / 153.264)) / 12, 1);
+    const owner = estimateBudget(profile(80_000, { state: "LA" }), settings({ home: owning(), overrides: { rentersInsurance: 40 } }), col);
+    expect(line(owner, "rentersInsurance")).toMatchObject({ amount: 0, overridden: false });
+  });
+
+  it("scales homeowners insurance by the state's average premium", () => {
+    const upkeep = (state: string) =>
+      line(estimateBudget(profile(80_000, { state }), settings({ home: owning() }), col), "homeUpkeep").amount;
+    expect(col.homeInsurance.owners.FL).toBeGreaterThan(col.homeInsurance.owners.WI * 2.5);
+    expect(upkeep("FL")).toBeGreaterThan(upkeep("WI"));
+    const services = col.rpp.values.WI.otherServices / col.rpp.unitedStates.otherServices;
+    const share = col.spending.owner.insuranceShare;
+    const spent = col.spending.bySize.homeUpkeep[0] * col.spending.levelRatio.moderate.homeUpkeep;
+    const raw = spent * ((1 - share) * services + share * (923 / 1737));
+    expect(upkeep("WI")).toBeCloseTo(raw, 0);
+  });
+});
+
+describe("livingByZip with urban shares", () => {
+  it("prices two ZIPs that differ only in how urban they are differently", () => {
+    const p = profile(90_000, { state: "IL" });
+    const chicago = placeFor("60614");
+    const zips = [chicago, { ...chicago, zip: "99999", urban: { share: 0, size: 0 } }];
+    const table = livingByZip(p, settings(), data, col, zips);
+    expect(table.expenses[0]).not.toBeCloseTo(table.expenses[1], 0);
+    const pay = calculate(p, data, chicago.localTaxes);
+    const rural = estimateBudget(p, settings(), col, zips[1], prepaidFrom(pay));
+    expect(table.expenses[1]).toBeCloseTo(rural.total, 1);
   });
 });
