@@ -1329,3 +1329,91 @@ table.budget tfoot td.num {
     touch-action: pan-y;
   }
 }
+
+/* ---------- State comparison: explaining the difference ---------- */
+
+.pin {
+  align-content: start;
+}
+
+.pin.focused {
+  border-color: var(--accent);
+}
+
+.pin dt.strong,
+.pin dd.strong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.pin .pinzip {
+  margin-top: 6px;
+}
+
+.pin .pinzip input {
+  width: 100%;
+}
+
+.hint.warn {
+  color: var(--down, #b3261e);
+}
+
+.subhead {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 18px 0 8px;
+}
+
+.explain {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px 14px;
+  margin-bottom: 16px;
+}
+
+.explain .subhead:first-child {
+  margin-top: 0;
+}
+
+.explain .lead {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.difftable td.key {
+  white-space: normal;
+  min-width: 220px;
+}
+
+.difftable td.key .hint {
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.difftable td.barcell {
+  width: 18%;
+  min-width: 80px;
+}
+
+.effectbar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: currentColor;
+}
+
+.effectbar.up {
+  color: var(--up, #1a7f37);
+}
+
+.effectbar.down {
+  color: var(--down, #b3261e);
+}
+
+.scroll.noheight {
+  max-height: none;
+}
+
+.steptable td.key {
+  white-space: normal;
+}

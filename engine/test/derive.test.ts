@@ -3,7 +3,9 @@ import {
   applyChange,
   calculate,
   compareStates,
+  differenceLines,
   marginalRate,
+  stateTaxSteps,
   perPeriod,
   taxCurve,
 } from "../src/index.ts";
@@ -148,5 +150,46 @@ describe("marginal rate with a spouse", () => {
     expect(marginalRate(profile(100_000, { filingStatus: "mfj", spouse }), data)).toBeCloseTo(0.3255, 4);
     // As one earner on $350,000 there is no Social Security left to pay.
     expect(marginalRate(profile(350_000, { filingStatus: "mfj" }), data)).toBeCloseTo(0.2635, 4);
+  });
+});
+
+describe("explaining a state comparison", () => {
+  const rows = compareStates(profile(183_500, { state: "CO" }), data);
+  const at = (code: string) => rows.find((r) => r.code === code)!;
+
+  it("lists differences that add up to the difference in take-home", () => {
+    const lines = differenceLines(at("CO").breakdown, at("CA").breakdown);
+    const sum = lines.reduce((a, l) => a + l.effect, 0);
+    expect(sum).toBeCloseTo(at("CA").takeHome - at("CO").takeHome, 6);
+    // Colorado's paid leave premium goes away and California's SDI comes in.
+    expect(lines.find((l) => l.key === "payroll:FAMLI")!.other).toBe(0);
+    expect(lines.some((l) => l.kind === "statePayroll" && l.other > 0 && l.base === 0)).toBe(true);
+  });
+
+  it("reconciles for every state, local taxes included", () => {
+    const withZip = compareStates(profile(90_000, { state: "CO", filingStatus: "mfj", dependents: { children: 2 } }), data, [], {
+      NY: ["NY-nyc"],
+    });
+    const home = withZip.find((r) => r.code === "CO")!;
+    for (const row of withZip) {
+      const sum = differenceLines(home.breakdown, row.breakdown).reduce((a, l) => a + l.effect, 0);
+      // Take-home is rounded to the cent, the lines are not.
+      expect(sum).toBeCloseTo(row.takeHome - home.takeHome, 1);
+    }
+  });
+
+  it("walks a state's tax from its starting income to the tax owed", () => {
+    for (const row of rows) {
+      const steps = stateTaxSteps(row.breakdown, data);
+      if (!row.breakdown.state.hasIncomeTax) {
+        expect(steps).toEqual([]);
+        continue;
+      }
+      const taxable = steps.findIndex((s) => s.key === "taxable");
+      const income = steps.slice(0, taxable).reduce((a, s) => a + (s.op === "minus" ? -s.amount : s.amount), 0);
+      expect(income).toBeCloseTo(row.breakdown.state.taxableIncome, 0);
+      const tax = steps.slice(taxable + 1, -1).reduce((a, s) => a + (s.op === "minus" ? -s.amount : s.amount), 0);
+      expect(tax).toBeCloseTo(row.breakdown.state.tax, 0);
+    }
   });
 });

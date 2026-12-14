@@ -134,6 +134,8 @@ export const SavedStateSchema = z.strictObject({
   budget: BudgetSchema.optional(),
   /** Where you work, when it isn't your home ZIP. Its local taxes are looked up on load. */
   workZip: z.string().regex(/^\d{5}$/).nullable().optional(),
+  /** A ZIP code chosen for each pinned state, so the comparison counts its local taxes. */
+  pinnedZips: z.record(z.string().regex(/^[A-Z]{2}$/), z.string().regex(/^\d{5}$/)).optional(),
 });
 export type SavedState = z.infer<typeof SavedStateSchema>;
 

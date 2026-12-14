@@ -39,6 +39,7 @@ interface Props {
 
 const LEVEL_LABEL = { basic: "Basic", moderate: "Moderate", comfortable: "Comfortable" } as const;
 const NO_LOCAL: string[] = [];
+const NO_ZIPS: Record<string, string> = {};
 
 /** A ZIP code's rent, prices and local taxes, looked up on the server. */
 function useZipPlace(zip: string | null): [ZipPlace | null, ZipStatus] {
@@ -259,6 +260,8 @@ export function Calculator({ initialBundle, initialStatus, initialState, initial
             placeName={placeName}
             pinned={pinnedStates}
             onPinned={(codes) => setState((s) => ({ ...s, pinnedStates: codes }))}
+            pinnedZips={state.pinnedZips ?? NO_ZIPS}
+            onPinnedZips={(zips) => setState((s) => ({ ...s, pinnedZips: zips }))}
           />
           {living && (
             <LivingMap

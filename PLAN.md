@@ -311,7 +311,8 @@ Base and scenario side by side across every figure above, with deltas. Includes 
 ### State comparison
 - Runs the same profile through every state.
 - Sortable table and bar chart: state tax, total tax, net take-home, and difference from the home state.
-- Pin two or three states for a detailed side-by-side.
+- Pin two or three states for a detailed side-by-side. Each pinned state can take a ZIP code so its local taxes count.
+- Under the pinned cards, "Why <state> is $X better/worse": every tax line side by side with its effect on take-home (the effects add up exactly to the difference), a short reason for each line, and a table walking each state's income tax from its starting income through deductions, brackets and credits.
 - Your own state uses your home and work ZIP local taxes (`compareStates(profile, data, local)`), so its row matches the headline. Other states leave local income tax out, labeled on each row and card. A population-weighted typical local tax per state was considered and left for later: it needs the ZIP table and one tax run per set of local keys in each state.
 - Tax as a share of gross divides by each row's `grossTotal`, which includes a spouse's pay.
 - Sales tax, property tax and cost of living are not part of it, so a no-income-tax state is not automatically cheaper overall.

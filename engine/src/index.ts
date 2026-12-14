@@ -32,13 +32,13 @@ export type {
 export { childAges, DEFAULT_CHILD_AGE } from "./state.ts";
 export {
   applyChange,
-  compareStates,
+  compareStates, differenceLines, stateTaxSteps,
   marginalRate,
   perPeriod,
   taxCurve,
   withBasePay,
 } from "./derive.ts";
-export type { CurvePoint, PayChange, Periods, StateComparison } from "./derive.ts";
+export type { CurvePoint, DifferenceLine, PayChange, Periods, StateComparison, StateTaxStep } from "./derive.ts";
 export type {
   Amount,
   BracketSlice,
